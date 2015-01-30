@@ -13,9 +13,9 @@
 
 <script src="http://code.jquery.com/jquery-2.0.3.min.js"></script>
 <script src="lib/bootstrap/bootstrap.min.js"></script>
-<!-- <script src="app.js"></script> -->
+ <script src="app.js"></script>
 <!-- http://www.jsobfuscate.com/index.php -->
-<script src="obfuscated.js"></script>
+<!--<script src="obfuscated.js"></script> -->
 <script type="text/javascript">
   var _gaq = _gaq || [];
   _gaq.push(['_setAccount', 'UA-37378809-1']);
@@ -66,13 +66,21 @@
 			</div>
 		</div>
 		<br>
-		<legend>Calcula cifra control (NIF/NIE)</legend>
+		<legend>Calcula cifra control</legend>
 		<div class="row">
-			<div class='col-md-4'>
+			<div class='col-md-6'>
 				<div class="input-group">
 					<input type="text" class="form-control" id='cifra_control' maxlength='8' placeholder="Los 8 primeros dígitos del NIF/NIE">	
 					<span class="input-group-btn">
-						<button class="btn btn-md coloranimation" id='cifra_control_btn'>Calcula <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md coloranimation" id='cifra_control_btn'>Calcula NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
+					</span>
+			    </div>
+			</div>
+			<div class='col-md-6'>
+				<div class="input-group">
+					<input type="text" class="form-control" id='cifra_control_cif' maxlength='8' placeholder="Los 8 primeros dígitos del CIF">	
+					<span class="input-group-btn">
+						<button class="btn btn-md coloranimation" id='cifra_control_cif_btn'>Calcula CIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>

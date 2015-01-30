@@ -44,6 +44,23 @@ $(document).ready(function() {
 		}
 		
 	});
+
+	$('#cifra_control_cif_btn').click(function() {
+		var escape = function() {
+			$('#cifra_control_cif').val('Formato inválido');
+		};
+		var string = $('#cifra_control_cif').val();
+		if (string.length == 8) {
+			try {
+				$('#cifra_control_cif').val(string + calcula_control_cif(string));				
+			} catch (e) {
+				escape();
+			}
+			
+		} else {
+			escape();
+		}
+	});
 });
 
 function genera_nif() {
