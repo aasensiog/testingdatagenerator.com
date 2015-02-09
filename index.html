@@ -2,8 +2,8 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="keywords" content="doi, dni, generador, cif, nie, genera, calculo, calcula, letra, letra dni, letra cif">
-<meta http-equiv="last-modified" content="2015-01-30@08:12:00 TMZ" />
+<meta name="keywords" content="doi, dni, generador, cif, nif, nie, genera, calcula, calculo, letra, letra dni, letra cif, generador dni nie y cif, generador de nombres y dni, generador dni validos, programa generador dni, generador de letras para dni, generador letra dni online, generador dni online, generador dni nif, generador dni letra, generador letra dni online, programa generador letras dni, generar dni ficticio, generador dni, generador dni aleatorio, generador dni cif, generador de dni, generador de dni letra, generador automatico de dni, generador dni español ">
+<meta http-equiv="last-modified" content="2015-02-02@08:12:00 TMZ" />
 <meta name="viewport" content="width=device-width; initial-scale=1.0">
 
 <title>Generador DNI (NIF, NIE, CIF)</title>
@@ -13,19 +13,18 @@
 
 <script src="http://code.jquery.com/jquery-2.0.3.min.js"></script>
 <script src="lib/bootstrap/bootstrap.min.js"></script>
- <script src="app.js"></script>
+<!--<script src="app.js"></script>-->
 <!-- http://www.jsobfuscate.com/index.php -->
-<!--<script src="obfuscated.js"></script> -->
-<script type="text/javascript">
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-37378809-1']);
-  _gaq.push(['_trackPageview']);
+<script src="obfuscated.js"></script>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'stats.g.doubleclick.net/dc.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
+  ga('create', 'UA-59242625-1', 'auto');
+  ga('send', 'pageview');
+
 </script>
 <script type="text/javascript">var switchTo5x=true;</script>
 <script type="text/javascript" src="http://w.sharethis.com/button/buttons.js"></script>
@@ -70,7 +69,7 @@
 		<div class="row">
 			<div class='col-md-6'>
 				<div class="input-group">
-					<input type="text" class="form-control" id='cifra_control' maxlength='8' placeholder="Los 8 primeros dígitos del NIF/NIE">	
+					<input type="text" class="form-control" id='cifra_control' maxlength='8' placeholder="Los 8 primeros caracteres del NIF/NIE">	
 					<span class="input-group-btn">
 						<button class="btn btn-md coloranimation" id='cifra_control_btn'>Calcula NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
@@ -78,7 +77,7 @@
 			</div>
 			<div class='col-md-6'>
 				<div class="input-group">
-					<input type="text" class="form-control" id='cifra_control_cif' maxlength='8' placeholder="Los 8 primeros dígitos del CIF">	
+					<input type="text" class="form-control" id='cifra_control_cif' maxlength='8' placeholder="Los 8 primeros caracteres del CIF">	
 					<span class="input-group-btn">
 						<button class="btn btn-md coloranimation" id='cifra_control_cif_btn'>Calcula CIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
