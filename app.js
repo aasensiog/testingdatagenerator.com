@@ -97,8 +97,9 @@ function pad (str, max) {
 
 function calcula_control_cif(cif) {
 	var valueCif = cif.substr(1, cif.length - 1); 
-	var suma = 0; 
-	for (i = 1; i < valueCif.length; i = i + 2) { 
+	var suma = 0,
+		i = 0;
+	for (i = 1; i < valueCif.length; i = i + 2) {
 		suma = suma + parseInt(valueCif.substr(i, 1)); 
 	} 
 	var suma2 = 0; 
@@ -110,8 +111,13 @@ function calcula_control_cif(cif) {
 			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1)); 
 		} 
 	}
-	suma = suma + suma2; 
-	var unidad = String(suma).substr(1, 1);
+	suma = suma + suma2;
+	var unidad;
+	if (suma > 10 ) {
+		unidad = String(suma).substr(1, 1);
+	} else {
+		unidad = suma;
+	}
 	unidad = 10 - parseInt(unidad); 
 	var primerCaracter = cif.substr(0, 1).toUpperCase(); 
 	if (primerCaracter.match(/^[FJKNPQRSUVW]$/)) { 
