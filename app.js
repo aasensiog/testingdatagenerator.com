@@ -63,6 +63,7 @@ $(document).ready(function() {
 	});
 
 	new Clipboard('.copy');
+	$('[data-toggle="tooltip"]').tooltip();
 
 });
 
