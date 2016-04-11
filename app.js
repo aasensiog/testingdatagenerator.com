@@ -61,6 +61,9 @@ $(document).ready(function() {
 			escape();
 		}
 	});
+
+	new Clipboard('.copy');
+
 });
 
 function genera_nif() {

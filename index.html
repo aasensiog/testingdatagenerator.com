@@ -13,9 +13,15 @@
 
 <script src="http://code.jquery.com/jquery-2.0.3.min.js"></script>
 <script src="lib/bootstrap/bootstrap.min.js"></script>
-<!--<script src="source.js"></script>-->
+<script src="lib/clipboard.min.js"></script>
+
+<script type="text/javascript">
+	window.cookieconsent_options = {"message":"Este sitio utiliza cookies. Si usted continúa con la navegación, entendemos que nos ofrece su consentimiento para el uso de cookies. Para más información sobre nuestra Política de Cookies","dismiss":"Aceptar","learnMore":"clique aquí","link":"/cookies.html","theme":"light-bottom"};
+</script>
+<script src="lib/cookieconsent.min.js"></script>
+<script src="app.js"></script>
 <!-- http://www.jsobfuscate.com/index.php -->
-<script src="obfuscated.js"></script>
+<!--<script src="obfuscated.js"></script>-->
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -27,7 +33,7 @@
 
 </script>
 <script type="text/javascript">var switchTo5x=true;</script>
-<script type="text/javascript" src="http://w.sharethis.com/button/buttons.js"></script>
+<script type="text/javascript" src="lib/sharethis-buttons.js"></script>
 <script type="text/javascript">stLight.options({publisher: "8e88d989-ac7f-49d6-9390-072998ad61ef"});</script>
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <script>
@@ -57,7 +63,8 @@
 				<div class="input-group">
 					<input type="text" class="form-control" id='result_nif'>
 					<span class="input-group-btn">
-						<button class="btn btn-md coloranimation" id='nif'>Genera NIF <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nif"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='nif'>Genera NIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
@@ -65,7 +72,8 @@
 				<div class="input-group">
 					<input type="text" class="form-control" id='result_nie'>
 					<span class="input-group-btn">
-						<button class="btn btn-md coloranimation" id='nie'>Genera NIE <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nie"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='nie'>Genera NIE <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
@@ -73,7 +81,8 @@
 				<div class="input-group">
 					<input type="text" class="form-control" id='result_cif'>
 					<span class="input-group-btn">
-						<button class="btn btn-md coloranimation" id='cif'>Genera CIF <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_cif"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='cif'>Genera CIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
@@ -85,7 +94,8 @@
 				<div class="input-group">
 					<input type="text" class="form-control" id='cifra_control' maxlength='8' placeholder="Los 8 primeros caracteres del NIF/NIE">	
 					<span class="input-group-btn">
-						<button class="btn btn-md coloranimation" id='cifra_control_btn'>Calcula NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='cifra_control_btn'>Calcula NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
@@ -93,7 +103,8 @@
 				<div class="input-group">
 					<input type="text" class="form-control" id='cifra_control_cif' maxlength='8' placeholder="Los 8 primeros caracteres del CIF">	
 					<span class="input-group-btn">
-						<button class="btn btn-md coloranimation" id='cifra_control_cif_btn'>Calcula CIF <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control_cif"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='cifra_control_cif_btn'>Calcula CIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
