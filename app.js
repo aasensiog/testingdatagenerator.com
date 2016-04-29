@@ -16,8 +16,9 @@ $(document).ready(function() {
 
 	$('#cifra_control_btn').click(function() {
 
+		$('#cifra_control_error').text('');
 		var escape = function() {
-			$('#cifra_control').val('Formato inválido');
+			$('#cifra_control_error').text('* Formato inválido');
 		};
 		var string = $('#cifra_control').val(),
 			numero = null;
@@ -46,8 +47,10 @@ $(document).ready(function() {
 	});
 
 	$('#cifra_control_cif_btn').click(function() {
+
+		$('#cifra_control_cif_error').text();
 		var escape = function() {
-			$('#cifra_control_cif').val('Formato inválido');
+			$('#cifra_control_cif_error').text('* Formato inválido');
 		};
 		var string = $('#cifra_control_cif').val();
 		if (string.length == 8) {

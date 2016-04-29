@@ -83,7 +83,7 @@
 		<legend>Generador</legend>
 		<div class="row">
 			<div class='col-md-4'>
-				<div class="input-group">
+				<div class="input-group input-group-lg">
 					<input type="text" class="form-control" id='result_nif'>
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nif" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
@@ -92,7 +92,7 @@
 			    </div>
 			</div>
 			<div class='col-md-4'>
-				<div class="input-group">
+				<div class="input-group input-group-lg">
 					<input type="text" class="form-control" id='result_nie'>
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nie" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
@@ -101,7 +101,7 @@
 			    </div>
 			</div>
 			<div class='col-md-4'>
-				<div class="input-group">
+				<div class="input-group input-group-lg">
 					<input type="text" class="form-control" id='result_cif'>
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_cif" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
@@ -114,22 +114,24 @@
 		<legend>Calcula cifra control</legend>
 		<div class="row">
 			<div class='col-md-6'>
-				<div class="input-group">
+				<div class="input-group input-group-lg">
 					<input type="text" class="form-control" id='cifra_control' maxlength='8' placeholder="Los 8 primeros caracteres del NIF/NIE">	
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
 						<button class="btn btn-md btn-default coloranimation" id='cifra_control_btn'>Calcula NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
+				<p id="cifra_control_error" class="text-danger"></p>
 			</div>
 			<div class='col-md-6'>
-				<div class="input-group">
+				<div class="input-group input-group-lg">
 					<input type="text" class="form-control" id='cifra_control_cif' maxlength='8' placeholder="Los 8 primeros caracteres del CIF">	
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control_cif" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
 						<button class="btn btn-md btn-default coloranimation" id='cifra_control_cif_btn'>Calcula CIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
+				<p id="cifra_control_cif_error" class="text-danger"></p>
 			</div>
 		</div>
 		<br>
