@@ -10,9 +10,18 @@ $(document).ready(function() {
 		$('#result_cif').val(genera_cif());
 	});
 
+	$('#ccc').click(function() {
+		var primer_ccc = genera_ccc();
+		$('#result_ccc').val(primer_ccc);
+		$('#result_ccc_2').val(primer_ccc.split('-').join(''));
+	});
+
 	$('#result_nif').val(genera_nif());
 	$('#result_nie').val(genera_nie());
 	$('#result_cif').val(genera_cif());
+	var primer_ccc = genera_ccc();
+	$('#result_ccc').val(primer_ccc);
+	$('#result_ccc_2').val(primer_ccc.split('-').join(''));
 
 	$('#cifra_control_btn').click(function() {
 
@@ -65,7 +74,11 @@ $(document).ready(function() {
 		}
 	});
 
-	new Clipboard('.copy');
+	new Clipboard('.copy', {
+		text: function(trigger) {
+			return $(trigger.getAttribute('data-clipboard-target')).val();
+		}
+	});
 	$('[data-toggle="tooltip"]').tooltip();
 
 });
@@ -90,6 +103,41 @@ function genera_cif() {
 	var N = Math.floor((Math.random() * 100000));
 	var cif = O + pad(P.toString(), 2) + pad(N.toString(), 5);
 	return cif + calcula_control_cif(cif);
+}
+
+function genera_ccc() {
+	// Habría que comprobar que sólo se han escrito números.
+    var entidad = pad((Math.floor((Math.random() * 10000))).toString(), 4),
+		oficina = pad((Math.floor((Math.random() * 10000))).toString(), 4),
+		cuenta = pad((Math.floor((Math.random() * 10000000000))).toString(), 10),
+		numeroCuenta = entidad + oficina + "--" + cuenta,
+		valores = new Array(1, 2, 4, 8, 5, 10, 9, 7, 3, 6),
+		controlCS = 0,
+		controlCC = 0,
+		i = 0;
+    for (; i <= 7; i++)
+    {
+		controlCS += parseInt(numeroCuenta.charAt(i)) * valores[i + 2];
+    }
+    controlCS = 11 - (controlCS % 11);
+    if (controlCS == 11) {
+		controlCS = 0;
+	}
+    else if (controlCS == 10) {
+		controlCS = 1;
+	}
+
+    for (i = 10; i <= 19; i++)
+    controlCC += parseInt(numeroCuenta.charAt(i)) * valores[i - 10];
+    controlCC = 11 - (controlCC % 11);
+    if (controlCC == 11) {
+		controlCC = 0;
+	}
+    else if (controlCC == 10) {
+		controlCC = 1;
+	}
+
+	return entidad + '-' + oficina + '-' + controlCS + controlCC + '-' + cuenta;
 }
 
 function calcula_letra(dni_int) {
@@ -150,3 +198,4 @@ function calcula_control_cif(cif) {
 		return calcula_letra(cif); 
 	}
 }
+

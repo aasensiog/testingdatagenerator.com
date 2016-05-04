@@ -38,8 +38,14 @@
 	window.cookieconsent_options = {"message":"Este sitio utiliza cookies. Si usted continúa con la navegación, entendemos que nos ofrece su consentimiento para el uso de cookies. Para más información sobre nuestra Política de Cookies","dismiss":"Aceptar","learnMore":"clique aquí","link":"/cookies.html","theme":"light-bottom"};
 </script>
 <script src="lib/cookieconsent.min.js"></script>
+
+
+
 <!--<script src="whereiam.js"></script>-->
 <script src="obfuscated.js"></script>
+
+
+
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -132,6 +138,23 @@
 					</span>
 			    </div>
 				<p id="cifra_control_cif_error" class="text-danger"></p>
+			</div>
+		</div>
+		<br>
+		<hr>
+		<br>
+		<legend>Generador CCC</legend>
+		<div class="row">
+			<div class='col-md-6'>
+				<div class="input-group input-group-lg">
+					<input type="text" class="form-control" id='result_ccc' title="Genera CCC">
+					<input type="text" class="form-control hidden" id='result_ccc_2'>
+					<span class="input-group-btn">
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar con separadores" data-clipboard-target="#result_ccc" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar sin separadores" data-clipboard-target="#result_ccc_2" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='ccc'>Genera CCC <span class="glyphicon glyphicon-repeat"></span></button>
+					</span>
+			    </div>
 			</div>
 		</div>
 		<br>
