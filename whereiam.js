@@ -12,16 +12,28 @@ $(document).ready(function() {
 
 	$('#ccc').click(function() {
 		var primer_ccc = genera_ccc();
-		$('#result_ccc').val(primer_ccc);
+		$('#result_ccc').val(IBAN.formatear(primer_ccc));
 		$('#result_ccc_2').val(primer_ccc.split('-').join(''));
+	});
+
+	$('#iban').click(function() {
+		var primer_iban = genera_iban();
+		$('#result_iban').val(IBAN.formatear(primer_iban));
+		$('#result_iban_2').val(primer_iban);
 	});
 
 	$('#result_nif').val(genera_nif());
 	$('#result_nie').val(genera_nie());
 	$('#result_cif').val(genera_cif());
+
 	var primer_ccc = genera_ccc();
-	$('#result_ccc').val(primer_ccc);
+	$('#result_ccc').val(IBAN.formatear(primer_ccc));
 	$('#result_ccc_2').val(primer_ccc.split('-').join(''));
+
+	var primer_iban = genera_iban();
+	$('#result_iban').val(IBAN.formatear(primer_iban));
+	$('#result_iban_2').val(primer_iban);
+
 
 	$('#cifra_control_btn').click(function() {
 
@@ -137,7 +149,11 @@ function genera_ccc() {
 		controlCC = 1;
 	}
 
-	return entidad + '-' + oficina + '-' + controlCS + controlCC + '-' + cuenta;
+	return entidad + oficina + controlCS + controlCC + cuenta;
+}
+
+function genera_iban() {
+	return IBAN.convertir(genera_ccc()).split(' ').join('');
 }
 
 function calcula_letra(dni_int) {
@@ -198,4 +214,3 @@ function calcula_control_cif(cif) {
 		return calcula_letra(cif); 
 	}
 }
-

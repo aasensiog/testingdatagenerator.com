@@ -1,7 +1,12 @@
 http://www.jsobfuscate.com/index.php
 
-<!--<script src="whereiam.js"></script>-->
-<script src="obfuscated.js"></script>
+PROD
+--------------------------------------------
+<script src="iban.min.js"></script>
+<script src="app.min.js"></script>
 
-<script src="app.js"></script>
-<!--<script src="obfuscated.js"></script>-->
+
+DEV
+--------------------------------------------
+<script src="ibanwhereiam.js"></script>
+<script src="whereiam.js"></script>

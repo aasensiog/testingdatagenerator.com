@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="keywords" content="doi, dni, validador, valida, generador, cif, nif, nie, genera, calcula, calculo, cifra, control, cifra control, letra, letra dni, letra cif, generador dni nie y cif, generador de nombres y dni, generador dni validos, programa generador dni, generador de letras para dni, generador letra dni online, generador dni online, generador dni nif, generador dni letra, generador letra dni online, programa generador letras dni, generar dni ficticio, generador dni, generador dni aleatorio, generador dni cif, generador de dni, generador de dni letra, generador automatico de dni, generador dni español ">
+<meta name="keywords" content="doi, dni, validador, valida, generador, cif, nif, nie, genera, calcula, calculo, cifra, control, cifra control, letra, letra dni, letra cif, generador dni nie y cif, iban, ccc, genera iban, genera ccc, cuenta bancaria, codigo cuenta corriente, generador de nombres y dni, generador dni validos, programa generador dni, generador de letras para dni, generador letra dni online, generador dni online, generador dni nif, generador dni letra, generador letra dni online, programa generador letras dni, generar dni ficticio, generador dni, generador dni aleatorio, generador dni cif, generador de dni, generador de dni letra, generador automatico de dni, generador dni español ">
 <meta http-equiv="last-modified" content="2016-04-27@16:30:00 TMZ" />
 <meta name="viewport" content="width=device-width; initial-scale=1.0">
 
@@ -41,8 +41,8 @@
 
 
 
-<!--<script src="whereiam.js"></script>-->
-<script src="obfuscated.js"></script>
+<script src="iban.min.js"></script>
+<script src="app.min.js"></script>
 
 
 
@@ -83,17 +83,18 @@
 		</div>
 		<div class="row">
 			<div class="col-md-12">
-				<div class="alert alert-info"><i class="glyphicon glyphicon-info-sign"></i> Ahora puedes usar el botón <button class="btn btn-md btn-default coloranimation"><span class="glyphicon glyphicon-copy"></span></button> para copiar el contenido al portapapeles!</div>
+				<div class="alert alert-info"><i class="glyphicon glyphicon-info-sign"></i> <span class="text">Ahora puedes usar el botón <button class="btn btn-md btn-default coloranimation"><span class="glyphicon glyphicon-copy"></span></button> para copiar el contenido al portapapeles!</span></div>
 			</div>
 		</div>
-		<legend>Generador</legend>
+		<legend>DNI (NIF/NIE/CIF)</legend>
+		<legend><small>Genera</small></legend>
 		<div class="row">
 			<div class='col-md-4'>
 				<div class="input-group input-group-lg">
 					<input type="text" class="form-control" id='result_nif' title="Genera NIF">
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nif" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='nif'>Genera NIF <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='nif'>NIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
@@ -102,7 +103,7 @@
 					<input type="text" class="form-control" id='result_nie' title="Genera NIE">
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nie" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='nie'>Genera NIE <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='nie'>NIE <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
@@ -111,13 +112,13 @@
 					<input type="text" class="form-control" id='result_cif' title="Genera CIF">
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_cif" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='cif'>Genera CIF <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='cif'>CIF <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
 		</div>
 		<br>
-		<legend>Calcula cifra control</legend>
+		<legend><small>Calcula cifra control</small></legend>
 		<div class="row">
 			<div class='col-md-6'>
 				<div class="input-group input-group-lg">
@@ -140,10 +141,9 @@
 				<p id="cifra_control_cif_error" class="text-danger"></p>
 			</div>
 		</div>
-		<br>
 		<hr>
-		<br>
-		<legend>Generador CCC</legend>
+		<legend>Cuentas bancarias</legend>
+		<legend><small>Genera</small></legend>
 		<div class="row">
 			<div class='col-md-6'>
 				<div class="input-group input-group-lg">
@@ -152,7 +152,18 @@
 					<span class="input-group-btn">
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar con separadores" data-clipboard-target="#result_ccc" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
 						<button class="btn btn-md btn-default coloranimation copy" title="Copiar sin separadores" data-clipboard-target="#result_ccc_2" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='ccc'>Genera CCC <span class="glyphicon glyphicon-repeat"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='ccc'>CCC <span class="glyphicon glyphicon-repeat"></span></button>
+					</span>
+			    </div>
+			</div>
+			<div class='col-md-6'>
+				<div class="input-group input-group-lg">
+					<input type="text" class="form-control" id='result_iban' title="Genera IBAN">
+					<input type="text" class="form-control hidden" id='result_iban_2'>
+					<span class="input-group-btn">
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar con separadores" data-clipboard-target="#result_iban" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation copy" title="Copiar sin separadores" data-clipboard-target="#result_iban_2" data-toggle="tooltip"><span class="glyphicon glyphicon-copy"></span></button>
+						<button class="btn btn-md btn-default coloranimation" id='iban'>IBAN <span class="glyphicon glyphicon-repeat"></span></button>
 					</span>
 			    </div>
 			</div>
@@ -200,12 +211,13 @@
 		<div class="container">
 			<br>
 			<div class="row">
-				<div class="col-md-6 col-md-offset-3">
+				<div class="col-md-8 col-md-offset-2 text-center">
 					<legend><h2 class='coloranimation'>Albert Asensio</h2></legend>
 					<comment><a href="http://albertasensio.es" target="_blank">albertasensio.es</a></comment>
 					<p>Sugerencias, preguntas, opiniones... <a href="https://twitter.com/aasensiog" target="_blank"><img src="img/twitter.png" alt="Twitter" title="Twitter"/></a> <a href="https://es.linkedin.com/in/albertasensio" target="_blank"><img src="img/linkedin.png" alt="LinkedIn" title="LinkedIn"/></a></p>
+					<p>Agradecimientos: Mar Perez</p>
 				</div>
-				<div class="col-md-6 pull-right">
+				<div class="col-md-8 col-md-offset-2 text-center">
 					<p class="text-muted">Copyright © Generador DNI. All right reserved</p>
 				</div>
 			</div>
