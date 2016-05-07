@@ -69,7 +69,7 @@ $(document).ready(function() {
 
 	$('#cifra_control_cif_btn').click(function() {
 
-		$('#cifra_control_cif_error').text();
+		$('#cifra_control_cif_error').text('');
 		var escape = function() {
 			$('#cifra_control_cif_error').text('* Formato inválido');
 		};
