@@ -65,3 +65,15 @@
 	border-bottom: 1px solid #CCCCCC;
 	border-top: 1px solid #DDDDDD;
 }
+
+  .skyscrapper_left {
+    position: absolute;
+    left: 5px;
+    top: 60px;
+  }
+
+  .skyscrapper_right {
+    position: absolute;
+    right: 5px;
+    top: 60px;
+  }
