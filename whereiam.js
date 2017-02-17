@@ -103,7 +103,8 @@ function genera_nif() {
 function genera_nie() {
 	var primer_digito = Math.floor((Math.random() * 3));
 	var numero = Math.floor((Math.random() * 10000000));
-	return "XYZ".charAt(primer_digito) + pad(numero.toString(), 7) + calcula_letra(parseInt(primer_digito.toString() + numero.toString()));
+    var letra = calcula_letra(pad(parseInt(primer_digito.toString() + pad(numero.toString(), 7), 10), 8));
+    return "XYZ".charAt(primer_digito) + pad(numero.toString(), 7) + letra;
 }
 
 function genera_cif() {
