@@ -205,7 +205,7 @@
     background: #1bb4a4;
     position: relative;
     border-radius:10px 0 0 10px;
-    border:1px solid #000;
+    border:1px solid #1bb4a4;
     border-right: none;
 }
 #rightSLideBar .panel-rightbody > div{ vertical-align : top; }
@@ -240,8 +240,5 @@
     border-radius: 1px 1px 1px 1px;
     opacity: 1;
 }
-#rightSLideBar:hover .panel-leftheading{
-    border-top: 1px solid #000;
-    border-bottom: 1px solid #000;
-}
+
 /* FIN PANEL DERECHO */
