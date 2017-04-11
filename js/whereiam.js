@@ -1,39 +1,46 @@
 $(document).ready(function() {
-	var $result = $('#result');
+
+	// #################### GENERADOR DNI ########################
 	$('#nif').click(function() {
-		$('#result_nif').val(genera_nif());
+		$('#clean_historic_nif').show();
+		var nif = genera_nif();
+		$('#result_nif').val(nif);
+		$('#historial_nif').append('<li><span id="li_'+nif+'">'+nif+'</span> <i class="copy glyphicon glyphicon-copy coloranimation" title="Copiar" data-clipboard-target="#li_'+nif+'" data-toggle="tooltip"></i></li>');
+		reload_tooltips();
 	});
 	$('#nie').click(function() {
-		$('#result_nie').val(genera_nie());
+		$('#clean_historic_nie').show();
+		var nie = genera_nie();
+		$('#result_nie').val(nie);
+		$('#historial_nie').append('<li><span id="li_'+nie+'">'+nie+'</span> <i class="copy glyphicon glyphicon-copy coloranimation" title="Copiar" data-clipboard-target="#li_'+nie+'" data-toggle="tooltip"></i></li>');
+		reload_tooltips();
 	});
 	$('#cif').click(function() {
-		$('#result_cif').val(genera_cif());
+		$('#clean_historic_cif').show();
+		var cif = genera_cif();
+		$('#result_cif').val(cif);
+		$('#historial_cif').append('<li><span id="li_'+cif+'">'+cif+'</span> <i class="copy glyphicon glyphicon-copy coloranimation" title="Copiar" data-clipboard-target="#li_'+cif+'" data-toggle="tooltip"></i></li>');
+		reload_tooltips();
 	});
 
-	$('#ccc').click(function() {
-		var primer_ccc = genera_ccc();
-		$('#result_ccc').val(IBAN.formatear(primer_ccc));
-		$('#result_ccc_2').val(primer_ccc.split('-').join(''));
+	$('#nif').click();
+	$('#nie').click();
+	$('#cif').click();
+
+	$('#clean_historic_nif').click(function() {
+		$('#historial_nif').html('');
+		$(this).hide();
 	});
 
-	$('#iban').click(function() {
-		var primer_iban = genera_iban();
-		$('#result_iban').val(IBAN.formatear(primer_iban));
-		$('#result_iban_2').val(primer_iban);
+	$('#clean_historic_nie').click(function() {
+		$('#historial_nie').html('');
+		$(this).hide();
 	});
 
-	$('#result_nif').val(genera_nif());
-	$('#result_nie').val(genera_nie());
-	$('#result_cif').val(genera_cif());
-
-	var primer_ccc = genera_ccc();
-	$('#result_ccc').val(IBAN.formatear(primer_ccc));
-	$('#result_ccc_2').val(primer_ccc.split('-').join(''));
-
-	var primer_iban = genera_iban();
-	$('#result_iban').val(IBAN.formatear(primer_iban));
-	$('#result_iban_2').val(primer_iban);
-
+	$('#clean_historic_cif').click(function() {
+		$('#historial_cif').html('');
+		$(this).hide();
+	});
 
 	$('#cifra_control_btn').click(function() {
 
@@ -56,15 +63,15 @@ $(document).ready(function() {
 				} else {
 					escape();
 				}
-				
+
 			} catch (e) {
 				escape();
 			}
-			
+
 		} else {
 			escape();
 		}
-		
+
 	});
 
 	$('#cifra_control_cif_btn').click(function() {
@@ -76,15 +83,35 @@ $(document).ready(function() {
 		var string = $('#cifra_control_cif').val();
 		if (string.length == 8) {
 			try {
-				$('#cifra_control_cif').val(string + calcula_control_cif(string));				
+				$('#cifra_control_cif').val(string + calcula_control_cif(string));
 			} catch (e) {
 				escape();
 			}
-			
+
 		} else {
 			escape();
 		}
 	});
+
+
+	// #################### GENERADOR IBAN ########################
+
+	$('#ccc').click(function() {
+		var primer_ccc = genera_ccc();
+		$('#result_ccc').val(IBAN.formatear(primer_ccc));
+		$('#result_ccc_2').val(primer_ccc.split('-').join(''));
+	});
+	$('#iban').click(function() {
+		var primer_iban = genera_iban();
+		$('#result_iban').val(IBAN.formatear(primer_iban));
+		$('#result_iban_2').val(primer_iban);
+	});
+
+	$('#ccc').click();
+	$('#iban').click();
+
+
+	// #################### COMMON ########################
 
 	new Clipboard('.copy', {
 		text: function(trigger) {
@@ -94,6 +121,8 @@ $(document).ready(function() {
 	$('[data-toggle="tooltip"]').tooltip();
 
 });
+
+// #################### GENERADOR DNI ########################
 
 function genera_nif() {
 	var numero = Math.floor((Math.random() * 100000000));
@@ -117,6 +146,63 @@ function genera_cif() {
 	var cif = O + pad(P.toString(), 2) + pad(N.toString(), 5);
 	return cif + calcula_control_cif(cif);
 }
+
+function calcula_letra(dni_int) {
+    var lockup = 'TRWAGMYFPDXBNJZSQVHLCKE';
+    return lockup.charAt(dni_int % 23);
+}
+
+function calcula_control_cif(cif) {
+	var valueCif = cif.substr(1, cif.length - 1);
+	var suma = 0,
+		i = 0;
+	for (i = 1; i < valueCif.length; i = i + 2) {
+		suma = suma + parseInt(valueCif.substr(i, 1));
+	}
+	var suma2 = 0;
+	for (i = 0; i < valueCif.length; i = i + 2) {
+		result = parseInt(valueCif.substr(i, 1)) * 2;
+		if (String(result).length == 1) {
+			suma2 = suma2 + parseInt(result);
+		} else {
+			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1));
+		}
+	}
+	suma = suma + suma2;
+	var unidad;
+	if (suma > 10 ) {
+		unidad = String(suma).substr(1, 1);
+	} else {
+		unidad = suma;
+	}
+	unidad = 10 - parseInt(unidad);
+	var primerCaracter = cif.substr(0, 1).toUpperCase();
+	if (primerCaracter.match(/^[FJKNPQRSUVW]$/)) {
+		return String.fromCharCode(64 + unidad).toUpperCase();
+	} else if (primerCaracter.match(/^[XYZ]$/)) {
+		var newcif;
+		if (primerCaracter == "X") {
+			newcif = cif.substr(1);
+		}
+		else if (primerCaracter == "Y") {
+			newcif = "1" + cif.substr(1);
+		}
+		else if (primerCaracter == "Z") {
+			newcif="2" + cif.substr(1);
+		}
+		return calcula_letra(newcif);
+	} else if (primerCaracter.match(/^[ABCDEFGHLM]$/)) {
+		if (unidad == 10) {
+			unidad=0;
+		}
+		return unidad;
+	} else {
+		return calcula_letra(cif);
+	}
+}
+
+
+// #################### GENERADOR IBAN ########################
 
 function genera_ccc() {
 	// Habría que comprobar que sólo se han escrito números.
@@ -157,61 +243,13 @@ function genera_iban() {
 	return IBAN.convertir(genera_ccc()).split(' ').join('');
 }
 
-function calcula_letra(dni_int) {
-    var lockup = 'TRWAGMYFPDXBNJZSQVHLCKE';
-    return lockup.charAt(dni_int % 23);
-}
+// #################### COMMON ########################
 
 function pad (str, max) {
 	str = str.toString();
   	return str.length < max ? pad("0" + str, max) : str;
 }
 
-function calcula_control_cif(cif) {
-	var valueCif = cif.substr(1, cif.length - 1); 
-	var suma = 0,
-		i = 0;
-	for (i = 1; i < valueCif.length; i = i + 2) {
-		suma = suma + parseInt(valueCif.substr(i, 1)); 
-	} 
-	var suma2 = 0; 
-	for (i = 0; i < valueCif.length; i = i + 2) { 
-		result = parseInt(valueCif.substr(i, 1)) * 2; 
-		if (String(result).length == 1) { 
-			suma2 = suma2 + parseInt(result); 
-		} else { 
-			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1)); 
-		} 
-	}
-	suma = suma + suma2;
-	var unidad;
-	if (suma > 10 ) {
-		unidad = String(suma).substr(1, 1);
-	} else {
-		unidad = suma;
-	}
-	unidad = 10 - parseInt(unidad); 
-	var primerCaracter = cif.substr(0, 1).toUpperCase(); 
-	if (primerCaracter.match(/^[FJKNPQRSUVW]$/)) { 
-		return String.fromCharCode(64 + unidad).toUpperCase();
-	} else if (primerCaracter.match(/^[XYZ]$/)) { 
-		var newcif; 
-		if (primerCaracter == "X") {
-			newcif = cif.substr(1); 
-		}
-		else if (primerCaracter == "Y") {
-			newcif = "1" + cif.substr(1); 
-		}
-		else if (primerCaracter == "Z") {
-			newcif="2" + cif.substr(1); 
-		}
-		return calcula_letra(newcif); 
-	} else if (primerCaracter.match(/^[ABCDEFGHLM]$/)) { 
-		if (unidad == 10) {
-			unidad=0;
-		} 
-		return unidad;
-	} else { 
-		return calcula_letra(cif); 
-	}
+function reload_tooltips() {
+	$('[data-toggle="tooltip"]').tooltip();
 }

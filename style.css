@@ -78,6 +78,10 @@
     top: 60px;
   }
 
+.col_historic {
+  max-height: 250px;
+  overflow-y: scroll;
+}
 
 /* PANEL DERECHO */
 .panel {
