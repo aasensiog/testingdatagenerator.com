@@ -83,6 +83,8 @@
   overflow-y: scroll;
 }
 
+.hand { cursor: pointer; cursor: hand; }
+
 /* PANEL DERECHO */
 .panel {
     background: transparent;

@@ -5,21 +5,21 @@ $(document).ready(function() {
 		$('#clean_historic_nif').show();
 		var nif = genera_nif();
 		$('#result_nif').val(nif);
-		$('#historial_nif').append('<li><span id="li_'+nif+'">'+nif+'</span> <i class="copy glyphicon glyphicon-copy coloranimation" title="Copiar" data-clipboard-target="#li_'+nif+'" data-toggle="tooltip"></i></li>');
+		$('#historial_nif').append('<li><span id="li_'+nif+'">'+nif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nif+'" data-toggle="tooltip"></i></li>');
 		reload_tooltips();
 	});
 	$('#nie').click(function() {
 		$('#clean_historic_nie').show();
 		var nie = genera_nie();
 		$('#result_nie').val(nie);
-		$('#historial_nie').append('<li><span id="li_'+nie+'">'+nie+'</span> <i class="copy glyphicon glyphicon-copy coloranimation" title="Copiar" data-clipboard-target="#li_'+nie+'" data-toggle="tooltip"></i></li>');
+		$('#historial_nie').append('<li><span id="li_'+nie+'">'+nie+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nie+'" data-toggle="tooltip"></i></li>');
 		reload_tooltips();
 	});
 	$('#cif').click(function() {
 		$('#clean_historic_cif').show();
 		var cif = genera_cif();
 		$('#result_cif').val(cif);
-		$('#historial_cif').append('<li><span id="li_'+cif+'">'+cif+'</span> <i class="copy glyphicon glyphicon-copy coloranimation" title="Copiar" data-clipboard-target="#li_'+cif+'" data-toggle="tooltip"></i></li>');
+		$('#historial_cif').append('<li><span id="li_'+cif+'">'+cif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+cif+'" data-toggle="tooltip"></i></li>');
 		reload_tooltips();
 	});
 
