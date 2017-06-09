@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="keywords"
@@ -29,6 +29,7 @@
     <meta name="theme-color" content="#ffffff">
 
     <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Anonymous+Pro" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!--<link href='https://fonts.googleapis.com/css?family=Handlee' rel='stylesheet' type='text/css'>-->
 
@@ -148,152 +149,168 @@
             </ins>
         </div>
     </div>
-    <div class="page-header">
-        <h1 class='coloranimation'>Generador Validador DNI - Calcula dígito de control DNI</h1>
-        <h2>Genera <span class='coloranimation'>NIF</span>, <span class='coloranimation'>NIE</span> y <span class='coloranimation'>CIF</span> aleatorios válidos</h2>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
-            <div class="alert alert-success"><i class="glyphicon glyphicon-info-sign"></i> <b>Novedad: </b><span class="text">Incorporamos el historial de generaciones!</span></div>
+    <section>
+        <div class="page-header">
+            <h1 class='coloranimation'><b>Generador Validador DNI - Calcula dígito de control DNI</b></h1>
+            <h2><b>Genera <span class='coloranimation'>NIF</span>, <span class='coloranimation'>NIE</span> y <span class='coloranimation'>CIF</span> aleatorios válidos</b></h2>
         </div>
-    </div>
-    <h3>DNI (NIF/NIE/CIF)</h3>
-    <legend><b>Genera</b></legend>
-    <div class="row">
-        <div class='col-md-4'>
-            <div class="input-group input-group-lg">
-                <input type="text" class="form-control" id='result_nif' title="Genera NIF">
-					<span class="input-group-btn">
-						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nif" data-toggle="tooltip"><span
-                                class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='nif'>NIF <span class="glyphicon glyphicon-repeat"></span></button>
-					</span>
+    </section>
+    <br>
+    <section class="secondary">
+        <div class="row">
+            <div class="col-md-12">
+                <i class="glyphicon glyphicon-info-sign"></i> <b>Novedad: </b><span class="text">Incorporamos el historial de generaciones! Y por aportación de <b>César</b>, ahora con orden inverso</span>
             </div>
         </div>
-        <div class='col-md-4'>
-            <div class="input-group input-group-lg">
-                <input type="text" class="form-control" id='result_nie' title="Genera NIE">
-					<span class="input-group-btn">
-						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_nie" data-toggle="tooltip"><span
-                                class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='nie'>NIE <span class="glyphicon glyphicon-repeat"></span></button>
-					</span>
+    </section>
+    <br>
+    <!--<h3>DNI (NIF/NIE/CIF)</h3>-->
+    <section class="primary">
+        <legend><b>Genera</b></legend>
+        <div class="row">
+            <div class='col-md-4 col-sm-12'>
+                <div class="input-group input-group-lg">
+                    <input type="text" class="form-control" id='result_nif' title="Genera NIF">
+                        <span class="input-group-btn">
+                            <button class="btn btn-md btn-default  copy" title="Copiar" data-clipboard-target="#result_nif" data-toggle="tooltip"><span
+                                    class="glyphicon glyphicon-copy"></span></button>
+                            <button class="btn btn-md btn-default " id='nif'>NIF <span class="glyphicon glyphicon-repeat"></span></button>
+                        </span>
+                </div>
+            </div>
+            <div class='col-md-4 col-sm-12'>
+                <div class="input-group input-group-lg">
+                    <input type="text" class="form-control" id='result_nie' title="Genera NIE">
+                        <span class="input-group-btn">
+                            <button class="btn btn-md btn-default  copy" title="Copiar" data-clipboard-target="#result_nie" data-toggle="tooltip"><span
+                                    class="glyphicon glyphicon-copy"></span></button>
+                            <button class="btn btn-md btn-default " id='nie'>NIE <span class="glyphicon glyphicon-repeat"></span></button>
+                        </span>
+                </div>
+            </div>
+            <div class='col-md-4 col-sm-12'>
+                <div class="input-group input-group-lg">
+                    <input type="text" class="form-control" id='result_cif' title="Genera CIF">
+                        <span class="input-group-btn">
+                            <button class="btn btn-md btn-default  copy" title="Copiar" data-clipboard-target="#result_cif" data-toggle="tooltip"><span
+                                    class="glyphicon glyphicon-copy"></span></button>
+                            <button class="btn btn-md btn-default " id='cif'>CIF <span class="glyphicon glyphicon-repeat"></span></button>
+                        </span>
+                </div>
             </div>
         </div>
-        <div class='col-md-4'>
-            <div class="input-group input-group-lg">
-                <input type="text" class="form-control" id='result_cif' title="Genera CIF">
-					<span class="input-group-btn">
-						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#result_cif" data-toggle="tooltip"><span
-                                class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='cif'>CIF <span class="glyphicon glyphicon-repeat"></span></button>
-					</span>
+        <br>
+        <div class="hidden-sm hidden-xs">
+        <legend>
+            <small><i>Historial de generaciones</i></small> <span class="pull-right"><a href="#historial_collapsible" data-toggle="collapse">Mostrar/Esconder</a></span>
+        </legend>
+        <div class="row collapse in" id="historial_collapsible">
+            <div class='col-md-4 col-sm-12'>
+                <h5>NIF</h5>
+                <ul id="historial_nif" class="col_historic">
+                </ul>
+                <ul>
+                    <li id="clean_historic_nif" class="hand"><i class="glyphicon glyphicon-trash"></i> Limpiar</li>
+                </ul>
+            </div>
+            <div class='col-md-4 col-sm-12'>
+                <h5>NIE</h5>
+                <ul id="historial_nie" class="col_historic">
+                </ul>
+                <ul>
+                    <li id="clean_historic_nie" class="hand"><i class="glyphicon glyphicon-trash"></i> Limpiar</li>
+                </ul>
+            </div>
+            <div class='col-md-4 col-sm-12'>
+                <h5>CIF</h5>
+                <ul id="historial_cif" class="col_historic">
+                </ul>
+                <ul>
+                    <li id="clean_historic_cif" class="hand"><i class="glyphicon glyphicon-trash"></i> Limpiar</li>
+                </ul>
             </div>
         </div>
-    </div>
+        </div>
+    </section>
     <br>
-    <legend>
-        <small><i>Historial de generaciones</i></small>
-    </legend>
-    <div class="row">
-        <div class='col-md-4 col_historic'>
-            <h5>NIF</h5>
-            <ol id="historial_nif">
-            </ol>
-            <ul>
-                <li id="clean_historic_nif" class="hand"><i class="glyphicon glyphicon-trash"></i> Limpiar</li>
-            </ul>
-        </div>
-        <div class='col-md-4 col_historic'>
-            <h5>NIE</h5>
-            <ol id="historial_nie">
-            </ol>
-            <ul>
-                <li id="clean_historic_nie" class="hand"><i class="glyphicon glyphicon-trash"></i> Limpiar</li>
-            </ul>
-        </div>
-        <div class='col-md-4 col_historic'>
-            <h5>CIF</h5>
-            <ol id="historial_cif">
-            </ol>
-            <ul>
-                <li id="clean_historic_cif" class="hand"><i class="glyphicon glyphicon-trash"></i> Limpiar</li>
-            </ul>
-        </div>
-    </div>
-    <br>
-    <legend><b>Calcula cifra control</b></legend>
-    <div class="row">
-        <div class='col-md-6'>
-            <div class="input-group input-group-lg">
-                <input type="text" class="form-control" id='cifra_control' maxlength='8' placeholder="Los 8 primeros caracteres del NIF/NIE" title="Calcula NIF/NIE">
-					<span class="input-group-btn">
-						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control" data-toggle="tooltip"><span
+    <section class="primary">
+        <legend><b>Calcula cifra control</b></legend>
+        <div class="row">
+            <div class='col-md-6 col-sm-12'>
+                <div class="input-group input-group-lg">
+                    <input type="text" class="form-control" id='cifra_control' maxlength='8' title="Calcula NIF/NIE">
+                    <span class="input-group-btn">
+                        <button class="btn btn-md btn-default  copy" title="Copiar" data-clipboard-target="#cifra_control" data-toggle="tooltip"><span
                                 class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='cifra_control_btn'>Calcula NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
-					</span>
+                        <button class="btn btn-md btn-default " id='cifra_control_btn'>Calcula NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
+                    </span>
+
+                </div>
+                <span>Los 8 primeros caracteres del NIF/NIE</span>
+                <p id="cifra_control_error" class="text-danger"></p>
             </div>
-            <p id="cifra_control_error" class="text-danger"></p>
-        </div>
-        <div class='col-md-6'>
-            <div class="input-group input-group-lg">
-                <input type="text" class="form-control" id='cifra_control_cif' maxlength='8' placeholder="Los 8 primeros caracteres del CIF" title="Calcula CIF">
-					<span class="input-group-btn">
-						<button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control_cif" data-toggle="tooltip"><span
-                                class="glyphicon glyphicon-copy"></span></button>
-						<button class="btn btn-md btn-default coloranimation" id='cifra_control_cif_btn'>Calcula CIF <span class="glyphicon glyphicon-repeat"></span></button>
-					</span>
+            <div class='col-md-6 col-sm-12'>
+                <div class="input-group input-group-lg">
+                    <input type="text" class="form-control" id='cifra_control_cif' maxlength='8' title="Calcula CIF">
+                        <span class="input-group-btn">
+                            <button class="btn btn-md btn-default  copy" title="Copiar" data-clipboard-target="#cifra_control_cif" data-toggle="tooltip"><span
+                                    class="glyphicon glyphicon-copy"></span></button>
+                            <button class="btn btn-md btn-default " id='cifra_control_cif_btn'>Calcula CIF <span class="glyphicon glyphicon-repeat"></span></button>
+                        </span>
+                </div>
+                <span>Los 8 primeros caracteres del CIF</span>
+                <p id="cifra_control_cif_error" class="text-danger"></p>
             </div>
-            <p id="cifra_control_cif_error" class="text-danger"></p>
         </div>
-    </div>
+    </section>
     <br>
-    <legend>Enlaces relacionados</legend>
-    <div class="row">
-        <div class="col-md-6">
-            <legend>
-                <small>Encode/Decode base64</small>
-            </legend>
-            <a href="http://www.edb64.com" target="_blank"><img class="thumbnail" data-toggle="tooltip" src="img/edb64_thumb.png" alt="edb64.com" title="Ir a http://www.edb64.com"
-                                                                width="400px" height="200px"></a>
+    <section class="primary">
+        <legend><b>Más herramientas</b></legend>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <legend>
+                    <small>Encode/Decode base64</small>
+                </legend>
+                <a href="http://www.edb64.com" target="_blank"><img class="thumbnail" data-toggle="tooltip" src="img/edb64_thumb.png" alt="edb64.com" title="Ir a http://www.edb64.com"
+                                                                    width="400px" height="200px"></a>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <legend>
+                    <small>Generador/Validador CCC e IBAN</small>
+                </legend>
+                <a href="http://generadoriban.es" target="_blank"><img class="thumbnail" data-toggle="tooltip" src="img/generadoriban_thumb.png" alt="generadoriban.es"
+                                                                       title="Ir a http://generadoriban.es" width="400" height="200px"></a>
+            </div>
         </div>
-        <div class="col-md-6">
-            <legend>
-                <small>Generador/Validador CCC e IBAN</small>
-            </legend>
-            <a href="http://generadoriban.es" target="_blank"><img class="thumbnail" data-toggle="tooltip" src="img/generadoriban_thumb.png" alt="generadoriban.es"
-                                                                   title="Ir a http://generadoriban.es" width="400" height="200px"></a>
+    </section>
+    <br>
+    <section class="primary">
+        <div class="row">
+            <div class='col-md-6 col-md-offset-3 col-sm-12 text-center'>
+                <legend><b>Comparte</b></legend>
+                <span class='st_facebook_large' displayText='Facebook'></span>
+                <span class='st_twitter_large' displayText='Tweet'></span>
+                <span class='st_googleplus_large' displayText='Google +'></span>
+                <span class='st_linkedin_large' displayText='LinkedIn'></span>
+                <span class='st_blogger_large' displayText='Blogger'></span>
+                <span class='st_email_large' displayText='Email'></span>
+                <span class='st_delicious_large' displayText='Delicious'></span>
+            </div>
         </div>
-    </div>
-    <br>
-    <br>
-    <br>
-    <br>
-    <div class="row">
-        <div class='col-md-6 col-md-offset-3 text-center'>
-            <legend>Comparte</legend>
-            <span class='st_facebook_large' displayText='Facebook'></span>
-            <span class='st_twitter_large' displayText='Tweet'></span>
-            <span class='st_googleplus_large' displayText='Google +'></span>
-            <span class='st_linkedin_large' displayText='LinkedIn'></span>
-            <span class='st_blogger_large' displayText='Blogger'></span>
-            <span class='st_email_large' displayText='Email'></span>
-            <span class='st_delicious_large' displayText='Delicious'></span>
+        <br>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 text-center">
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                    <input type="hidden" name="cmd" value="_s-xclick">
+                    <input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----MIIHLwYJKoZIhvcNAQcEoIIHIDCCBxwCAQExggEwMIIBLAIBADCBlDCBjjELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtQYXlQYWwgSW5jLjETMBEGA1UECxQKbGl2ZV9jZXJ0czERMA8GA1UEAxQIbGl2ZV9hcGkxHDAaBgkqhkiG9w0BCQEWDXJlQHBheXBhbC5jb20CAQAwDQYJKoZIhvcNAQEBBQAEgYA7Qfv5+skM3l+KNFJt8oTC+UaJhXphGGGNwUDStPJ+jXNmrkefr8DTmBvwoUIoQYNyZkB5qGP5TD0jihB3PqrT2bU5g75b3W7wmzCD6N3pguT2Mr3BZpdcXGL73TvM/CgtfL8t4hs5Tmd2r6KX0QAQ0HDayWB6DzJ66W4clBn/LzELMAkGBSsOAwIaBQAwgawGCSqGSIb3DQEHATAUBggqhkiG9w0DBwQIZrAS1bAaMfKAgYi2+p5AMfKw8hAupWXM7QmB8Okw1IDOGbBGynui0y31xpfu8vFMb4GDVCsFc5B367V4UEwPQ+Hf3/So31VJSzQPc9tfcDrjWaLmI987YMAWW48OLvLtHuR1AAUUoHDG2MIbhRufX6h8veYFqzmE5C3+zR6wXLVk2Y3b9Fz5jzWWbOXIKDx7nrN/oIIDhzCCA4MwggLsoAMCAQICAQAwDQYJKoZIhvcNAQEFBQAwgY4xCzAJBgNVBAYTAlVTMQswCQYDVQQIEwJDQTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLUGF5UGFsIEluYy4xEzARBgNVBAsUCmxpdmVfY2VydHMxETAPBgNVBAMUCGxpdmVfYXBpMRwwGgYJKoZIhvcNAQkBFg1yZUBwYXlwYWwuY29tMB4XDTA0MDIxMzEwMTMxNVoXDTM1MDIxMzEwMTMxNVowgY4xCzAJBgNVBAYTAlVTMQswCQYDVQQIEwJDQTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLUGF5UGFsIEluYy4xEzARBgNVBAsUCmxpdmVfY2VydHMxETAPBgNVBAMUCGxpdmVfYXBpMRwwGgYJKoZIhvcNAQkBFg1yZUBwYXlwYWwuY29tMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDBR07d/ETMS1ycjtkpkvjXZe9k+6CieLuLsPumsJ7QC1odNz3sJiCbs2wC0nLE0uLGaEtXynIgRqIddYCHx88pb5HTXv4SZeuv0Rqq4+axW9PLAAATU8w04qqjaSXgbGLP3NmohqM6bV9kZZwZLR/klDaQGo1u9uDb9lr4Yn+rBQIDAQABo4HuMIHrMB0GA1UdDgQWBBSWn3y7xm8XvVk/UtcKG+wQ1mSUazCBuwYDVR0jBIGzMIGwgBSWn3y7xm8XvVk/UtcKG+wQ1mSUa6GBlKSBkTCBjjELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtQYXlQYWwgSW5jLjETMBEGA1UECxQKbGl2ZV9jZXJ0czERMA8GA1UEAxQIbGl2ZV9hcGkxHDAaBgkqhkiG9w0BCQEWDXJlQHBheXBhbC5jb22CAQAwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQUFAAOBgQCBXzpWmoBa5e9fo6ujionW1hUhPkOBakTr3YCDjbYfvJEiv/2P+IobhOGJr85+XHhN0v4gUkEDI8r2/rNk1m0GA8HKddvTjyGw/XqXa+LSTlDYkqI8OwR8GEYj4efEtcRpRYBxV8KxAW93YDWzFGvruKnnLbDAF6VR5w/cCMn5hzGCAZowggGWAgEBMIGUMIGOMQswCQYDVQQGEwJVUzELMAkGA1UECBMCQ0ExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC1BheVBhbCBJbmMuMRMwEQYDVQQLFApsaXZlX2NlcnRzMREwDwYDVQQDFAhsaXZlX2FwaTEcMBoGCSqGSIb3DQEJARYNcmVAcGF5cGFsLmNvbQIBADAJBgUrDgMCGgUAoF0wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMTUwMzA1MjEyMjM3WjAjBgkqhkiG9w0BCQQxFgQUTh9WsFcRuVMOk7/SXEgcl39RKK4wDQYJKoZIhvcNAQEBBQAEgYABsFeyhFzLfuAuzXf6aTqiqhs/ZYA6RWaj2tOHop9smhpC4+OfqsBvil1woq8TRdG9hZPcyKt4wAFChLXgQNwovAN6oKJtda37dxWCCwuTlPpL91hOpMmbH1BBdLzj9j+5WtTm0YQ1tkyLWLu5ZWcWjZeVQbAAjq11nueNjTmUtA==-----END PKCS7-----
+                    ">
+                    <input type="image" src="https://www.paypalobjects.com/es_ES/ES/i/btn/btn_donate_LG.gif" border="0" name="submit"
+                           alt="PayPal. La forma rápida y segura de pagar en Internet.">
+                    <img alt="paypal" border="0" src="https://www.paypalobjects.com/es_ES/i/scr/pixel.gif" width="1" height="1">
+                </form>
+            </div>
         </div>
-    </div>
-    <br>
-    <div class="row">
-        <div class="col-md-12 text-center">
-            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                <input type="hidden" name="cmd" value="_s-xclick">
-                <input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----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-----END PKCS7-----
-				">
-                <input type="image" src="https://www.paypalobjects.com/es_ES/ES/i/btn/btn_donate_LG.gif" border="0" name="submit"
-                       alt="PayPal. La forma rápida y segura de pagar en Internet.">
-                <img alt="paypal" border="0" src="https://www.paypalobjects.com/es_ES/i/scr/pixel.gif" width="1" height="1">
-            </form>
-        </div>
-    </div>
+    </section>
     <br>
     <div id="rightSLideBar" class="hidden-xs hidden-sm">
         <div class="panel panel-default">
@@ -325,7 +342,7 @@
         <br>
         <div class="row">
             <div class="col-md-8 col-md-offset-2 text-center">
-                <legend><h2 class='coloranimation'>Albert Asensio</h2><comment><a href="http://albertasensio.es" target="_blank">albertasensio.es</a></comment></legend>
+                <legend><h2 class=''>Albert Asensio</h2><comment><a href="http://albertasensio.es" target="_blank">albertasensio.es</a></comment></legend>
                 <p>
                     <button type="button" title="Escribe tus comentarios o dudas" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#myModal"><i class="glyphicon glyphicon-send"></i> Formulario de contacto</button>
                     <a href="https://twitter.com/aasensiog" target="_blank"><img src="img/twitter.png" alt="Twitter" title="Twitter"/></a>
@@ -333,7 +350,7 @@
                     <a href="mailto:me@albertasensio.es"><img alt="Email" title="Email" src="img/mail.png"/></a>
                 </p>
 
-                <p>Agradecimientos: Mar Perez</p>
+                <p>Agradecimientos: Mi QA favorita: <b>Mar Pérez</b></p>
             </div>
             <div class="col-md-8 col-md-offset-2 text-center">
                 <p class="text-muted">Copyright © Generador DNI. All right reserved</p>

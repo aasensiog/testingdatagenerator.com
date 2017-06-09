@@ -1,26 +1,48 @@
 $(document).ready(function() {
 
+	var nif_historic = [],
+		nie_historic = [],
+		cif_historic = [];
+
+	var draw_historic = function(list_id, array) {
+		$(list_id).html('');
+		var array_reversed = array.reverse();
+		$.each(array_reversed, function(i, elem) {
+			var val = elem,
+				number = ("0" + (array_reversed.length - i)).slice(-2);
+			$(list_id).append(
+				'<li>'+number+': <span id="li_'+val+'">'+val+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+val+'" data-toggle="tooltip"></i></li>'
+			);
+			reload_tooltips();
+		});
+	};
 	// #################### GENERADOR DNI ########################
 	$('#nif').click(function() {
 		$('#clean_historic_nif').show();
 		var nif = genera_nif();
 		$('#result_nif').val(nif);
-		$('#historial_nif').append('<li><span id="li_'+nif+'">'+nif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nif+'" data-toggle="tooltip"></i></li>');
-		reload_tooltips();
+		nif_historic.push(nif);
+		draw_historic('#historial_nif', nif_historic);
+		// $('#historial_nif').append('<li><span id="li_'+nif+'">'+nif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nif+'" data-toggle="tooltip"></i></li>');
+		// reload_tooltips();
 	});
 	$('#nie').click(function() {
 		$('#clean_historic_nie').show();
 		var nie = genera_nie();
 		$('#result_nie').val(nie);
-		$('#historial_nie').append('<li><span id="li_'+nie+'">'+nie+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nie+'" data-toggle="tooltip"></i></li>');
-		reload_tooltips();
+		nie_historic.push(nie);
+		draw_historic('#historial_nie', nie_historic);
+		// $('#historial_nie').append('<li><span id="li_'+nie+'">'+nie+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nie+'" data-toggle="tooltip"></i></li>');
+		// reload_tooltips();
 	});
 	$('#cif').click(function() {
 		$('#clean_historic_cif').show();
 		var cif = genera_cif();
 		$('#result_cif').val(cif);
-		$('#historial_cif').append('<li><span id="li_'+cif+'">'+cif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+cif+'" data-toggle="tooltip"></i></li>');
-		reload_tooltips();
+		cif_historic.push(cif);
+		draw_historic('#historial_cif', cif_historic);
+		// $('#historial_cif').append('<li><span id="li_'+cif+'">'+cif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+cif+'" data-toggle="tooltip"></i></li>');
+		// reload_tooltips();
 	});
 
 	$('#nif').click();
@@ -28,17 +50,20 @@ $(document).ready(function() {
 	$('#cif').click();
 
 	$('#clean_historic_nif').click(function() {
-		$('#historial_nif').html('');
+		nif_historic = [];
+		draw_historic('#historial_nif', nif_historic);
 		$(this).hide();
 	});
 
 	$('#clean_historic_nie').click(function() {
-		$('#historial_nie').html('');
+		nie_historic = [];
+		draw_historic('#historial_nie', nie_historic);
 		$(this).hide();
 	});
 
 	$('#clean_historic_cif').click(function() {
-		$('#historial_cif').html('');
+		cif_historic = [];
+		draw_historic('#historial_cif', cif_historic);
 		$(this).hide();
 	});
 
