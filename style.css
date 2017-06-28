@@ -1,88 +1,93 @@
 body {
     font-family: 'Anonymous Pro', monospace;
-    background-color: #f4f4f8;
+    /*background-color: #f4f4f8;*/
 }
 
 section {
-    padding: 5px;
+    padding: 10px;
+    border-left: 8px solid #fee59d;
 }
 
-.primary {
-    background-color: #fee59d;
+.title_border {
+    color: #fee59d;
 }
 
-.secondary {
-    background-color: #9edee6;
-}
+/*.primary {*/
+    /*background-color: #fee59d;*/
+/*}*/
 
-.thirdy {
-    background-color: #fe8b8b;
-}
+/*.secondary {*/
+    /*background-color: #9edee6;*/
+/*}*/
+
+/*.thirdy {*/
+    /*background-color: #fe8b8b;*/
+/*}*/
 
 * {
   border-radius: 0 !important;
 }
 
-.coloranimation {
-    color: #fe5a59;
-}
 /*.coloranimation {*/
-    /*animation: 20s color infinite;*/
-    /*-webkit-animation: 20s color infinite;*/
-  /*}*/
+    /*color: #fe5a59;*/
+/*}*/
+.coloranimation {
+    animation: 20s color infinite;
+    -webkit-animation: 20s color infinite;
+  }
 
-  /*@keyframes color {*/
-    /*0% {*/
-      /*color: #DD1E2F;*/
-    /*}*/
-    /*15% {*/
-      /*color: #EBB035;*/
-    /*}*/
-    /*30% {*/
-      /*color: #06A2CB;*/
-    /*}*/
-    /*45% {*/
-      /*color: #218559;*/
-    /*}*/
-    /*60% {*/
-      /*color: #D0C6B1;*/
-    /*}*/
-    /*75% {*/
-      /*color: #192823;*/
-    /*}*/
-    /*88% {*/
-      /*color: #460eed;*/
-    /*}*/
-    /*100% {*/
-      /*color: #192823;*/
-    /*}*/
-  /*}*/
-  /*@-webkit-keyframes color {*/
-    /*0% {*/
-      /*color: #DD1E2F;*/
-    /*}*/
-    /*15% {*/
-      /*color: #EBB035;*/
-    /*}*/
-    /*30% {*/
-      /*color: #06A2CB;*/
-    /*}*/
-    /*45% {*/
-      /*color: #218559;*/
-    /*}*/
-    /*60% {*/
-      /*color: #D0C6B1;*/
-    /*}*/
-    /*75% {*/
-      /*color: #192823;*/
-    /*}*/
-    /*88% {*/
-      /*color: #460eed;*/
-    /*}*/
-    /*100% {*/
-      /*color: #192823;*/
-    /*}*/
-  /*}*/
+  @keyframes color {
+    0% {
+      color: #DD1E2F;
+    }
+    15% {
+      color: #EBB035;
+    }
+    30% {
+      color: #06A2CB;
+    }
+    45% {
+      color: #218559;
+    }
+    60% {
+      color: #D0C6B1;
+    }
+    75% {
+      color: #192823;
+    }
+    88% {
+      color: #460eed;
+    }
+    100% {
+      color: #192823;
+    }
+  }
+  @-webkit-keyframes color {
+    0% {
+      color: #DD1E2F;
+    }
+    15% {
+      color: #EBB035;
+    }
+    30% {
+      color: #06A2CB;
+    }
+    45% {
+      color: #218559;
+    }
+    60% {
+      color: #D0C6B1;
+    }
+    75% {
+      color: #192823;
+    }
+    88% {
+      color: #460eed;
+    }
+    100% {
+      color: #192823;
+    }
+  }
 
   .footer {
 	background: #e6e6ea;
