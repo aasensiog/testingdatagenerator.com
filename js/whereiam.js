@@ -118,25 +118,7 @@ $(document).ready(function() {
 		}
 	});
 
-
-	// #################### GENERADOR IBAN ########################
-
-	$('#ccc').click(function() {
-		var primer_ccc = genera_ccc();
-		$('#result_ccc').val(IBAN.formatear(primer_ccc));
-		$('#result_ccc_2').val(primer_ccc.split('-').join(''));
-	});
-	$('#iban').click(function() {
-		var primer_iban = genera_iban();
-		$('#result_iban').val(IBAN.formatear(primer_iban));
-		$('#result_iban_2').val(primer_iban);
-	});
-
-	$('#ccc').click();
-	$('#iban').click();
-
-
-	// #################### COMMON ########################
+// #################### COMMON ########################
 
 	new Clipboard('.copy', {
 		text: function(trigger) {
@@ -224,48 +206,6 @@ function calcula_control_cif(cif) {
 	} else {
 		return calcula_letra(cif);
 	}
-}
-
-
-// #################### GENERADOR IBAN ########################
-
-function genera_ccc() {
-	// Habría que comprobar que sólo se han escrito números.
-    var entidad = pad((Math.floor((Math.random() * 10000))).toString(), 4),
-		oficina = pad((Math.floor((Math.random() * 10000))).toString(), 4),
-		cuenta = pad((Math.floor((Math.random() * 10000000000))).toString(), 10),
-		numeroCuenta = entidad + oficina + "--" + cuenta,
-		valores = new Array(1, 2, 4, 8, 5, 10, 9, 7, 3, 6),
-		controlCS = 0,
-		controlCC = 0,
-		i = 0;
-    for (; i <= 7; i++)
-    {
-		controlCS += parseInt(numeroCuenta.charAt(i)) * valores[i + 2];
-    }
-    controlCS = 11 - (controlCS % 11);
-    if (controlCS == 11) {
-		controlCS = 0;
-	}
-    else if (controlCS == 10) {
-		controlCS = 1;
-	}
-
-    for (i = 10; i <= 19; i++)
-    controlCC += parseInt(numeroCuenta.charAt(i)) * valores[i - 10];
-    controlCC = 11 - (controlCC % 11);
-    if (controlCC == 11) {
-		controlCC = 0;
-	}
-    else if (controlCC == 10) {
-		controlCC = 1;
-	}
-
-	return entidad + oficina + controlCS + controlCC + cuenta;
-}
-
-function genera_iban() {
-	return IBAN.convertir(genera_ccc()).split(' ').join('');
 }
 
 // #################### COMMON ########################
