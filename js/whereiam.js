@@ -23,8 +23,6 @@ $(document).ready(function() {
 		$('#result_nif').val(nif);
 		nif_historic.push(nif);
 		draw_historic('#historial_nif', nif_historic);
-		// $('#historial_nif').append('<li><span id="li_'+nif+'">'+nif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nif+'" data-toggle="tooltip"></i></li>');
-		// reload_tooltips();
 	});
 	$('#nie').click(function() {
 		$('#clean_historic_nie').show();
@@ -32,8 +30,6 @@ $(document).ready(function() {
 		$('#result_nie').val(nie);
 		nie_historic.push(nie);
 		draw_historic('#historial_nie', nie_historic);
-		// $('#historial_nie').append('<li><span id="li_'+nie+'">'+nie+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+nie+'" data-toggle="tooltip"></i></li>');
-		// reload_tooltips();
 	});
 	$('#cif').click(function() {
 		$('#clean_historic_cif').show();
@@ -41,8 +37,6 @@ $(document).ready(function() {
 		$('#result_cif').val(cif);
 		cif_historic.push(cif);
 		draw_historic('#historial_cif', cif_historic);
-		// $('#historial_cif').append('<li><span id="li_'+cif+'">'+cif+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+cif+'" data-toggle="tooltip"></i></li>');
-		// reload_tooltips();
 	});
 
 	$('#nif').click();
