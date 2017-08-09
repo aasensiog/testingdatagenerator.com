@@ -6,7 +6,8 @@ $(document).ready(function() {
 
 	var draw_historic = function(list_id, array) {
 		$(list_id).html('');
-		var array_reversed = array.reverse();
+		var copy_array = array.slice();
+		var array_reversed = copy_array.reverse();
 		$.each(array_reversed, function(i, elem) {
 			var val = elem,
 				number = ("0" + (array_reversed.length - i)).slice(-2);
@@ -142,7 +143,7 @@ function genera_cif() {
 	// O P P N N N N N C
 	var O = "ABCDEFGHJNPQRSUVW"; //17 //KLM formato antiguo
 	O = O.charAt(Math.floor(Math.random() * 17));
-	var P = Math.floor((Math.random() * 100) + 1);
+	var P = Math.floor((Math.random() * 100));
 	var N = Math.floor((Math.random() * 100000));
 	var cif = O + pad(P.toString(), 2) + pad(N.toString(), 5);
 	return cif + calcula_control_cif(cif);

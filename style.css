@@ -256,6 +256,10 @@ section {
 
 .hand { cursor: pointer; cursor: hand; }
 
+.yotpo-main .content-review {
+    color: gray;
+}
+
 /* PANEL DERECHO */
 .panel {
     background: transparent;
