@@ -62,6 +62,39 @@ $(document).ready(function() {
 		$(this).hide();
 	});
 
+	//DEPRECATED: remove in 2 months: 22/09/2017
+	// $('#cifra_control_btn').click(function() {
+    //
+	// 	$('#cifra_control_error').text('');
+	// 	var escape = function() {
+	// 		$('#cifra_control_error').text('* Formato inválido');
+	// 	};
+	// 	var string = $('#cifra_control').val(),
+	// 		numero = null;
+	// 	if (string.length == 8) {
+	// 		try {
+	// 			var index = "XYZ".indexOf(string.substr(0, 1));
+	// 			if (index !== -1) { //NIE
+	// 				numero = pad(parseInt(index.toString() + string.substr(1, string.length - 1), 10), 8);
+	// 			} else { //DNI
+	// 				numero = parseInt(string, 10);
+	// 			}
+	// 			if (!isNaN(numero)) {
+	// 				$('#cifra_control').val(string + calcula_letra(numero));
+	// 			} else {
+	// 				escape();
+	// 			}
+    //
+	// 		} catch (e) {
+	// 			escape();
+	// 		}
+    //
+	// 	} else {
+	// 		escape();
+	// 	}
+    //
+	// });
+
 	$('#cifra_control_btn').click(function() {
 
 		$('#cifra_control_error').text('');
@@ -72,16 +105,27 @@ $(document).ready(function() {
 			numero = null;
 		if (string.length == 8) {
 			try {
-				var index = "XYZ".indexOf(string.substr(0, 1));
-				if (index !== -1) { //NIE
+				var primer_digito = string.substr(0, 1);
+				if ("XYZ".indexOf(primer_digito) !== -1) {
+					//NIE
+					var index = "XYZ".indexOf(primer_digito);
 					numero = pad(parseInt(index.toString() + string.substr(1, string.length - 1), 10), 8);
-				} else { //DNI
-					numero = parseInt(string, 10);
-				}
-				if (!isNaN(numero)) {
-					$('#cifra_control').val(string + calcula_letra(numero));
+					if (!isNaN(numero)) {
+						$('#cifra_control').val(string + calcula_letra(numero));
+					} else {
+						escape();
+					}
+				} else if("KLM".indexOf(primer_digito) !== -1) {
+					//Otros NIF
+					$('#cifra_control').val(string + calcula_control_otros_nif(string));
 				} else {
-					escape();
+					//NIF
+					numero = parseInt(string, 10);
+					if (!isNaN(numero)) {
+						$('#cifra_control').val(string + calcula_letra(numero));
+					} else {
+						escape();
+					}
 				}
 
 			} catch (e) {
@@ -201,6 +245,36 @@ function calcula_control_cif(cif) {
 	} else {
 		return calcula_letra(cif);
 	}
+}
+
+function calcula_control_otros_nif(nif) {
+	var valueNIF = nif.substr(1, nif.length - 1);
+	var suma = 0,
+		i = 0;
+	for (i = 1; i < valueNIF.length; i = i + 2) {
+		suma = suma + parseInt(valueNIF.substr(i, 1));
+	}
+	var suma2 = 0;
+	for (i = 0; i < valueNIF.length; i = i + 2) {
+		result = parseInt(valueNIF.substr(i, 1)) * 2;
+		if (String(result).length == 1) {
+			suma2 = suma2 + parseInt(result);
+		} else {
+			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1));
+		}
+	}
+	suma = suma + suma2;
+	var unidad;
+	if (suma > 10 ) {
+		unidad = String(suma).substr(1, 1);
+	} else {
+		unidad = suma;
+	}
+	unidad = 10 - parseInt(unidad);
+
+    var tabla = ['J', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+    return tabla[unidad];
+
 }
 
 // #################### COMMON ########################
