@@ -117,7 +117,11 @@ $(document).ready(function() {
 					}
 				} else if("KLM".indexOf(primer_digito) !== -1) {
 					//Otros NIF
-					$('#cifra_control').val(string + calcula_control_otros_nif(string));
+					// $('#cifra_control').val(string + calcula_control_otros_nif(string));
+
+					//Otros NIF
+					var numero = pad(parseInt(0 + string.substr(1, string.length - 1), 10), 8);
+					$('#cifra_control').val(string + calcula_letra(numero));
 				} else {
 					//NIF
 					numero = parseInt(string, 10);
