@@ -18,7 +18,7 @@ section {
 
 .primary {
     /*background-color: #fee59d;*/
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 0px 0px 0 rgba(0, 0, 0, 0.19);
 }
 
 /*.secondary {*/
@@ -37,8 +37,8 @@ section {
     /*color: #fe5a59;*/
 /*}*/
 .coloranimation {
-    animation: 30s color infinite;
-    -webkit-animation: 30s color infinite;
+    /*animation: 30s color infinite;*/
+    /*-webkit-animation: 30s color infinite;*/
   }
 
 @keyframes color {

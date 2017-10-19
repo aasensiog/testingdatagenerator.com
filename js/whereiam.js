@@ -62,39 +62,6 @@ $(document).ready(function() {
 		$(this).hide();
 	});
 
-	//DEPRECATED: remove in 2 months: 22/09/2017
-	// $('#cifra_control_btn').click(function() {
-    //
-	// 	$('#cifra_control_error').text('');
-	// 	var escape = function() {
-	// 		$('#cifra_control_error').text('* Formato inválido');
-	// 	};
-	// 	var string = $('#cifra_control').val(),
-	// 		numero = null;
-	// 	if (string.length == 8) {
-	// 		try {
-	// 			var index = "XYZ".indexOf(string.substr(0, 1));
-	// 			if (index !== -1) { //NIE
-	// 				numero = pad(parseInt(index.toString() + string.substr(1, string.length - 1), 10), 8);
-	// 			} else { //DNI
-	// 				numero = parseInt(string, 10);
-	// 			}
-	// 			if (!isNaN(numero)) {
-	// 				$('#cifra_control').val(string + calcula_letra(numero));
-	// 			} else {
-	// 				escape();
-	// 			}
-    //
-	// 		} catch (e) {
-	// 			escape();
-	// 		}
-    //
-	// 	} else {
-	// 		escape();
-	// 	}
-    //
-	// });
-
 	$('#cifra_control_btn').click(function() {
 
 		$('#cifra_control_error').text('');
@@ -158,6 +125,18 @@ $(document).ready(function() {
 
 		} else {
 			escape();
+		}
+	});
+
+	$('#cifra_control').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#cifra_control_btn').click();
+		}
+	});
+
+	$('#cifra_control_cif').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#cifra_control_cif_btn').click();
 		}
 	});
 
