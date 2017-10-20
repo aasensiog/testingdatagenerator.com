@@ -1,3 +1,5 @@
+var messages=["COPIADO!","LO TIENES!","PÉGAME!","LO PETARÉ","LO LLEVAS!", "A POR ELLO!", "ME VOY CONTIGO!", "DONDE VAMOS?"];
+
 $(document).ready(function() {
 
 	var nif_historic = [],
@@ -15,27 +17,31 @@ $(document).ready(function() {
 				'<li>'+number+': <span id="li_'+val+'">'+val+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+val+'" data-toggle="tooltip"></i></li>'
 			);
 			reload_tooltips();
+
+			$('.copy').click(function() {
+				$('#copiedModal').modal('show')
+			});
 		});
 	};
 	// #################### GENERADOR DNI ########################
 	$('#nif').click(function() {
 		$('#clean_historic_nif').show();
 		var nif = genera_nif();
-		$('#result_nif').val(nif);
+		$('#result_nif').html(nif);
 		nif_historic.push(nif);
 		draw_historic('#historial_nif', nif_historic);
 	});
 	$('#nie').click(function() {
 		$('#clean_historic_nie').show();
 		var nie = genera_nie();
-		$('#result_nie').val(nie);
+		$('#result_nie').html(nie);
 		nie_historic.push(nie);
 		draw_historic('#historial_nie', nie_historic);
 	});
 	$('#cif').click(function() {
 		$('#clean_historic_cif').show();
 		var cif = genera_cif();
-		$('#result_cif').val(cif);
+		$('#result_cif').html(cif);
 		cif_historic.push(cif);
 		draw_historic('#historial_cif', cif_historic);
 	});
@@ -140,6 +146,7 @@ $(document).ready(function() {
 		}
 	});
 
+
 // #################### COMMON ########################
 
 	new Clipboard('.copy', {
@@ -147,9 +154,32 @@ $(document).ready(function() {
 			return $(trigger.getAttribute('data-clipboard-target')).val();
 		}
 	});
+
+	new Clipboard('.copy_html', {
+		text: function(trigger) {
+			return $(trigger.getAttribute('data-clipboard-target')).html();
+		}
+	});
+
+	$('.copy_html').click(function() {
+		alerta_copiado();
+	});
+
+	$('.copy').click(function() {
+		alerta_copiado();
+	});
+
 	$('[data-toggle="tooltip"]').tooltip();
 
+
 });
+
+var alerta_copiado = function () {
+    $(".copied").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
+    setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
+    setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
+    setTimeout('$(".copied div").removeClass("animateOut")',1400);
+};
 
 // #################### GENERADOR DNI ########################
 
