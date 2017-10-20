@@ -5,10 +5,11 @@ PROD
 <script src="js/iban.min.js"></script>
 <script src="js/app.min.js"></script>
 <script src="js/mail.min.js"></script>
-
+<link rel="stylesheet" href="cssobfuscated.css">
 
 DEV
 --------------------------------------------
 <script src="js/ibanwhereiam.js"></script>
 <script src="js/whereiam.js"></script>
 <script src="js/mailwhereiam.js"></script>
+<link rel="stylesheet" href="style.css">

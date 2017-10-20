@@ -18,9 +18,13 @@ $(document).ready(function() {
 			);
 			reload_tooltips();
 
-			$('.copy').click(function() {
-				$('#copiedModal').modal('show')
-			});
+            $('.copy_html').click(function() {
+                alerta_copiado();
+            });
+
+            $('.copy').click(function() {
+                alerta_copiado();
+            });
 		});
 	};
 	// #################### GENERADOR DNI ########################
@@ -174,13 +178,6 @@ $(document).ready(function() {
 
 });
 
-var alerta_copiado = function () {
-    $(".copied").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
-    setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
-    setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
-    setTimeout('$(".copied div").removeClass("animateOut")',1400);
-};
-
 // #################### GENERADOR DNI ########################
 
 function genera_nif() {
@@ -300,3 +297,10 @@ function pad (str, max) {
 function reload_tooltips() {
 	$('[data-toggle="tooltip"]').tooltip();
 }
+
+var alerta_copiado = function () {
+    $(".copied").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
+    setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
+    setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
+    setTimeout('$(".copied div").removeClass("animateOut")',1400);
+};
