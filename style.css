@@ -258,6 +258,40 @@ section {
 
 .hand { cursor: pointer; cursor: hand; }
 
+.albert_mini {
+    display: block;
+    width: 50%;
+    padding: 7px;
+    padding-left: 15px;
+    border-left: 5px solid;
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    color: #444;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    margin-bottom: 1px;
+}
+.albert_mini:hover{ border-bottom: 0px; color: #fff;text-decoration:none; cursor: hand;}
+.albert_mini{ border-left: 5px solid #3498db; }
+
+.albert_mini:after {
+    content: "";
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 0px;
+    position: absolute;
+    transition: all .3s ease 0s;
+    -webkit-transition: all 0.3s ease 0s;
+    z-index: -1;
+}
+.albert_mini:hover:after{ width: 100%; }
+.albert_mini:after {background: #3498db;}
+
+
+
 
 .albert {
   display: block;
@@ -274,18 +308,8 @@ section {
   -webkit-box-sizing: border-box;
     font-size: x-large;
 }
-
-.white {
-    color: white;
-    text-decoration: underline;
-}
-
 .albert:hover{ border-bottom: 0px; color: #fff;text-decoration:none; cursor: hand;}
 .albert{ border-left: 10px solid #3498db; }
-/*li:nth-child(2) span{ border-left: 10px solid #ffd071; }*/
-/*li:nth-child(3) span{ border-left: 10px solid #f0776c; }*/
-/*li:last-child span{ border-left: 10px solid #1abc9c; }*/
-
 .albert:after {
   content: "";
   height: 100%;
@@ -297,9 +321,10 @@ section {
   -webkit-transition: all 0.3s ease 0s;
   z-index: -1;
 }
-
 .albert:hover:after{ width: 100%; }
 .albert:after {background: #3498db;}
+
+
 
 
 .modal {

@@ -14,7 +14,7 @@ $(document).ready(function() {
 			var val = elem,
 				number = ("0" + (array_reversed.length - i)).slice(-2);
 			$(list_id).append(
-				'<li>'+number+': <span id="li_'+val+'">'+val+'</span> <i class="copy glyphicon glyphicon-copy hand" title="Copiar" data-clipboard-target="#li_'+val+'" data-toggle="tooltip"></i></li>'
+				'<li class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_'+val+'" data-toggle="tooltip">'+number+': <span id="li_'+val+'">'+val+'</span></li>'
 			);
 			reload_tooltips();
 

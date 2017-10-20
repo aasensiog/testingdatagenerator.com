@@ -30,8 +30,6 @@
     <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css?family=Anonymous+Pro" rel="stylesheet">
 
-    <link rel="stylesheet" href="cssobfuscated.css">
-
     <script src="http://code.jquery.com/jquery-2.0.3.min.js"></script>
     <script src="lib/bootstrap/bootstrap.min.js"></script>
     <script src="lib/clipboard.min.js"></script>
@@ -46,10 +44,11 @@
         };
     </script>
     <script src="lib/cookieconsent.min.js"></script>
-
-    <script src="js/iban.min.js"></script>
-    <script src="js/app.min.js"></script>
-    <script src="js/mail.min.js"></script>
+    
+<script src="js/iban.min.js"></script>
+<script src="js/app.min.js"></script>
+<script src="js/mail.min.js"></script>
+<link rel="stylesheet" href="cssobfuscated.css">
 
     <script>
         (function (i, s, o, g, r, a, m) {
@@ -208,7 +207,7 @@
                     <span class="input-group-btn">
                         <button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control" data-toggle="tooltip"><span
                                 class="glyphicon glyphicon-copy"></span></button>
-                        <button class="btn btn-md btn-default coloranimation" id='cifra_control_btn'>NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
+                        <button class="btn btn-md btn-default coloranimation" id='cifra_control_btn' title="Calcula dígito de control" data-toggle="tooltip">NIF/NIE <span class="glyphicon glyphicon-repeat"></span></button>
                     </span>
 
                 </div>
@@ -221,7 +220,7 @@
                         <span class="input-group-btn">
                             <button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control_cif" data-toggle="tooltip"><span
                                     class="glyphicon glyphicon-copy"></span></button>
-                            <button class="btn btn-md btn-default coloranimation" id='cifra_control_cif_btn'>CIF <span class="glyphicon glyphicon-repeat"></span></button>
+                            <button class="btn btn-md btn-default coloranimation" id='cifra_control_cif_btn' title="Calcula dígito de control" data-toggle="tooltip">CIF <span class="glyphicon glyphicon-repeat"></span></button>
                         </span>
                 </div>
                 <span>Los 8 primeros caracteres del CIF</span>
