@@ -1,4 +1,5 @@
-var messages=["COPIADO!","LO TIENES!","PÉGAME!","LO PETARÉ","LO LLEVAS!", "A POR ELLO!", "ME VOY CONTIGO!", "DONDE VAMOS?"];
+// var messages=["COPIADO!","LO TIENES!","PÉGAME!","LO PETARÉ","LO LLEVAS!", "A POR ELLO!", "ME VOY CONTIGO!", "DONDE VAMOS?"];
+var messages=["COPIADO!"];
 
 $(document).ready(function() {
 
@@ -299,8 +300,14 @@ function reload_tooltips() {
 }
 
 var alerta_copiado = function () {
-    $(".copied").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
-    setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
-    setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
-    setTimeout('$(".copied div").removeClass("animateOut")',1400);
+	$(".snackbar").addClass("show");
+    setTimeout(function(){
+		$(".snackbar").removeClass("show");
+	}, 1000);
+
+
+    // $(".snackbar").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
+    // setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
+    // setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
+    // setTimeout('$(".copied div").removeClass("animateOut")',1400);
 };
