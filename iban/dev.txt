@@ -1,0 +1,20 @@
+http://www.jsobfuscate.com/index.php
+
+PROD
+--------------------------------------------
+<script src="js/iban.min.js"></script>
+<script src="js/app.min.js"></script>
+<script src="../js/mail.min.js"></script>
+<script src="../js/launcherobfuscated.js"></script>
+<link rel="stylesheet" href="../css/launcherobfuscated.css">
+<link rel="stylesheet" href="../css/cssobfuscated.css">
+
+
+DEV
+--------------------------------------------
+<script src="js/ibanwhereiam.js"></script>
+<script src="js/whereiam.js"></script>
+<script src="../js/mailwhereiam.js"></script>
+<script src="../js/launcher_whereiam.js"></script>
+<link rel="stylesheet" href="../css/launcher_whereiam.css">
+<link rel="stylesheet" href="../css/style.css">
