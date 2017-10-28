@@ -29,6 +29,7 @@
 
     <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css?family=Anonymous+Pro" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <script src="http://code.jquery.com/jquery-2.0.3.min.js"></script>
@@ -45,6 +46,7 @@
         };
     </script>
     <script src="lib/cookieconsent.min.js"></script>
+
 
 <script src="js/iban.min.js"></script>
 <script src="js/app.min.js"></script>
@@ -117,6 +119,10 @@
 	    <div><i class="glyphicon glyphicon-ok"></i> COPIADO!</div>
 	</div>
 
+    <div class="copied">
+	    <div>COPIADO!</div>
+	</div>
+
     <div class="row">
         <div class='col-md-8 text-center'>
             <!--&lt;!&ndash; generadordni_top &ndash;&gt;-->
@@ -154,7 +160,7 @@
             <div class='col-md-4 col-sm-12'>
                 <div class="col-xs-8">
                     <span class="albert copy_html hand" data-clipboard-target="#result_nif" data-toggle="tooltip" title="Click para copiar">
-                        <span id='result_nif'></span>
+                        <span id='result_nif' class="number"></span>
                     </span>
                 </div>
                 <div class="col-xs-4">
@@ -164,7 +170,7 @@
             <div class='col-md-4 col-sm-12'>
                 <div class="col-xs-8">
                     <span class="albert copy_html hand" data-clipboard-target="#result_nie" data-toggle="tooltip" title="Click para copiar">
-                        <span id='result_nie'></span>
+                        <span id='result_nie' class="number"></span>
                     </span>
                 </div>
                 <div class="col-xs-4">
@@ -174,7 +180,7 @@
             <div class='col-md-4 col-sm-12'>
                 <div class="col-xs-8">
                     <span class="albert copy_html hand" data-clipboard-target="#result_cif" data-toggle="tooltip" title="Click para copiar">
-                        <span id='result_cif'></span>
+                        <span id='result_cif' class="number"></span>
                     </span>
                 </div>
                 <div class="col-xs-4">
@@ -223,7 +229,7 @@
         <div class="row">
             <div class='col-md-6 col-sm-12'>
                 <div class="input-group input-group-lg">
-                    <input type="text" class="form-control" id='cifra_control' maxlength='8' title="Calcula NIF/NIE" placeholder="Ej. 12345678">
+                    <input type="text" class="form-control number" id='cifra_control' maxlength='8' title="Calcula NIF/NIE" placeholder="Ej. 12345678">
                     <span class="input-group-btn">
                         <button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control" data-toggle="tooltip"><span
                                 class="glyphicon glyphicon-copy"></span></button>
@@ -236,7 +242,7 @@
             </div>
             <div class='col-md-6 col-sm-12'>
                 <div class="input-group input-group-lg">
-                    <input type="text" class="form-control" id='cifra_control_cif' maxlength='8' title="Calcula CIF" placeholder="Ej. J0378695">
+                    <input type="text" class="form-control number" id='cifra_control_cif' maxlength='8' title="Calcula CIF" placeholder="Ej. J0378695">
                         <span class="input-group-btn">
                             <button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#cifra_control_cif" data-toggle="tooltip"><span
                                     class="glyphicon glyphicon-copy"></span></button>

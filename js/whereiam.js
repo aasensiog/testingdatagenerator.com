@@ -15,7 +15,7 @@ $(document).ready(function() {
 			var val = elem,
 				number = ("0" + (array_reversed.length - i)).slice(-2);
 			$(list_id).append(
-				'<li class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_'+val+'" data-toggle="tooltip">'+number+': <span id="li_'+val+'">'+val+'</span></li>'
+				'<li class="albert_mini copy_html hand number" title="Copiar" data-clipboard-target="#li_'+val+'" data-toggle="tooltip">'+number+': <span id="li_'+val+'">'+val+'</span></li>'
 			);
 			reload_tooltips();
 
@@ -306,8 +306,8 @@ var alerta_copiado = function () {
 	}, 1000);
 
 
-    // $(".snackbar").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
-    // setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
-    // setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
-    // setTimeout('$(".copied div").removeClass("animateOut")',1400);
+    //$(".copied").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
+    //setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
+    //setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
+    //setTimeout('$(".copied div").removeClass("animateOut")',1400);
 };
