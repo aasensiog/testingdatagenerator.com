@@ -1,0 +1,25 @@
+http://www.jsobfuscate.com/index.php
+
+PROD
+--------------------------------------------
+<script src="../js/mail.min.js"></script>
+<script src="../js/launcherobfuscated.js"></script>
+<script src="js/app.min.js"></script>
+<link rel="stylesheet" href="../css/launcherobfuscated.css">
+<link rel="stylesheet" href="../css/cssobfuscated.css">
+
+
+DEV
+--------------------------------------------
+<script src="js/whereiam.js"></script>
+<script src="../js/mailwhereiam.js"></script>
+<script src="../js/launcher_whereiam.js"></script>
+<link rel="stylesheet" href="../css/launcher_whereiam.css">
+<link rel="stylesheet" href="../css/style.css">
+
+
+
+Cada una de estas partes tiene un limite:
+    La parte local no puede exceder los 64 caracteres.
+    La parte del dominio no puede ser más de 255 caracteres.
+Sumadas ambas partes, la longitud máxima es 320 caracteres.
