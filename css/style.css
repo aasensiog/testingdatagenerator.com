@@ -63,6 +63,10 @@ section {
     width: 200px;
 }
 
+.borrar {
+    list-style-type: none;
+}
+
 /*.coloranimation {*/
     /*color: #3498db;*/
 /*}*/
