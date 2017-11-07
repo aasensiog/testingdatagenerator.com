@@ -33,7 +33,7 @@ body {
 }
 
 section {
-    padding: 10px;
+    padding: 1px 20px 10px 20px;
     border-left: 8px solid #3498db;
 }
 
@@ -63,13 +63,13 @@ section {
     width: 200px;
 }
 
-.coloranimation {
-    color: #3498db;
-}
 /*.coloranimation {*/
-    /*animation: 30s color infinite;*/
-    /*-webkit-animation: 30s color infinite;*/
-  /*}*/
+    /*color: #3498db;*/
+/*}*/
+.coloranimation {
+    animation: 30s color infinite;
+    -webkit-animation: 30s color infinite;
+  }
 
 @keyframes color {
     0% {
