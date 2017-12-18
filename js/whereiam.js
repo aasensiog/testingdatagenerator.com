@@ -35,6 +35,13 @@ $(document).ready(function() {
 		$('#result_nif').html(nif);
 		nif_historic.push(nif);
 		draw_historic('#historial_nif', nif_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Button',
+			eventAction: 'generate',
+			eventLabel: 'NIF'
+		});
+
 	});
 	$('#nie').click(function() {
 		$('#clean_historic_nie').show();
@@ -42,6 +49,12 @@ $(document).ready(function() {
 		$('#result_nie').html(nie);
 		nie_historic.push(nie);
 		draw_historic('#historial_nie', nie_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Button',
+			eventAction: 'generate',
+			eventLabel: 'NIE'
+		});
 	});
 	$('#cif').click(function() {
 		$('#clean_historic_cif').show();
@@ -49,6 +62,12 @@ $(document).ready(function() {
 		$('#result_cif').html(cif);
 		cif_historic.push(cif);
 		draw_historic('#historial_cif', cif_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Button',
+			eventAction: 'generate',
+			eventLabel: 'CIF'
+		});
 	});
 
 	$('#nif').click();
@@ -310,4 +329,14 @@ var alerta_copiado = function () {
     //setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
     //setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
     //setTimeout('$(".copied div").removeClass("animateOut")',1400);
+};
+
+var download = function(filename, text) {
+	var element = document.createElement('a');
+	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+	element.setAttribute('download', filename);
+	element.style.display = 'none';
+	document.body.appendChild(element);
+	element.click();
+	document.body.removeChild(element);
 };
