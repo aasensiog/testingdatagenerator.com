@@ -37,7 +37,7 @@ $(document).ready(function() {
 		draw_historic('#historial_nif', nif_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'Button',
+			eventCategory: 'NIF',
 			eventAction: 'generate',
 			eventLabel: 'NIF'
 		});
@@ -51,7 +51,7 @@ $(document).ready(function() {
 		draw_historic('#historial_nie', nie_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'Button',
+			eventCategory: 'NIE',
 			eventAction: 'generate',
 			eventLabel: 'NIE'
 		});
@@ -64,7 +64,7 @@ $(document).ready(function() {
 		draw_historic('#historial_cif', cif_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'Button',
+			eventCategory: 'CIF',
 			eventAction: 'generate',
 			eventLabel: 'CIF'
 		});

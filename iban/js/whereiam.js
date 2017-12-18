@@ -35,6 +35,12 @@ $(document).ready(function() {
 
 		ccc_historic.push(IBAN.formatear(primer_ccc));
 		draw_historic('#historial_ccc', ccc_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'CCC',
+			eventAction: 'generate',
+			eventLabel: 'CCC'
+		});
 	});
 
 	$('#iban').click(function() {
@@ -45,6 +51,12 @@ $(document).ready(function() {
 
 		iban_historic.push(IBAN.formatear(primer_iban));
 		draw_historic('#historial_iban', iban_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'IBAN',
+			eventAction: 'generate',
+			eventLabel: 'IBAN'
+		});
 	});
 
 	$('#tarjeta').click(function() {
@@ -55,6 +67,12 @@ $(document).ready(function() {
 
 		tarjeta_historic.push(IBAN.formatear(tarjeta));
 		draw_historic('#historial_tarjeta', tarjeta_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'Tarjeta',
+			eventAction: 'generate',
+			eventLabel: 'Tarjeta'
+		});
 	});
 
 
