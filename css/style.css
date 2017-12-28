@@ -11,10 +11,6 @@ body {
   /*background-size: cover;*/
 }
 
-.number {
-    font-family: 'Anonymous Pro', monospace;
-}
-
 @media (min-width: 978px) {
     .container {
         width: 90%;
