@@ -31,6 +31,7 @@ $(document).ready(function() {
 	// #################### GENERADOR DNI ########################
 	$('#nif').click(function() {
 		$('#clean_historic_nif').show();
+		$('#download_nif').show();
 		var nif = genera_nif();
 		$('#result_nif').html(nif);
 		nif_historic.push(nif);
@@ -45,6 +46,7 @@ $(document).ready(function() {
 	});
 	$('#nie').click(function() {
 		$('#clean_historic_nie').show();
+		$('#download_nie').show();
 		var nie = genera_nie();
 		$('#result_nie').html(nie);
 		nie_historic.push(nie);
@@ -58,6 +60,7 @@ $(document).ready(function() {
 	});
 	$('#cif').click(function() {
 		$('#clean_historic_cif').show();
+		$('#download_cif').show();
 		var cif = genera_cif();
 		$('#result_cif').html(cif);
 		cif_historic.push(cif);
@@ -78,19 +81,38 @@ $(document).ready(function() {
 		nif_historic = [];
 		draw_historic('#historial_nif', nif_historic);
 		$(this).hide();
+		$('#download_nif').hide();
 	});
 
 	$('#clean_historic_nie').click(function() {
 		nie_historic = [];
 		draw_historic('#historial_nie', nie_historic);
 		$(this).hide();
+		$('#download_nie').hide();
 	});
 
 	$('#clean_historic_cif').click(function() {
 		cif_historic = [];
 		draw_historic('#historial_cif', cif_historic);
 		$(this).hide();
+		$('#download_cif').hide();
 	});
+
+	$('#download_nif').click(function() {
+		var texto = nif_historic.join("\r\n");
+		download('lista_nifs.txt', texto);
+	});
+
+	$('#download_nie').click(function() {
+		var texto = nie_historic.join("\r\n");
+		download('lista_nies.txt', texto);
+	});
+
+	$('#download_cif').click(function() {
+		var texto = cif_historic.join("\r\n");
+		download('lista_cifs.txt', texto);
+	});
+
 
 	$('#cifra_control_btn').click(function() {
 
