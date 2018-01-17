@@ -202,7 +202,9 @@ function calcula_dc(numeroCuenta) {
 }
 
 function genera_ccc() {
-	var entidad = pad((Math.floor((Math.random() * 10000))).toString(), 4),
+
+    var entidad = bancos[Math.floor(Math.random() * bancos.length)],
+	//var entidad = pad((Math.floor((Math.random() * 10000))).toString(), 4),
 		oficina = pad((Math.floor((Math.random() * 10000))).toString(), 4),
 		cuenta = pad((Math.floor((Math.random() * 10000000000))).toString(), 10),
 		numeroCuenta = entidad + oficina + "--" + cuenta;
