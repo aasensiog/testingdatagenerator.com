@@ -10,7 +10,7 @@ PROD
 
 DEV
 --------------------------------------------
-<script src="js/whereiam.js"></script>
+<script src="js/passwordwhereiam.js"></script>
 <script src="../js/launcher_whereiam.js"></script>
 <link rel="stylesheet" href="../css/launcher_whereiam.css">
 <link rel="stylesheet" href="../css/style.css">
@@ -46,10 +46,10 @@ Bonus:
 
 Password Text Range:
 
-    >= 90: Very Secure
-    >= 80: Secure
-    >= 70: Very Strong
-    >= 60: Strong
-    >= 50: Average
-    >= 25: Weak
-    >= 0: Very Weak
+>= 90: Very Secure
+>= 80: Secure
+>= 70: Very Strong
+>= 60: Strong
+>= 50: Average
+>= 25: Weak
+>= 0: Very Weak

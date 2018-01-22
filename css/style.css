@@ -234,6 +234,10 @@ section {
   max-height: 480px;
   overflow-y: scroll;
 }
+.col_password {
+  max-height: 350px;
+  overflow-y: scroll;
+}
 
 .hand { cursor: pointer; cursor: hand; }
 

@@ -2,6 +2,8 @@
  * Created by aasensio on 19/1/18.
  */
 
+var password_scores = [];
+
 $(document).ready(function() {
 
     var password_historic = [];
@@ -16,7 +18,7 @@ $(document).ready(function() {
 				val_id = val.replace(/\s+/g, '-').toLowerCase(),
                 score = checkPassword(val);
 			$(list_id).append(
-				'<li class="albert copy_html hand" title="Copiar" data-clipboard-target="#li_'+number+'" data-toggle="tooltip">' + number + ': <span id="li_'+number+'">'+val+'</span> <span class="text-muted">Longitud: '+ val.length +'</span>'
+				'<li class="albert copy hand" title="Copiar" data-clipboard-target="#li_'+number+'" data-toggle="tooltip" value="'+val+'">' + number + ': <span id="li_'+number+'">'+val+'</span> <span class="text-muted">Longitud: '+ val.length +'</span>'
                 +
                 '<div class="progress" title="'+ title_from_score(score) +'" data-toggle="tooltip"><div class="progress-bar progress-bar-striped '+ color_from_score(score) +'" role="progressbar" aria-valuenow="'+score+'" aria-valuemin="0" aria-valuemax="100" style="width: ' + score + '%">'+score+' puntos</div></div>'
                 +
@@ -56,19 +58,37 @@ $(document).ready(function() {
 		draw_historic('#historial_password', password_historic);
 	});
 
-
-
-
-	for(var i=0; i<10; i++) {
+	for(var i=0; i<3; i++) {
 		$('#password_6_btn').click();
 	}
-
 
 	$('#clean_historic_password').click(function() {
 		password_historic = [];
 		draw_historic('#historial_password', password_historic);
 		$(this).hide();
 	});
+
+    $('#password_input').keyup(function() {
+        var password = $(this).val(),
+            $password_result = $('#password_result'),
+            $score_details = $('#score_details');
+        if (!password) {
+            $password_result.html('<p>Sin resultados</p>');
+            $score_details.html('');
+        } else {
+            var score = checkPassword(password);
+            $password_result.html(
+                '<div class="progress" title="'+ title_from_score(score) +'" data-toggle="tooltip"><div class="progress-bar progress-bar-striped '+ color_from_score(score) +'" role="progressbar" aria-valuenow="'+score+'" aria-valuemin="0" aria-valuemax="100" style="width: ' + score + '%">'+score+' puntos</div></div>'
+            );
+            var scores = '';
+            $score_details.html('');
+            $.each(password_scores, function(i, val) {
+                scores += '<li class="list-group-item">'+val+'</li>';
+            });
+            $score_details.html(scores);
+        }
+        $('[data-toggle="tooltip"]').tooltip();
+    });
 
 
 // #################### COMMON ########################
@@ -145,6 +165,7 @@ function countContain(strPassword, strCheck)
 
 function checkPassword(strPassword)
 {
+    password_scores = [];
     // Reset combination count
     var nScore = 0;
 
@@ -152,14 +173,17 @@ function checkPassword(strPassword)
     // -- Less than 4 characters
     if (strPassword.length < 5) {
         nScore += 5;
+        password_scores.push('5: Longitud menor a 5 caracteres');
     }
     // -- 5 to 7 characters
     else if (strPassword.length > 4 && strPassword.length < 8) {
         nScore += 10;
+        password_scores.push('10: Longitud entre 5 y 7 caracteres');
     }
     // -- 8 or more
     else if (strPassword.length > 7) {
         nScore += 25;
+        password_scores.push('25: Longitud mayor a 7 caracteres');
     }
 
     // Letters
@@ -169,10 +193,12 @@ function checkPassword(strPassword)
     // -- Letters are all lower case
     if (nUpperCount == 0 && nLowerCount != 0) {
         nScore += 10;
+        password_scores.push('10: Solo minúsculas');
     }
     // -- Letters are upper case and lower case
     else if (nUpperCount != 0 && nLowerCount != 0) {
         nScore += 20;
+        password_scores.push('+20: Combinación de mayúsculas y minúsculas');
     }
 
     // Numbers
@@ -180,10 +206,12 @@ function checkPassword(strPassword)
     // -- 1 number
     if (nNumberCount == 1) {
         nScore += 10;
+        password_scores.push('+10: Contiene 1 número');
     }
     // -- 3 or more numbers
     if (nNumberCount >= 3) {
         nScore += 20;
+        password_scores.push('+20: Contiene más de 2 números');
     }
 
     // Characters
@@ -191,24 +219,29 @@ function checkPassword(strPassword)
     // -- 1 character
     if (nCharacterCount == 1) {
         nScore += 10;
+        password_scores.push('+10: Contiene 1 caracter especial');
     }
     // -- More than 1 character
     if (nCharacterCount > 1) {
         nScore += 25;
+        password_scores.push('+25: Contiene más de 1 caracter especial');
     }
 
     // Bonus
     // -- Letters and numbers
     if (nNumberCount != 0 && nLowerUpperCount != 0) {
         nScore += 2;
+        password_scores.push('+2: Combina letras y números');
     }
     // -- Letters, numbers, and characters
     if (nNumberCount != 0 && nLowerUpperCount != 0 && nCharacterCount != 0) {
         nScore += 3;
+        password_scores.push('+3: Combina letras, números y caracteres especiales');
     }
     // -- Mixed case letters, numbers, and characters
     if (nNumberCount != 0 && nUpperCount != 0 && nLowerCount != 0 && nCharacterCount != 0) {
         nScore += 5;
+        password_scores.push('+5: Combina letras mayúsculas y minúsculas, números y caracteres especiales');
     }
 
 
