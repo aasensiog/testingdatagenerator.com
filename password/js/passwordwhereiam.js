@@ -173,17 +173,17 @@ function checkPassword(strPassword)
     // -- Less than 4 characters
     if (strPassword.length < 5) {
         nScore += 5;
-        password_scores.push('5: Longitud menor a 5 caracteres');
+        password_scores.push('+5: Longitud menor a 5 caracteres');
     }
     // -- 5 to 7 characters
     else if (strPassword.length > 4 && strPassword.length < 8) {
         nScore += 10;
-        password_scores.push('10: Longitud entre 5 y 7 caracteres');
+        password_scores.push('+10: Longitud entre 5 y 7 caracteres');
     }
     // -- 8 or more
     else if (strPassword.length > 7) {
         nScore += 25;
-        password_scores.push('25: Longitud mayor a 7 caracteres');
+        password_scores.push('+25: Longitud mayor a 7 caracteres');
     }
 
     // Letters
@@ -193,7 +193,7 @@ function checkPassword(strPassword)
     // -- Letters are all lower case
     if (nUpperCount == 0 && nLowerCount != 0) {
         nScore += 10;
-        password_scores.push('10: Solo minúsculas');
+        password_scores.push('+10: Solo minúsculas');
     }
     // -- Letters are upper case and lower case
     else if (nUpperCount != 0 && nLowerCount != 0) {
