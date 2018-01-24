@@ -15,7 +15,6 @@ $(document).ready(function() {
 		$.each(array_reversed, function(i, elem) {
 			var val = elem,
 				number = ("0" + (array_reversed.length - i)).slice(-2),
-				val_id = val.replace(/\s+/g, '-').toLowerCase(),
                 score = checkPassword(val);
 			$(list_id).append(
 				'<li class="albert copy hand" title="Copiar" data-clipboard-target="#li_'+number+'" data-toggle="tooltip" value="'+val+'">' + number + ': <span id="li_'+number+'">'+val+'</span> <span class="text-muted">Longitud: '+ val.length +'</span>'
@@ -37,25 +36,52 @@ $(document).ready(function() {
 	};
 
 	$('#password_6_btn').click(function() {
+        var lower = !!$('#lowercase').is(':checked'),
+            upper = !!$('#uppercase').is(':checked'),
+            numbers = !!$('#numbers').is(':checked'),
+            special = !!$('#special').is(':checked');
 		$('#clean_historic_password').show();
-		var password = genera_password(6);
-		password_historic.push(password);
-		draw_historic('#historial_password', password_historic);
+		var password = genera_password(6, lower, upper, numbers, special);
+        if (password) {
+            $('#generation_error').hide();
+            password_historic.push(password);
+            draw_historic('#historial_password', password_historic);
+        } else {
+            $('#generation_error').show();
+        }
 	});
 
 	$('#password_8_btn').click(function() {
+        var lower = !!$('#lowercase').is(':checked'),
+            upper = !!$('#uppercase').is(':checked'),
+            numbers = !!$('#numbers').is(':checked'),
+            special = !!$('#special').is(':checked');
 		$('#clean_historic_password').show();
-		var password = genera_password(8);
-		password_historic.push(password);
-		draw_historic('#historial_password', password_historic);
+		var password = genera_password(8, lower, upper, numbers, special);
+        if (password) {
+            $('#generation_error').hide();
+            password_historic.push(password);
+            draw_historic('#historial_password', password_historic);
+        } else {
+            $('#generation_error').show();
+        }
 	});
 
 	$('#password_custom_btn').click(function() {
+        var lower = !!$('#lowercase').is(':checked'),
+            upper = !!$('#uppercase').is(':checked'),
+            numbers = !!$('#numbers').is(':checked'),
+            special = !!$('#special').is(':checked');
 		$('#clean_historic_password').show();
         var length = $('#custom_length').val();
-		var password = genera_password(length);
-		password_historic.push(password);
-		draw_historic('#historial_password', password_historic);
+		var password = genera_password(length, lower, upper, numbers, special);
+        if (password) {
+            $('#generation_error').hide();
+            password_historic.push(password);
+            draw_historic('#historial_password', password_historic);
+        } else {
+            $('#generation_error').show();
+        }
 	});
 
 	for(var i=0; i<3; i++) {
@@ -90,6 +116,24 @@ $(document).ready(function() {
         $('[data-toggle="tooltip"]').tooltip();
     });
 
+    $('#lowercase_span').click(function() {
+        $('#lowercase').prop('checked', !$('#lowercase').is(':checked'));
+    });
+
+    $('#uppercase_span').click(function() {
+        $('#uppercase').prop('checked', !$('#uppercase').is(':checked'));
+    });
+
+    $('#numbers_span').click(function() {
+        $('#numbers').prop('checked', !$('#numbers').is(':checked'));
+    });
+
+    $('#special_span').click(function() {
+        $('#special').prop('checked', !$('#special').is(':checked'));
+    });
+
+    $('#generation_error').hide();
+
 
 // #################### COMMON ########################
 
@@ -118,23 +162,38 @@ $(document).ready(function() {
 });
 
 
-function genera_password( len ) {
+function genera_password( len ,lowercase, uppercase, numbers, special) {
     var length = (len)?(len):(10);
-    var string = "abcdefghijklmnopqrstuvwxyz"; //to upper
+    var lower = "abcdefghijklmnopqrstuvwxyz";
+    var upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     var numeric = '0123456789';
     var punctuation = '!@#$%^&*()_+~`|}{[]\:;?><,./-=';
     var password = "";
     var character = "";
+
+    if (len == 0 || len > 1000 || (!lowercase && !uppercase && !numbers && !special)) {
+        return null;
+    }
     // var crunch = true;
     while(password.length < length){
-        var entity1 = Math.ceil(string.length * Math.random() * Math.random());
-        var entity2 = Math.ceil(numeric.length * Math.random() * Math.random());
-        var entity3 = Math.ceil(punctuation.length * Math.random() * Math.random());
-        var hold = string.charAt( entity1 );
-        hold = (entity1 % 2 == 0) ? (hold.toUpperCase()) : (hold);
-        character += hold;
-        character += numeric.charAt( entity2 );
-        character += punctuation.charAt( entity3 );
+        var entityLower = Math.ceil(lower.length * Math.random() * Math.random());
+        var entityUpper = Math.ceil(upper.length * Math.random() * Math.random());
+        var entityNumber = Math.ceil(numeric.length * Math.random() * Math.random());
+        var entitySpecial = Math.ceil(punctuation.length * Math.random() * Math.random());
+        // var hold = string.charAt( entity1 );
+        // hold = (entity1 % 2 == 0) ? (hold.toUpperCase()) : (hold);
+        if (lowercase) {
+            character += lower.charAt(entityLower);
+        }
+        if (uppercase) {
+            character += upper.charAt(entityUpper);
+        }
+        if (numbers) {
+            character += numeric.charAt(entityNumber);
+        }
+        if (special) {
+            character += punctuation.charAt(entitySpecial);
+        }
         password = character;
     }
     if (password.length > len) {

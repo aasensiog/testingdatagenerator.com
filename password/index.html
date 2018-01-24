@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns="http://www.w3.org/1999/html">
+<html lang="es" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
 <head>
 
     <title>Generador CONTRASEÑAS</title>
@@ -130,19 +130,30 @@
         <br>
         <div class="row">
             <div class='col-md-12'>
-                <div class="col-md-6">
+                <div class="col-md-9">
                     <div class="input-group input-group-lg">
+                        <span class="input-group-addon hand" title="Contiene minúsculas" data-toggle="tooltip" id="lowercase_span">
+                            <input type="checkbox" checked="checked" id="lowercase" readonly> a-z</input>
+                        </span>
+                        <span class="input-group-addon hand" title="Contiene mayúsculas" data-toggle="tooltip" id="uppercase_span">
+                            <input type="checkbox" checked="checked" id="uppercase" readonly> A-Z</input>
+                        </span>
+                        <span class="input-group-addon hand" title="Contiene números" data-toggle="tooltip" id="numbers_span">
+                            <input type="checkbox" checked="checked" id="numbers" readonly> 0-9</input>
+                        </span>
+                        <span class="input-group-addon hand" title="Contiene caracteres especiales" data-toggle="tooltip" id="special_span">
+                            <input type="checkbox" checked="checked" id="special" readonly> #$</input>
+                        </span>
                         <div class="input-group-btn">
                             <button class="btn btn-default btn-lg coloranimation" id="password_6_btn"><span class="glyphicon glyphicon-repeat"></span> Contraseña (6)</button>
                             <button class="btn btn-default btn-lg coloranimation" id="password_8_btn"><span class="glyphicon glyphicon-repeat"></span> Constraseña (8)</button>
                         </div>
-                        <input type="number" class="form-control" title="Longitud" placeholder="10" id="custom_length" min="4" max="100" value="10">
+                        <input type="number" class="form-control" title="Longitud" placeholder="10" id="custom_length" min="4" max="1000" value="10">
                         <div class="input-group-btn">
                             <button class="btn btn-lg btn-default coloranimation" id='password_custom_btn' data-toggle="tooltip" title="Genera otra">Contraseña <span class="glyphicon glyphicon-repeat"></span></button>
                         </div>
                     </div>
                 </div>
-
 
                 <button class="btn btn-default btn-lg pull-right" id="clean_historic_password"><i class="glyphicon glyphicon-trash"></i> Limpiar</button>
             </div>
@@ -150,6 +161,7 @@
         <br>
         <div class="row">
             <div class='col-md-12'>
+                <p id="generation_error">No se puede generar la contraseña con los datos introducidos</p>
                 <ul id="historial_password" class="col_password">
                 </ul>
             </div>
@@ -162,11 +174,17 @@
         <h2><b>Calcula</b> <span class="text-muted">que tan segura es tu contraseña</span></h2>
         <br>
         <div class="row">
-            <div class='col-md-6'>
-                <input class="form-control input-lg" placeholder="Escribe tu contraseña" id="password_input">
-                <p class="text-muted"><i class="glyphicon glyphicon-info-sign"></i> La contraseña introducida no será usada, enviada ni almacenada en ningún sistema</p>
+            <div class='col-md-6 col-sm-12'>
+                <div class="input-group input-group-lg">
+                    <input class="form-control" placeholder="Escribe tu contraseña" id="password_input">
+                    <span class="input-group-btn">
+                        <button class="btn btn-md btn-default coloranimation copy" title="Copiar" data-clipboard-target="#password_input" data-toggle="tooltip"><i class="glyphicon glyphicon-copy"></i></button>
+                    </span>
+                </div>
+                <span class="text-muted"><i class="glyphicon glyphicon-info-sign"></i> La contraseña introducida no será usada, enviada ni almacenada en ningún sistema</span>
+
             </div>
-            <div class='col-md-6'>
+            <div class='col-md-6 col-sm-12'>
                 <div id="password_result"></div>
                 <ul class="list-group" id="score_details"></ul>
             </div>
