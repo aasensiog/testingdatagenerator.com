@@ -6,7 +6,7 @@ PROD
 <script src="js/iban.min.js"></script>
 <script src="js/app.min.js"></script>
 <script src="js/mail.min.js"></script>
-<script src="js/launcherobfuscated.js"></script>
+<script src="js/launcher.min.js"></script>
 <link rel="stylesheet" href="css/cssobfuscated.css">
 <link rel="stylesheet" href="css/launcherobfuscated.css">
 

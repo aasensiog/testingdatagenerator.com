@@ -2,8 +2,9 @@ http://www.jsobfuscate.com/index.php
 
 PROD
 --------------------------------------------
-<script src="../js/launcherobfuscated.js"></script>
+<script src="../js/launcher.min.js"></script>
 <script src="js/app.min.js"></script>
+<script src="../js/mail.min.js"></script>
 <link rel="stylesheet" href="../css/launcherobfuscated.css">
 <link rel="stylesheet" href="../css/cssobfuscated.css">
 
@@ -12,6 +13,7 @@ DEV
 --------------------------------------------
 <script src="js/passwordwhereiam.js"></script>
 <script src="../js/launcher_whereiam.js"></script>
+<script src="../js/mailwhereiam.js"></script>
 <link rel="stylesheet" href="../css/launcher_whereiam.css">
 <link rel="stylesheet" href="../css/style.css">
 
