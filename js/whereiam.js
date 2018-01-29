@@ -361,4 +361,10 @@ var download = function(filename, text) {
 	document.body.appendChild(element);
 	element.click();
 	document.body.removeChild(element);
+    ga('send', {
+        hitType: 'event',
+        eventCategory: 'DOWNLOAD_FILE',
+        eventAction: 'DOWNLOAD',
+        eventLabel: 'DOWNLOAD_FILE'
+    });
 };

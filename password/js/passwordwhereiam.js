@@ -49,6 +49,13 @@ $(document).ready(function() {
         } else {
             $('#generation_error').show();
         }
+
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'PASSWORD 6',
+            eventAction: 'GENERATE',
+            eventLabel: 'PASSWORD'
+        });
 	});
 
 	$('#password_8_btn').click(function() {
@@ -65,6 +72,13 @@ $(document).ready(function() {
         } else {
             $('#generation_error').show();
         }
+
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'PASSWORD 8',
+            eventAction: 'GENERATE',
+            eventLabel: 'PASSWORD'
+        });
 	});
 
 	$('#password_custom_btn').click(function() {
@@ -82,6 +96,13 @@ $(document).ready(function() {
         } else {
             $('#generation_error').show();
         }
+
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'PASSWORD CUSTOM',
+            eventAction: 'GENERATE',
+            eventLabel: 'PASSWORD'
+        });
 	});
 
 	for(var i=0; i<3; i++) {
@@ -102,6 +123,14 @@ $(document).ready(function() {
             $password_result.html('<p>Sin resultados</p>');
             $score_details.html('');
         } else {
+
+
+            ga('send', {
+                hitType: 'event',
+                eventCategory: 'PASSWORD CALCULATE',
+                eventAction: 'CALCULATE',
+                eventLabel: 'PASSWORD'
+            });
             var score = checkPassword(password);
             $password_result.html(
                 '<div class="progress" title="'+ title_from_score(score) +'" data-toggle="tooltip"><div class="progress-bar progress-bar-striped '+ color_from_score(score) +'" role="progressbar" aria-valuenow="'+score+'" aria-valuemin="0" aria-valuemax="100" style="width: ' + score + '%">'+score+' puntos</div></div>'

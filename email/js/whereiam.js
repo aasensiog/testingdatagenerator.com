@@ -43,6 +43,12 @@ $(document).ready(function() {
 		var email = genera_email(1, 10, false);
 		email_historic.push(email);
 		draw_historic('#historial_email', email_historic);
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'EMAIL SHORT',
+            eventAction: 'GENERATE',
+            eventLabel: 'EMAIL'
+        });
 	});
 
 	$('#email_lg_btn').click(function() {
@@ -50,6 +56,12 @@ $(document).ready(function() {
 		var email = genera_email(32, 64, false);
 		email_historic.push(email);
 		draw_historic('#historial_email', email_historic);
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'EMAIL LONG',
+            eventAction: 'GENERATE',
+            eventLabel: 'EMAIL'
+        });
 	});
 
 	for(var i=0; i<10; i++) {
