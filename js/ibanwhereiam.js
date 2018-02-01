@@ -250,7 +250,7 @@ var IBAN = (function()
       convertir: convertir,
       calcular: calcular,
       validar: validar,
-      formatear: formatear,
+      formatear: formatear
     };
 
 })();

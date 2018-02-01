@@ -100,6 +100,7 @@ $(document).ready(function() {
 			return $(trigger.getAttribute('data-clipboard-target')).html();
 		}
 	});
+	
 	$('.copy_html').click(function() {
 		alerta_copiado();
 		// Generamos nuevos

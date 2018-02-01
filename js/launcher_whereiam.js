@@ -52,7 +52,8 @@ $(document).ready(function () {
         event.stopPropagation();
     });
 
-    // $('.app-launcher').hide();
+    // $('.app-launcher').toggle();
+
 
 });
 
