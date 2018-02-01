@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width; initial-scale=1.0">
     <meta name="description" content="Genera DNI, CIF y NIE aleatorios válidos. Calcula el dígito de control. Totalmente gratuíto y sin límites!">
 
-    <title>Generador Full-Equip</title>
+    <title>Generador ALL in 1</title>
 
     <link rel="apple-touch-icon" sizes="57x57" href="favicon/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="favicon/apple-icon-60x60.png">
@@ -47,13 +47,15 @@
     <script src="lib/cookieconsent.min.js"></script>
 
 
-<script src="../iban/js/ibanwhereiam.js"></script>
-<script src="../iban/js/bancoswhereiam.js"></script>
-<script src="../js/mailwhereiam.js"></script>
-<script src="../js/launcher_whereiam.js"></script>
-<script src="js/whereiam.js"></script>
-<link rel="stylesheet" href="./../css/launcher_whereiam.css">
-<link rel="stylesheet" href="./../css/style.css">
+
+<script src="../iban/js/iban.min.js"></script>
+<script src="../iban/js/bancos.min.js"></script>
+<script src="../js/mail.min.js"></script>
+<script src="../js/launcher.min.js"></script>
+<script src="js/app.min.js"></script>
+<link rel="stylesheet" href="../css/launcherobfuscated.css">
+<link rel="stylesheet" href="../css/cssobfuscated.css">
+<link rel="stylesheet" href="css/cssobfuscated.css">
 
 
 <link rel="stylesheet" href="css/style.css">
@@ -106,16 +108,19 @@
         <div class="apps">
             <ul class="first-set">
                 <li>
-                    <a href="#" title="Generador DNI" data-toggle="tooltip"><img src="favicon/favicon-32x32.png"/><br>DNI</a>
+                    <a href="../index.html" title="Generador DNI" data-toggle="tooltip"><img src="../favicon/favicon-32x32.png"/><br>DNI</a>
                 </li>
                 <li>
-                    <a href="iban/index.html" title="Generador IBAN" data-toggle="tooltip"><img src="iban/favicon/favicon-32x32.png"/><br>IBAN</a>
+                    <a href="../iban/index.html" title="Generador IBAN" data-toggle="tooltip"><img src="../iban/favicon/favicon-32x32.png"/><br>IBAN</a>
                 </li>
                 <li>
-                    <a href="email/index.html" title="Generador EMAIL" data-toggle="tooltip"><img src="email/favicon/favicon-32x32.png"/><br>EMAIL</a>
+                    <a href="../email/index.html" title="Generador EMAIL" data-toggle="tooltip"><img src="../email/favicon/favicon-32x32.png"/><br>EMAIL</a>
                 </li>
                 <li>
-                    <a href="password/index.html" title="Generador CONTRASEÑAS" data-toggle="tooltip"><img src="password/favicon/favicon-32x32.png"/><br>CONTRASEÑA</a>
+                    <a href="../password/index.html" title="Generador CONTRASEÑAS" data-toggle="tooltip"><img src="../password/favicon/favicon-32x32.png"/><br>CONTRASEÑA</a>
+                </li>
+                <li>
+                    <a href="#" title="ALL in 1" data-toggle="tooltip"><img src="favicon/favicon-32x32.png"/><br><b>ALL in 1</b></a>
                 </li>
             </ul>
         </div>
@@ -160,7 +165,7 @@
             </div>
         </div>
     </div>
-
+    <h1 class="text-center coloranimation"><b><img src="favicon/favicon-32x32.png"> ALL in 1</b></h1>
     <h2 class="text-center">Porqué cada segundo cuenta...</h2>
 
     <section>
@@ -209,11 +214,19 @@
         </div>
     </section>
     <br>
+    <section>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="well text-center">Construyendo nuevas funcionalidades...</div>
+            </div>
+        </div>
+    </section>
+    <br>
     <section class="thirdy">
         <div class="row text-center">
             <div class='col-md-12'>
                 <span class="albert_big albert_thirdy hand" data-toggle="tooltip" title="Click para regenerar todo">
-                    <span>REGENERA TODO</span>
+                    <span><i class="glyphicon glyphicon-repeat"></i> REGENERA TODO</span>
                 </span>
             </div>
         </div>
@@ -230,9 +243,9 @@
                 <legend><h2 class='coloranimation'>Albert Asensio</h2><comment><a href="http://albertasensio.es" target="_blank">albertasensio.es</a></comment></legend>
                 <p>
                     <button type="button" title="Escribe tus comentarios o dudas" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#myModal"><i class="glyphicon glyphicon-send"></i> Formulario de contacto</button>
-                    <a href="https://twitter.com/aasensiog" target="_blank"><img src="img/twitter.png" alt="Twitter" title="Twitter"/></a>
-                    <a href="https://es.linkedin.com/in/albertasensio" target="_blank"><img src="img/linkedin.png" alt="LinkedIn" title="LinkedIn"/></a>
-                    <a href="mailto:me@albertasensio.es"><img alt="Email" title="Email" src="img/mail.png"/></a>
+                    <a href="https://twitter.com/aasensiog" target="_blank"><img src="../img/twitter.png" alt="Twitter" title="Twitter"/></a>
+                    <a href="https://es.linkedin.com/in/albertasensio" target="_blank"><img src="../img/linkedin.png" alt="LinkedIn" title="LinkedIn"/></a>
+                    <a href="mailto:me@albertasensio.es"><img alt="Email" title="Email" src="../img/mail.png"/></a>
                 </p>
 
                 <p>Agradecimientos: Mar Perez</p>

@@ -81,6 +81,12 @@ $(document).ready(function() {
         nuevo_iban();
         nuevo_ccc();
         nuevo_tarjeta();
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'ALLin1',
+			eventAction: 'generate',
+			eventLabel: 'REGENERA_TODO'
+		});
     };
 
     // #################### GO ########################

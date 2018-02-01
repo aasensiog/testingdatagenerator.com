@@ -20,19 +20,19 @@ fi
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ index.html
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ sitemap.xml
 
-cd css
+cd css/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/css/ *obfuscated*
 
-cd ../js
+cd ../js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/js/ *.min.js
 
-cd ../email/js
+cd ../email/js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/email/js/ *.min.js
 
 cd ../
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/email/ index.html
 
-cd ../iban/js
+cd ../iban/js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/iban/js/ *.min.js
 
 cd ../
@@ -43,4 +43,14 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/password/js/ *.mi
 
 cd ../
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/password/ index.html
+
+cd ../allin1/js/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/allin1/js/ *.min.js
+
+cd ../css/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/allin1/css/ *obfuscated*
+
+cd ../
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/allin1/ index.html
+
 

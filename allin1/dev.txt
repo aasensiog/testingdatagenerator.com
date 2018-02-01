@@ -9,6 +9,7 @@ PROD
 <script src="js/app.min.js"></script>
 <link rel="stylesheet" href="../css/launcherobfuscated.css">
 <link rel="stylesheet" href="../css/cssobfuscated.css">
+<link rel="stylesheet" href="css/cssobfuscated.css">
 
 
 DEV
@@ -20,3 +21,4 @@ DEV
 <script src="js/whereiam.js"></script>
 <link rel="stylesheet" href="../css/launcher_whereiam.css">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/style.css">
