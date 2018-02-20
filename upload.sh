@@ -6,7 +6,7 @@ PASS=$1          #This is the password for the FTP user.
 
 # Call 1. Uses the ftp command with the -inv switches. 
 #-i turns off interactive prompting. 
-#-n Restrains FTP from attempting the auto-login feature. 
+#-n Restrains FTP from attempting the auto-login feature.
 #-v enables verbose and progress. 
 
 $PASS
