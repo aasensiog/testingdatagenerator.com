@@ -8,7 +8,6 @@ body {
     /*width: 50%;*/
     padding: 7px;
     padding-left: 15px;
-    border: 1px dashed #3498db;
     border-left: 6px solid #3498db;
     position: relative;
     z-index: 2;
@@ -35,5 +34,5 @@ body {
 .albert_big:after {background: #3498db;}
 
 
-.albert_thirdy{ border: 1px dashed #fe8b8b; border-left: 6px solid #fe8b8b; }
+.albert_thirdy{ border-left: 6px solid #fe8b8b; }
 .albert_thirdy:after {background: #fe8b8b;}
