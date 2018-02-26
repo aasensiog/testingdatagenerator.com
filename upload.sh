@@ -27,6 +27,9 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/css/ *obfuscated*
 cd ../js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/js/ *.min.js
 
+cd ../lib/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/lib/ *.min.js
+
 cd ../email/js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/email/js/ *.min.js
 
