@@ -17,7 +17,9 @@ printf "Fin\n"
 exit
 fi
 
-ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ index.html
+
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ *.html
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ *.shtml
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ sitemap.xml
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ ads.txt
 
