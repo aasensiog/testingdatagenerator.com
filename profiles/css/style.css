@@ -1,0 +1,38 @@
+body {
+    background-color: rgba(255, 255, 255, .2);
+}
+
+
+.albert_big {
+    display: block;
+    /*width: 50%;*/
+    padding: 7px;
+    padding-left: 15px;
+    border-left: 6px solid #3498db;
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    color: #444;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    font-size: xx-large;
+}
+.albert_big:hover{ border-bottom: 0px; border-top: 0px; border-right: 0px; color: #fff;text-decoration:none; cursor: hand;}
+.albert_big:after {
+    content: "";
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 0px;
+    position: absolute;
+    transition: all .3s ease 0s;
+    -webkit-transition: all 0.3s ease 0s;
+    z-index: -1;
+}
+.albert_big:hover:after{ width: 100%; }
+.albert_big:after {background: #3498db;}
+
+
+.albert_thirdy{ border-left: 6px solid #fe8b8b; }
+.albert_thirdy:after {background: #fe8b8b;}
