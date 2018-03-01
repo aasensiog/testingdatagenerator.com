@@ -1243,7 +1243,8 @@ $(document).ready(function() {
 			avatar_url = genera_avatar_url(chico),
 			fecha_nacimiento = genera_fecha_nacimiento(),
 			telefono = genera_telefono(),
-			email = genera_email(8, 20, false);
+			email = genera_email(8, 20, false),
+			username = genera_username(nombre, fecha_nacimiento);
 
 		$('#result_nif').html(nif);
 		$('#result_nombre').html(nombre);
@@ -1256,6 +1257,7 @@ $(document).ready(function() {
 		$('#result_fecha_nacimiento').html(fecha_nacimiento);
 		$('#result_telefono').html(telefono);
 		$('#result_email').html(email);
+		$('#result_username').html(username);
 	};
 
     // #################### GO ########################
@@ -1302,6 +1304,10 @@ function genera_fecha_nacimiento() {
 function genera_telefono() {
 	var prefijo = (Math.floor((Math.random() * 100)) % 2 == 0)? '6' : '7';
 	return prefijo + pad(Math.floor((Math.random() * 10000000)).toString(), 8);
+}
+
+function genera_username(nombre, fecha_nacimiento) {
+	return nombre.replace(/ /g,'').toLowerCase() + '_' + fecha_nacimiento.substring(fecha_nacimiento.length - 2, fecha_nacimiento.length);
 }
 
 function genera_nif() {

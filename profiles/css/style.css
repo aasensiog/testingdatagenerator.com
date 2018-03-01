@@ -36,3 +36,8 @@ body {
 
 .albert_thirdy{ border-left: 6px solid #fe8b8b; }
 .albert_thirdy:after {background: #fe8b8b;}
+
+section {
+    border-left: 0px;
+    /*background-color: lightgray;*/
+}
