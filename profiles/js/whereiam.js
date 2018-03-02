@@ -1303,6 +1303,8 @@ $(document).ready(function() {
 		$('#result_tarjeta').html(tarjeta);
 		$('#result_tarjeta_fecha').html(tarjeta_fecha);
 		$('#result_tarjeta_cvc').html(tarjeta_cvc);
+
+        reload_tooltips();
 	};
 
     // #################### GO ########################
