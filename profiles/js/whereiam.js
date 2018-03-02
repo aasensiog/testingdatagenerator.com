@@ -1288,6 +1288,8 @@ $(document).ready(function() {
 		$('#result_apellido2').html(apellido2);
 		$('#result_iban').html(iban);
 		$('#result_avatar').attr('src', avatar_url);
+        $('#result_avatar').attr('data-toggle', 'tooltip');
+        $('#result_avatar').attr('title', nombre + ' ' + apellido1 + ' ' + apellido2);
 		$('#result_nombre_completo').html(nombre + ' ' + apellido1 + ' ' + apellido2);
 		$('#result_fecha_nacimiento').html(fecha_nacimiento);
 		$('#result_telefono').html(telefono);

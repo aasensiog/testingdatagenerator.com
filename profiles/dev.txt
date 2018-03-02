@@ -2,23 +2,23 @@ http://www.jsobfuscate.com/index.php
 
 PROD
 --------------------------------------------
-<script src="../iban/js/iban.min.js"></script>
-<script src="../iban/js/bancos.min.js"></script>
-<script src="../js/mail.min.js"></script>
-<script src="../js/launcher.min.js"></script>
-<script src="js/app.min.js"></script>
-<link rel="stylesheet" href="../css/launcherobfuscated.css">
-<link rel="stylesheet" href="../css/cssobfuscated.css">
-<link rel="stylesheet" href="css/cssobfuscated.css">
+    <script src="../js/mail.min.js"></script>
+    <script src="../js/launcher.min.js"></script>
+    <script src="../iban/js/iban.min.js"></script>
+    <script src="../iban/js/bancos.min.js"></script>
+    <script src="../email/js/app.min.js"></script>
+    <script src="../password/js/app.min.js"></script>
+    <script src="../js/app.min.js"></script>
+
+    <script src="js/municipios.min.js"></script>
+    <script src="js/provincias.min.js"></script>
+    <script src="js/app.min.js"></script>
+
+    <link rel="stylesheet" href="../css/launcherobfuscated.css">
+    <link rel="stylesheet" href="../css/cssobfuscated.css">
+
+    <link rel="stylesheet" href="css/cssobfuscated.css">
 
 
 DEV
 --------------------------------------------
-<script src="../iban/js/ibanwhereiam.js"></script>
-<script src="../iban/js/bancoswhereiam.js"></script>
-<script src="../js/mailwhereiam.js"></script>
-<script src="../js/launcher_whereiam.js"></script>
-<script src="js/whereiam.js"></script>
-<link rel="stylesheet" href="../css/launcher_whereiam.css">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="css/style.css">

@@ -87,26 +87,23 @@
 
 <div class="menu hidden-xs hidden-sm">
     <div class="list-group">
-        <li class="list-group-item text-center" title="Aplicaciones" data-toggle="tooltip" data-placement="right">
-            <b>APPS<br><i class="glyphicon glyphicon-th"></i></b>
-        </li>
         <a href="../index.html" class="list-group-item text-center" title="Generador DNI" data-toggle="tooltip" data-placement="right">
-            <h4><img src="../favicon/favicon-32x32.png"/></h4>DNI
+            <h4><img src="../favicon/favicon-32x32.png"/></h4>
         </a>
         <a href="../iban/index.html" class="list-group-item text-center" title="Generador IBAN" data-toggle="tooltip" data-placement="right">
-            <h4><img src="../iban/favicon/favicon-32x32.png"/></h4>IBAN
+            <h4><img src="../iban/favicon/favicon-32x32.png"/></h4>
         </a>
-        <a href="../email/index.html" class="list-group-item text-center" title="Generador EMAIL" data-toggle="tooltip" data-placement="right">
-            <h4><img src="../email/favicon/favicon-32x32.png"/></h4>Email
+        <a href="../email/index.html" class="list-group-item text-center" title="Generador Email" data-toggle="tooltip" data-placement="right">
+            <h4><img src="../email/favicon/favicon-32x32.png"/></h4>
         </a>
-        <a href="#" class="list-group-item text-center active" title="Generador CONTRASEÑAS" data-toggle="tooltip" data-placement="right">
-            <h4><img src="favicon/favicon-32x32.png"/></h4>PSSWD
+        <a href="#" class="list-group-item text-center active" title="Generador Contraseñas" data-toggle="tooltip" data-placement="right">
+            <h4><img src="favicon/favicon-32x32.png"/></h4>
         </a>
-        <a href="../allin1/index.html" class="list-group-item text-center" title="TODO en 1" data-toggle="tooltip" data-placement="right">
-            <h4><img src="../allin1/favicon/favicon-32x32.png"/></h4>ALLin1
+        <a href="../allin1/index.html" class="list-group-item text-center" title="Generador Todo en 1" data-toggle="tooltip" data-placement="right">
+            <h4><img src="../allin1/favicon/favicon-32x32.png"/></h4>
         </a>
         <a href="../profiles/index.html" class="list-group-item text-center" title="Generador de perfiles" data-toggle="tooltip" data-placement="right">
-            <h4><img src="../profiles/favicon/favicon-32x32.png"/></h4>Perfiles
+            <h4><img src="../profiles/favicon/favicon-32x32.png"/></h4>
         </a>
     </div>
 </div>
@@ -157,32 +154,31 @@
         <br>
         <div class="row">
             <div class='col-md-12'>
-                <div class="col-md-10">
-                    <div class="input-group input-group-lg">
-                        <span class="input-group-addon hand" title="Contiene minúsculas" data-toggle="tooltip" id="lowercase_span">
-                            <input type="checkbox" checked="checked" id="lowercase" readonly> a-z</input>
-                        </span>
-                        <span class="input-group-addon hand" title="Contiene mayúsculas" data-toggle="tooltip" id="uppercase_span">
-                            <input type="checkbox" checked="checked" id="uppercase" readonly> A-Z</input>
-                        </span>
-                        <span class="input-group-addon hand" title="Contiene números" data-toggle="tooltip" id="numbers_span">
-                            <input type="checkbox" checked="checked" id="numbers" readonly> 0-9</input>
-                        </span>
-                        <span class="input-group-addon hand" title="Contiene caracteres especiales" data-toggle="tooltip" id="special_span">
-                            <input type="checkbox" checked="checked" id="special" readonly> #$</input>
-                        </span>
-                        <div class="input-group-btn">
-                            <button class="btn btn-default btn-lg coloranimation" id="password_6_btn"><span class="glyphicon glyphicon-repeat"></span> Contraseña (6)</button>
-                            <button class="btn btn-default btn-lg coloranimation" id="password_8_btn"><span class="glyphicon glyphicon-repeat"></span> Constraseña (8)</button>
-                        </div>
-                        <input type="number" class="form-control" title="Longitud" placeholder="10" id="custom_length" min="4" max="1000" value="10">
-                        <div class="input-group-btn">
-                            <button class="btn btn-lg btn-default coloranimation" id='password_custom_btn' data-toggle="tooltip" title="Genera otra">Contraseña <span class="glyphicon glyphicon-repeat"></span></button>
-                        </div>
+                <div class="input-group input-group-lg">
+                    <span class="input-group-addon hand" title="Contiene minúsculas" data-toggle="tooltip" id="lowercase_span">
+                        <input type="checkbox" checked="checked" id="lowercase" readonly> a-z</input>
+                    </span>
+                    <span class="input-group-addon hand" title="Contiene mayúsculas" data-toggle="tooltip" id="uppercase_span">
+                        <input type="checkbox" checked="checked" id="uppercase" readonly> A-Z</input>
+                    </span>
+                    <span class="input-group-addon hand" title="Contiene números" data-toggle="tooltip" id="numbers_span">
+                        <input type="checkbox" checked="checked" id="numbers" readonly> 0-9</input>
+                    </span>
+                    <span class="input-group-addon hand" title="Contiene caracteres especiales" data-toggle="tooltip" id="special_span">
+                        <input type="checkbox" checked="checked" id="special" readonly> #$</input>
+                    </span>
+                    <div class="input-group-btn">
+                        <button class="btn btn-default btn-lg coloranimation" id="password_6_btn"><span class="glyphicon glyphicon-repeat"></span> Contraseña (6)</button>
+                        <button class="btn btn-default btn-lg coloranimation" id="password_8_btn"><span class="glyphicon glyphicon-repeat"></span> Constraseña (8)</button>
+                    </div>
+                    <input type="number" class="form-control" title="Longitud" placeholder="10" id="custom_length" min="4" max="1000" value="10">
+                    <div class="input-group-btn">
+                        <button class="btn btn-lg btn-default coloranimation" id='password_custom_btn' data-toggle="tooltip" title="Genera otra">Contraseña <span class="glyphicon glyphicon-repeat"></span></button>
+                    </div>
+                    <div class="input-group-btn">
+                        <button class="btn btn-default btn-lg pull-right" id="clean_historic_password" title="Limpiar histórico" data-toggle="tooltip"><i class="glyphicon glyphicon-trash"></i></button>
                     </div>
                 </div>
-
-                <button class="btn btn-default btn-lg pull-right" id="clean_historic_password"><i class="glyphicon glyphicon-trash"></i></button>
             </div>
         </div>
         <br>
