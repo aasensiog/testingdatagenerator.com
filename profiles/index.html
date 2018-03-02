@@ -59,14 +59,16 @@
     <script src="../iban/js/iban.min.js"></script>
     <script src="../iban/js/bancos.min.js"></script>
     <script src="../email/js/app.min.js"></script>
+    <script src="../password/js/app.min.js"></script>
     <script src="../js/app.min.js"></script>
     <!--<script src="js/app.min.js"></script>-->
-    <script src="js/whereiam.js"></script>
+    <script src="js/municipios.min.js"></script>
+    <script src="js/provincias.min.js"></script>
+    <script src="js/app.min.js"></script>
 
     <link rel="stylesheet" href="../css/launcherobfuscated.css">
     <link rel="stylesheet" href="../css/cssobfuscated.css">
-    <!--<link rel="stylesheet" href="css/cssobfuscated.css">-->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cssobfuscated.css">
 
     <script>
         (function (i, s, o, g, r, a, m) {
@@ -126,7 +128,7 @@
             <h4><img src="../password/favicon/favicon-32x32.png"/></h4>PSSWD
         </a>
         <a href="../allin1/index.html" class="list-group-item text-center" title="Generador All in 1" data-toggle="tooltip" data-placement="right">
-            <h4><img src="../allin1/favicon/favicon-32x32.png"/></h4>All in 1
+            <h4><img src="../allin1/favicon/favicon-32x32.png"/></h4>ALLIn1
         </a>
         <a href="#" class="list-group-item text-center active" title="Generador de perfiles" data-toggle="tooltip" data-placement="right">
             <h4><img src="favicon/favicon-32x32.png"/></h4>Perfiles
@@ -156,10 +158,10 @@
     </div>
     <h1 class="text-center coloranimation"><b><img src="favicon/favicon-32x32.png"> Genera perfiles de usuario</b></h1>
     <h2 class="text-center">Yo me lo guiso, yo me lo como...</h2>
-    <br><br>
+    <br>
     <section class="secondary">
         <div class="row">
-            <h3>Datos personales</h3>
+            <legend><h2>Datos personales</h2></legend>
             <div class="col-md-3">
                 <img id="result_avatar" src="#"/>
             </div>
@@ -205,7 +207,7 @@
     <br>
     <section class="secondary">
         <div class="row">
-            <h3>Datos de contacto</h3>
+            <legend><h2>Datos de contacto</h2></legend>
             <div class="col-md-6">
                 <span class="albert copy_html hand" data-clipboard-target="#result_email" data-toggle="tooltip" title="Click para copiar">
                     <i class="glyphicon glyphicon-envelope"></i> <span id='result_email'></span>
@@ -216,35 +218,80 @@
                     <i class="glyphicon glyphicon-phone"></i> <span id='result_telefono'></span>
                 </span>
             </div>
+
+            <div class="col-md-4">
+                <span class="albert copy_html hand" data-clipboard-target="#result_direccion" data-toggle="tooltip" title="Click para copiar">
+                    <i class="glyphicon glyphicon-home"></i> <span id='result_direccion'></span>
+                </span>
+            </div>
+            <div class="col-md-2">
+                <span class="albert copy_html hand" data-clipboard-target="#result_codigo_postal" data-toggle="tooltip" title="Click para copiar">
+                    CP: <span id='result_codigo_postal'></span>
+                </span>
+            </div>
+            <div class="col-md-3">
+                <span class="albert copy_html hand" data-clipboard-target="#result_municipio" data-toggle="tooltip" title="Click para copiar">
+                    <span id='result_municipio'></span>
+                </span>
+            </div>
+            <div class="col-md-3">
+                <span class="albert copy_html hand" data-clipboard-target="#result_provincia" data-toggle="tooltip" title="Click para copiar">
+                    <span id='result_provincia'></span>
+                </span>
+            </div>
         </div>
     </section>
     <br>
     <section class="secondary">
 
         <div class="row">
-            <h3>Datos de usuario</h3>
+            <legend><h2>Datos de usuario</h2></legend>
             <div class="col-md-6">
                 <span class="albert copy_html hand" data-clipboard-target="#result_username" data-toggle="tooltip" title="Click para copiar">
                     <i class="glyphicon glyphicon-user"></i> <span id='result_username'></span>
                 </span>
             </div>
             <div class="col-md-6">
-                <span class="albert copy_html hand" data-clipboard-target="#result_telefono" data-toggle="tooltip" title="Click para copiar">
+                <span class="albert copy_html hand" data-clipboard-target="#result_password" data-toggle="tooltip" title="Click para copiar">
                     <i class="glyphicon glyphicon-lock"></i> <span id='result_password'></span>
                 </span>
             </div>
         </div>
     </section>
     <br>
-    <section class="thirdy">
-        <div class="row text-center">
-            <div class='col-md-12'>
-                <span class="albert_big albert_thirdy hand" data-toggle="tooltip" title="Click para regenerar todo">
-                    <span><i class="glyphicon glyphicon-repeat"></i> Nuevo perfil</span>
+    <section class="secondary">
+
+        <div class="row">
+            <legend><h2>Datos de pago</h2></legend>
+            <div class="col-md-4">
+                <span class="albert copy_html hand" data-clipboard-target="#result_tarjeta" data-toggle="tooltip" title="Click para copiar">
+                    <i class="glyphicon glyphicon-credit-card"></i> <span id='result_tarjeta'></span>
+                </span>
+            </div>
+            <div class="col-md-1">
+                <span class="albert copy_html hand" data-clipboard-target="#result_tarjeta_fecha" data-toggle="tooltip" title="Click para copiar">
+                    <span id='result_tarjeta_fecha'></span>
+                </span>
+            </div>
+            <div class="col-md-1">
+                <span class="albert copy_html hand" data-clipboard-target="#result_tarjeta_cvc" data-toggle="tooltip" title="Click para copiar">
+                    <span id='result_tarjeta_cvc'></span>
+                </span>
+            </div>
+            <div class="col-md-6">
+                <span class="albert copy_html hand" data-clipboard-target="#result_iban" data-toggle="tooltip" title="Click para copiar">
+                    <i class="glyphicon glyphicon-euro"></i> <span id='result_iban'></span>
                 </span>
             </div>
         </div>
     </section>
+    <br>
+
+    <div class="row text-center">
+        <div class='col-md-12'>
+            <button id="nuevo_perfil" class="btn btn-primary btn-lg"><i class="glyphicon glyphicon-refresh"></i> Nuevo perfil</button>
+        </div>
+    </div>
 
 </div>
 

@@ -1192,6 +1192,7 @@ var nombres_chico = [
 		'1999',
 		'2000'
 	],
+	anyos_tarjeta = ['18','19','20','21','22','23'],
 	dias = [
 		'1',
 		'2',
@@ -1225,46 +1226,88 @@ var nombres_chico = [
 		'30',
 		'31'
 	],
-	meses = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+	meses = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+	tipos_via = [
+		'Calle',
+		'Camino',
+		'Avenida',
+		'Carrera',
+		'Corredera',
+		'Cuesta',
+		'Vereda',
+		'Rambla',
+		'Ronda',
+		'Paseo',
+		'Vía',
+		'Gran vía',
+		'Travesía',
+		'Pasaje',
+		'Callejón'
+	],
+	calles = [
+		'Mayor',
+		'Madrid',
+		'Nueva',
+		'Catalunya',
+		'Pedralbes',
+		'Iglesia',
+		'Real',
+		'Iglesia',
+		'Horno',
+		'de España'
+	];
 
 $(document).ready(function() {
 
 	// ################### GENERADOR PERFIL ####################
-
 	var nuevo_perfil = function () {
 
-		var chico = (Math.floor((Math.random() * 100)) % 2 == 0)? true : false;
+		var chico = (Math.floor((Math.random() * 100)) % 2 == 0);
 		var nif = genera_nif(),
 			nombre = genera_nombre(chico),
 			apellido1 = genera_apellido(),
 			apellido2 = genera_apellido(),
-			tarjeta = genera_tarjeta(),
-			ccc = genera_ccc(),
 			avatar_url = genera_avatar_url(chico),
 			fecha_nacimiento = genera_fecha_nacimiento(),
 			telefono = genera_telefono(),
-			email = genera_email(8, 20, false),
-			username = genera_username(nombre, fecha_nacimiento);
+			email = genera_email(8, 10, false),
+			username = genera_username(nombre, fecha_nacimiento),
+			password = genera_password(8, true, true, true, false),
+			municipio = genera_municipio(),
+			provincia = genera_provincia(municipio[0]),
+			direccion = genera_direccion(),
+			codigo_postal = genera_codigo_postal(municipio[0]),
+			iban = genera_iban(),
+			tarjeta = genera_tarjeta(),
+			tarjeta_fecha = genera_tarjeta_fecha(),
+			tarjeta_cvc = genera_tarjeta_cvc();
 
 		$('#result_nif').html(nif);
 		$('#result_nombre').html(nombre);
 		$('#result_apellido1').html(apellido1);
 		$('#result_apellido2').html(apellido2);
-		$('#result_tarjeta').html(tarjeta);
-		$('#result_ccc').html(ccc);
+		$('#result_iban').html(iban);
 		$('#result_avatar').attr('src', avatar_url);
 		$('#result_nombre_completo').html(nombre + ' ' + apellido1 + ' ' + apellido2);
 		$('#result_fecha_nacimiento').html(fecha_nacimiento);
 		$('#result_telefono').html(telefono);
 		$('#result_email').html(email);
 		$('#result_username').html(username);
+		$('#result_password').html(password);
+		$('#result_municipio').html(municipio[1]);
+		$('#result_provincia').html(provincia);
+		$('#result_direccion').html(direccion);
+		$('#result_codigo_postal').html(codigo_postal);
+		$('#result_tarjeta').html(tarjeta);
+		$('#result_tarjeta_fecha').html(tarjeta_fecha);
+		$('#result_tarjeta_cvc').html(tarjeta_cvc);
 	};
 
     // #################### GO ########################
 
     nuevo_perfil();
 
-// #################### COMMON ########################
+    // #################### COMMON ########################
 
 	new Clipboard('.copy_html', {
 		text: function(trigger) {
@@ -1272,7 +1315,7 @@ $(document).ready(function() {
 		}
 	});
 
-    $('.albert_thirdy').click(function() {
+    $('#nuevo_perfil').click(function() {
         nuevo_perfil();
     });
 
@@ -1309,6 +1352,33 @@ function genera_telefono() {
 function genera_username(nombre, fecha_nacimiento) {
 	return nombre.replace(/ /g,'').toLowerCase() + '_' + fecha_nacimiento.substring(fecha_nacimiento.length - 2, fecha_nacimiento.length);
 }
+
+function genera_municipio() {
+	var municipio = municipios[Math.floor(Math.random() * municipios.length)];
+	return [municipio.id.substring(0,2), municipio.nm];
+}
+
+function genera_provincia(ine_municipio) {
+	return provincias[ine_municipio];
+}
+
+function genera_direccion() {
+	return tipos_via[Math.floor(Math.random() * tipos_via.length)] + ' ' + calles[Math.floor(Math.random() * calles.length)];
+}
+
+function genera_codigo_postal(ine_municipio) {
+	return ine_municipio + pad(Math.floor((Math.random() * 1000)).toString(), 3);
+}
+
+function genera_tarjeta_fecha() {
+	return '' + meses[Math.floor(Math.random() * meses.length)] + '/' + anyos_tarjeta[Math.floor(Math.random() * anyos_tarjeta.length)]
+}
+
+function genera_tarjeta_cvc() {
+	return pad(Math.floor((Math.random() * 1000)).toString(), 3);
+}
+
+
 
 function genera_nif() {
 	var numero = Math.floor((Math.random() * 100000000));

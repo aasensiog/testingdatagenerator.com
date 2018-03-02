@@ -99,9 +99,12 @@
 .menu {
 	position:fixed;
 	width: 70px;
-	top: 143px;
+	/*top: 143px;*/
 	left: 5px;
 	z-index: 100;
+
+	top: 50%;
+	transform: translateY(-50%);
 }
 
 div.menu div.list-group>a.active {

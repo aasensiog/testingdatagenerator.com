@@ -59,4 +59,13 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/allin1/css/ *obfu
 cd ../
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/allin1/ index.html
 
+cd ../profiles/js/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/profiles/js/ *.min.js
+
+cd ../css/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/profiles/css/ *obfuscated*
+
+cd ../
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/profiles/ index.html
+
 
