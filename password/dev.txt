@@ -11,7 +11,7 @@ PROD
 
 DEV
 --------------------------------------------
-<script src="js/passwordwhereiam.js"></script>
+<script src="js/whereiam.js"></script>
 <script src="../js/launcher_whereiam.js"></script>
 <script src="../js/mailwhereiam.js"></script>
 <link rel="stylesheet" href="../css/launcher_whereiam.css">
