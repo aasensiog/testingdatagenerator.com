@@ -68,4 +68,11 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/profiles/css/ *ob
 cd ../
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/profiles/ index.html
 
+cd ../charcount/js/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/charcount/js/ *.min.js
+
+cd ../
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/charcount/ index.html
+
+
 
