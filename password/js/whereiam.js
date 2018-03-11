@@ -17,7 +17,7 @@ $(document).ready(function() {
 				number = ("0" + (array_reversed.length - i)).slice(-2),
                 score = checkPassword(val);
 			$(list_id).append(
-				'<li class="albert copy hand" title="Copiar" data-clipboard-target="#li_'+number+'" data-toggle="tooltip" value="'+val+'">' + number + ': <span id="li_'+number+'">'+val+'</span> <span class="text-muted">Longitud: '+ val.length +'</span>'
+				'<li class="albert copy hand" title="Copiar" data-clipboard-target="#li_'+number+'" data-toggle="tooltip" value="'+val+'"><small><i>' + number + ':</i></small> <span id="li_'+number+'">'+val+'</span> <span class="text-muted pull-right">Longitud: '+ val.length +'</span>'
                 +
                 '<div class="progress" title="'+ title_from_score(score) +'" data-toggle="tooltip"><div class="progress-bar progress-bar-striped '+ color_from_score(score) +'" role="progressbar" aria-valuenow="'+score+'" aria-valuemin="0" aria-valuemax="100" style="width: ' + score + '%">'+score+' puntos</div></div>'
                 +
