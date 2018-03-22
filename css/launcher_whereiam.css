@@ -110,3 +110,7 @@
 div.menu div.list-group>a.active {
 	background-color: #3498db;
 }
+
+.menu .list-group-item{
+	background-color: #ecf0f1;
+}
