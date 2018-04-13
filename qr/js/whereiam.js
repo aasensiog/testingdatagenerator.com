@@ -2,27 +2,31 @@
  * Created by aasensio on 7/4/18.
  */
 
-var qrcode = new QRCode($('#qrcode'), {
-        width : 100,
-        height : 100
-    });
 
 $(document).ready(function() {
 
     $('#text').keyup(function() {
-        update_text_count();
+        render_qr();
     });
 
     $('#text').keydown(function() {
-        update_text_count();
+        render_qr();
     });
 
     $('#clean_text_btn').click(function() {
         $('#text').val('');
-        update_text_count();
+        render_qr();
+    });
+    
+    $('#sizeqr').change(function() {
+        render_qr();
     });
 
-    update_text_count();
+    $('#download_qr').click(function() {
+       downloadCanvas('qrcode')
+    });
+
+    render_qr();
 
 // #################### COMMON ########################
 
@@ -40,8 +44,14 @@ $(document).ready(function() {
 
 });
 
-function update_text_count() {
-    qrcode.makeCode($('#text').val());
+function render_qr() {
+    $('#qrcode').html('');
+    var size = $('#sizeqr').val();
+    $('#qrcode').qrcode({
+        width: size,
+        height: size,
+		text: $('#text').val()
+	});
 }
 
 
@@ -55,3 +65,14 @@ var alerta_copiado = function () {
 		$(".snackbar").removeClass("show");
 	}, 1000);
 };
+
+function downloadCanvas(canvasId) {
+    var element = $('#' + canvasId)[0].firstElementChild;
+    html2canvas(element).then(function(canvas) {
+        // Export the canvas to its data URI representation
+        var base64image = canvas.toDataURL("image/png");
+
+        // Open the image in a new window
+        window.open(base64image , "_blank");
+    });
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+<html lang="es" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
 <head>
 
     <title>Generador QR</title>
@@ -48,10 +48,18 @@
          });
     </script>
 
+    <script src="js/jquery.qrcode.min.js"></script>
     <script src="js/qrcode.min.js"></script>
-    <script src="js/whereiam.js"></script>
+
+    <script src="js/bootstrap-slider.min.js"></script>
+
+    <script src='js/html2canvas.min.js'></script>
+
     <script src="../js/mail.min.js"></script>
     <script src="../js/launcher.min.js"></script>
+    <script src="js/app.min.js"></script>
+
+    <link rel="stylesheet" href="css/bootstrap-slider.min.css">
     <link rel="stylesheet" href="../css/launcherobfuscated.css">
     <link rel="stylesheet" href="../css/cssobfuscated.css">
 
@@ -106,7 +114,10 @@
         <a href="../profiles/index.html" class="list-group-item text-center" title="Generador de perfiles" data-toggle="tooltip" data-placement="right">
             <h4><img src="../profiles/favicon/favicon-32x32.png"/></h4>
         </a>
-        <a href="#" class="list-group-item text-center active" title="Contar caracteres" data-toggle="tooltip" data-placement="right">
+        <a href="../charcount/index.html" class="list-group-item text-center" title="Contar caracteres" data-toggle="tooltip" data-placement="right">
+            <h4><img src="../charcount/favicon/favicon-32x32.png"/></h4>
+        </a>
+        <a href="#" class="list-group-item text-center active" title="Generador QR" data-toggle="tooltip" data-placement="right">
             <h4><img src="favicon/favicon-32x32.png"/></h4>
         </a>
     </div>
@@ -148,7 +159,7 @@
         </div>
     <div>
         <h1 class='coloranimation'><b><img src="favicon/favicon-32x32.png"> Generador códigos QR</b></h1>
-        <h2><b>pendiente <span class='coloranimation'>qr</span> para lo que quieras. Descárgalos en formato imagen</b></h2>
+        <h2><b>Genera <span class='coloranimation'>códigos QR</span> para lo que quieras y <span class='coloranimation'>descárgalos</span> en formato imagen en un solo click</b></h2>
     </div>
 
     <section class="primary">
@@ -156,12 +167,22 @@
         <legend>Introduce o pega el texto</legend>
         <div class="row">
             <div class="col-md-6">
-                <input type="text" class="form-control" id="text" autofocus value="Ejemplo de texto">
+                <input type="text" class="form-control" id="text" autofocus>
+                <br>
+                <label for="sizeqr">Tamaño:</label> &nbsp;&nbsp;&nbsp;
+                <input class="form-control"
+                    type="number"
+                    id="sizeqr"
+                    data-provide="slider"
+                    data-slider-min="100"
+                    data-slider-max="200"
+                    data-slider-step="10"
+                    data-slider-value="120"
+                >
             </div>
             <div class="col-md-6">
-                <div id="qrcode" style="width:100px; height:100px; margin-top:15px;"></div>
-                <br>
-                <button class="btn btn-primary pull-right">Copiar</button>
+                <div id="qrcode"></div>
+                <button class="btn btn-primary btn-lg pull-right" id="download_qr"><i class="glyphicon glyphicon-download"></i> Descargar imagen del QR</button>
             </div>
         </div>
     <br>
@@ -182,6 +203,7 @@
                     <li class="list-group-item"><a href="/allin1/index.html" target="_blank">Generador Todo en 1 <i class="glyphicon glyphicon-link pull-right"></i></a></li>
                     <li class="list-group-item"><a href="/profiles/index.html" target="_blank">Generador de perfiles de usuario <i class="glyphicon glyphicon-link pull-right"></i></a></li>
                     <li class="list-group-item"><a href="/charcount/index.html" target="_blank">Contar caracteres <i class="glyphicon glyphicon-link pull-right"></i></a></li>
+                    <li class="list-group-item"><a href="/qr/index.html" target="_blank">Generador QR <i class="glyphicon glyphicon-link pull-right"></i></a></li>
                 </ul>
             </div>
             <div class="col-md-6 col-sm-12">
