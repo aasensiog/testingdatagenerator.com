@@ -1255,7 +1255,8 @@ var nombres_chico = [
 		'Iglesia',
 		'Horno',
 		'de España'
-	];
+	],
+	logo_empresa = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
 $(document).ready(function() {
 
@@ -1269,18 +1270,32 @@ $(document).ready(function() {
 			apellido2 = genera_apellido(),
 			avatar_url = genera_avatar_url(chico),
 			fecha_nacimiento = genera_fecha_nacimiento(),
-			telefono = genera_telefono(),
+			telefono = genera_telefono(true),
 			email = genera_email(8, 10, false),
 			username = genera_username(nombre, fecha_nacimiento),
 			password = genera_password(8, true, true, true, false),
 			municipio = genera_municipio(),
 			provincia = genera_provincia(municipio[0]),
 			direccion = genera_direccion(),
+			numero_via = genera_numero_via(),
 			codigo_postal = genera_codigo_postal(municipio[0]),
 			iban = genera_iban(),
 			tarjeta = genera_tarjeta(),
 			tarjeta_fecha = genera_tarjeta_fecha(),
-			tarjeta_cvc = genera_tarjeta_cvc();
+			tarjeta_cvc = genera_tarjeta_cvc(),
+
+			cif = genera_cif(),
+			razon_social = genera_razon_social(),
+			logo_empresa_url = genera_logo_empresa_url(),
+			fecha_constitucion= genera_fecha_nacimiento(),
+			telefono_empresa = genera_telefono(false),
+			fax_empresa = (parseInt(telefono_empresa) + 1).toString(),
+			email_empresa = genera_email(8, 10, false),
+			municipio_empresa = genera_municipio(),
+			provincia_empresa = genera_provincia(municipio_empresa[0]),
+			direccion_empresa = genera_direccion(),
+			numero_via_empresa = genera_numero_via(),
+			codigo_postal_empresa = genera_codigo_postal(municipio_empresa[0]);
 
 		$('#result_nif').html(nif);
 		$('#result_nombre').html(nombre);
@@ -1298,11 +1313,27 @@ $(document).ready(function() {
 		$('#result_password').html(password);
 		$('#result_municipio').html(municipio[1]);
 		$('#result_provincia').html(provincia);
-		$('#result_direccion').html(direccion);
+		$('#result_direccion').html(direccion + ', ' + numero_via);
 		$('#result_codigo_postal').html(codigo_postal);
 		$('#result_tarjeta').html(tarjeta);
 		$('#result_tarjeta_fecha').html(tarjeta_fecha);
 		$('#result_tarjeta_cvc').html(tarjeta_cvc);
+
+		$('#result_cif').html(cif);
+		$('#result_razon_social').html(razon_social);
+		$('#result_logo_empresa').attr('src', logo_empresa_url);
+        $('#result_logo_empresa').attr('data-toggle', 'tooltip');
+        $('#result_logo_empresa').attr('title', razon_social);
+		$('#result_fecha_constitucion').html(fecha_constitucion);
+		$('#result_telefono_empresa').html(telefono_empresa);
+		$('#result_fax_empresa').html(fax_empresa);
+		$('#result_email_empresa').html(email_empresa);
+		$('#result_municipio_empresa').html(municipio_empresa[1]);
+		$('#result_provincia_empresa').html(provincia_empresa);
+		$('#result_direccion_empresa').html(direccion_empresa + ', ' + numero_via_empresa);
+		$('#result_codigo_postal_empresa').html(codigo_postal_empresa);
+
+
 
         reload_tooltips();
 	};
@@ -1321,6 +1352,12 @@ $(document).ready(function() {
 
     $('#nuevo_perfil').click(function() {
         nuevo_perfil();
+		ga('send', {
+            hitType: 'event',
+            eventCategory: 'PROFILE',
+            eventAction: 'GENERATE',
+            eventLabel: 'PROFILE'
+        });
     });
 
 	reload_tooltips();
@@ -1344,13 +1381,21 @@ function genera_avatar_url(chico) {
 	return  '../profiles/img/avatar/' + avatar[Math.floor(Math.random() * avatar.length)] + '.png';
 }
 
+function genera_logo_empresa_url() {
+	return  '../profiles/img/logo_empresa/' + logo_empresa[Math.floor(Math.random() * logo_empresa.length)] + '.' + 'svg';
+}
+
 function genera_fecha_nacimiento() {
 	return '' + dias[Math.floor(Math.random() * dias.length)] + '/' + meses[Math.floor(Math.random() * meses.length)] + '/' + anyos[Math.floor(Math.random() * anyos.length)]
 }
 
-function genera_telefono() {
-	var prefijo = (Math.floor((Math.random() * 100)) % 2 == 0)? '6' : '7';
-	return prefijo + pad(Math.floor((Math.random() * 10000000)).toString(), 8);
+function genera_telefono(mobile) {
+	var prefijo = '9';
+	if (mobile) {
+		prefijo = (Math.floor((Math.random() * 100)) % 2 == 0)? '6' : '7';
+	}
+	return prefijo + pad(Math.floor((Math.random() * 100000000)).toString(), 8);
+
 }
 
 function genera_username(nombre, fecha_nacimiento) {
@@ -1374,6 +1419,14 @@ function genera_codigo_postal(ine_municipio) {
 	return ine_municipio + pad(Math.floor((Math.random() * 1000)).toString(), 3);
 }
 
+function genera_numero_via() {
+	var numero = Math.floor((Math.random() * 100)).toString();
+	if (!numero) {
+		return genera_numero_via();
+	}
+	return numero;
+}
+
 function genera_tarjeta_fecha() {
 	return '' + meses[Math.floor(Math.random() * meses.length)] + '/' + anyos_tarjeta[Math.floor(Math.random() * anyos_tarjeta.length)]
 }
@@ -1381,6 +1434,19 @@ function genera_tarjeta_fecha() {
 function genera_tarjeta_cvc() {
 	return pad(Math.floor((Math.random() * 1000)).toString(), 3);
 }
+
+function genera_razon_social() {
+	return 'Aidalai SL';
+}
+
+
+
+
+///////////////////////////////////////////////////////////
+
+
+
+
 
 
 

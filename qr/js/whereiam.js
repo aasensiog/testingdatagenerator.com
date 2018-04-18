@@ -52,6 +52,12 @@ function render_qr() {
         height: size,
 		text: $('#text').val()
 	});
+    ga('send', {
+        hitType: 'event',
+        eventCategory: 'QR' + '_SIZE_' + size.toString(),
+        eventAction: 'GENERATE',
+        eventLabel: 'QR'
+    });
 }
 
 
