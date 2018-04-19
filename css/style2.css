@@ -1,0 +1,532 @@
+
+
+body {
+    /*font-family: 'Anonymous Pro', monospace;*/
+    font-family: 'Quicksand', sans-serif;
+    /*background-color: #f4f4f8;*/
+    /*background: url(../img/halloween.jpg) no-repeat center center fixed; */
+  /*-webkit-background-size: cover;*/
+  /*-moz-background-size: cover;*/
+  /*-o-background-size: cover;*/
+  /*background-size: cover;*/
+}
+
+@media (min-width: 978px) {
+    .container {
+        width: 90%;
+    }
+}
+
+@media (max-width: 978px) {
+    .container {
+      padding:0;
+      margin:0;
+    }
+
+    body {
+      padding:0;
+    }
+}
+
+section {
+    padding: 1px 20px 10px 20px;
+    border-left: 8px solid #3498db;
+}
+
+.title_border {
+    color: #3498db;
+    /*color: #fee59d;*/
+}
+
+.primary {
+    /*background-color: #fee59d;*/
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 0px 0px 0 rgba(0, 0, 0, 0.19);
+}
+
+.secondary {
+    background-color: #9edee6;
+}
+
+.thirdy {
+    border-left: 8px solid #fe8b8b;
+}
+
+* {
+  border-radius: 0 !important;
+}
+
+.input-group-btn-select {
+    width: 200px;
+}
+
+/*.coloranimation {*/
+    /*color: #3498db;*/
+/*}*/
+.coloranimation {
+    animation: 30s color infinite;
+    -webkit-animation: 30s color infinite;
+  }
+
+@keyframes color {
+    0% {
+      color: #1abc9c;
+    }
+    5% {
+      color: #2ecc71;
+    }
+    10% {
+      color: #3498db;
+    }
+    15% {
+      color: #9b59b6;
+    }
+    20% {
+      color: #34495e;
+    }
+    25% {
+      color: #16a085;
+    }
+    30% {
+      color: #27ae60;
+    }
+    35% {
+      color: #2980b9;
+    }
+    40% {
+      color: #8e44ad;
+    }
+    45% {
+      color: #2c3e50;
+    }
+    50% {
+      color: #f1c40f;
+    }
+    55% {
+      color: #e67e22;
+    }
+    60% {
+      color: #e74c3c;
+    }
+    65% {
+      color: #ecf0f1;
+    }
+    70% {
+      color: #95a5a6;
+    }
+    75% {
+      color: #f39c12;
+    }
+    80% {
+      color: #d35400;
+    }
+    85% {
+      color: #c0392b;
+    }
+    90% {
+      color: #bdc3c7;
+    }
+    95% {
+      color: #7f8c8d;
+    }
+    100% {
+      color: #f1c40f;
+    }
+}
+
+@-webkit-keyframes color {
+    0% {
+      color: #1abc9c;
+    }
+    5% {
+      color: #2ecc71;
+    }
+    10% {
+      color: #3498db;
+    }
+    15% {
+      color: #9b59b6;
+    }
+    20% {
+      color: #34495e;
+    }
+    25% {
+      color: #16a085;
+    }
+    30% {
+      color: #27ae60;
+    }
+    35% {
+      color: #2980b9;
+    }
+    40% {
+      color: #8e44ad;
+    }
+    45% {
+      color: #2c3e50;
+    }
+    50% {
+      color: #f1c40f;
+    }
+    55% {
+      color: #e67e22;
+    }
+    60% {
+      color: #e74c3c;
+    }
+    65% {
+      color: #ecf0f1;
+    }
+    70% {
+      color: #95a5a6;
+    }
+    75% {
+      color: #f39c12;
+    }
+    80% {
+      color: #d35400;
+    }
+    85% {
+      color: #c0392b;
+    }
+    90% {
+      color: #bdc3c7;
+    }
+    95% {
+      color: #7f8c8d;
+    }
+    100% {
+      color: #f1c40f;
+    }
+}
+
+  .footer {
+	background: #e6e6ea;
+	height: auto;
+	padding-bottom: 30px;
+	position: relative;
+	width: 100%;
+	border-bottom: 1px solid #CCCCCC;
+	border-top: 1px solid #DDDDDD;
+}
+
+  .skyscrapper_left {
+    position: absolute;
+    left: 5px;
+    top: 60px;
+  }
+
+  .skyscrapper_right {
+    position: absolute;
+    right: 5px;
+    top: 60px;
+  }
+
+.col_historic {
+    max-height: 250px;
+    overflow-y: scroll;
+    padding-left: 13px;
+}
+.col_email {
+  max-height: 480px;
+  overflow-y: scroll;
+}
+.col_password {
+  max-height: 350px;
+  overflow-y: scroll;
+}
+
+.hand { cursor: pointer; cursor: hand; }
+
+.albert_mini {
+    display: block;
+
+    padding: 7px;
+    border-left: 5px solid #17a2b8;
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    color: #444;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    margin-bottom: 1px;
+}
+.albert_mini:hover{ border-bottom: 0px; border-top: 0px; border-right: 0px; color: #fff;text-decoration:none; cursor: hand;}
+.albert_mini:after {
+    content: "";
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 0px;
+    position: absolute;
+    transition: all .3s ease 0s;
+    -webkit-transition: all 0.3s ease 0s;
+    z-index: -1;
+}
+.albert_mini:hover:after{ width: 100%; }
+.albert_mini:after {background: #17a2b8;}
+
+
+
+.albert {
+    display: block;
+    padding: 7px;
+    padding-left: 15px;
+    border-left: 6px solid #17a2b8;
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    color: #444;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    font-size: x-large;
+}
+.albert:hover{ border-bottom: 0px; border-top: 0px; border-right: 0px; color: #fff;text-decoration:none; cursor: hand;}
+.albert:after {
+  content: "";
+  height: 100%;
+  left: 0;
+  top: 0;
+  width: 0px;
+  position: absolute;
+  transition: all .3s ease 0s;
+  -webkit-transition: all 0.3s ease 0s;
+  z-index: -1;
+}
+.albert:hover:after{ width: 100%; }
+.albert:after {background: #17a2b8;}
+
+
+.modal {
+  text-align: center;
+    background-color: #3498db;
+
+}
+
+@media screen and (min-width: 768px) {
+    .modal:before {
+        display: inline-block;
+        vertical-align: middle;
+        content: " ";
+        height: 100%;
+    }
+}
+
+/* Formato de los comentarios */
+.yotpo-main .content-review {
+    color: gray;
+}
+
+
+/* Formato de la encuesta */
+.smcx-embed > .smcx-iframe-container {
+    max-width: 100% !important;
+    height: 500px !important;
+}
+.smcx-embed {
+    max-width: 100% !important;
+    height: 500px !important;
+}
+
+
+.copied {
+    position: fixed;
+    width: 140%;
+    height: 100%;
+    text-align: center;
+    z-index: 200;
+    top: 0;
+    left: -20%;
+    opacity: 0;
+    background: #e6e6ea;
+    pointer-events: none;
+    transition: opacity .4s
+}
+
+.copied div {
+    font-size: 100px;
+    height: 230px;
+    line-height: 180px;
+    color: #2c3e50;
+    top: 50%;
+    margin-top: -120px;
+    text-shadow: 2px 2px #e6e6ea;
+    background: rgba(255, 255, 255, .2);
+    padding: 30px 0;
+    position: absolute;
+    width: 100%;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none
+}
+
+/*@media (max-width: 685px) {*/
+    /*body.modal--open .modal {*/
+        /*display: none !important*/
+    /*}*/
+
+    /*header {*/
+        /*display: none*/
+    /*}*/
+
+    /*.colors {*/
+        /*height: 100%;*/
+        /*top: 0 !important*/
+    /*}*/
+
+    /*.copied div {*/
+        /*height: 60px;*/
+        /*line-height: 60px;*/
+        /*font-size: 60px;*/
+        /*margin-top: -60px*/
+    /*}*/
+/*}*/
+
+/*.copied div.animateIn {*/
+    /*-webkit-animation: copiedKeyFrames .4s ease !important;*/
+    /*-moz-animation: copiedKeyFrames .4s ease !important;*/
+    /*-ms-animation: copiedKeyFrames .4s ease !important;*/
+    /*-o-animation: copiedKeyFrames .4s ease !important;*/
+    /*animation: copiedKeyFrames .4s ease !important;*/
+    /*-webkit-animation-fill-mode: forwards;*/
+    /*-moz-animation-fill-mode: forwards;*/
+    /*-o-animation-fill-mode: forwards;*/
+    /*-ms-animation-fill-mode: forwards;*/
+    /*animation-fill-mode: forwards*/
+/*}*/
+
+/*.copied div.animateOut {*/
+    /*-webkit-animation: copiedKeyFramesOut .4s ease !important;*/
+    /*-moz-animation: copiedKeyFramesOut .4s ease !important;*/
+    /*-ms-animation: copiedKeyFramesOut .4s ease !important;*/
+    /*-o-animation: copiedKeyFramesOut .4s ease !important;*/
+    /*animation: copiedKeyFramesOut .4s ease !important;*/
+    /*-webkit-animation-fill-mode: forwards !important;*/
+    /*-moz-animation-fill-mode: forwards;*/
+    /*-o-animation-fill-mode: forwards;*/
+    /*-ms-animation-fill-mode: forwards;*/
+    /*animation-fill-mode: forwards*/
+/*}*/
+
+/*@-webkit-keyframes copiedKeyFramesOut {*/
+    /*0% {*/
+        /*-webkit-transform: scale(1);*/
+        /*opacity: 1*/
+    /*}*/
+    /*100% {*/
+        /*-webkit-transform: scale(.8);*/
+        /*opacity: 0*/
+    /*}*/
+/*}*/
+
+/*@-moz-keyframes copiedKeyFramesOut {*/
+    /*0% {*/
+        /*-moz-transform: scale(1);*/
+        /*opacity: 1*/
+    /*}*/
+    /*100% {*/
+        /*-moz-transform: scale(.8);*/
+        /*opacity: 0*/
+    /*}*/
+/*}*/
+
+/*@keyframes copiedKeyFramesOut {*/
+    /*0% {*/
+        /*transform: scale(1);*/
+        /*opacity: 1*/
+    /*}*/
+    /*100% {*/
+        /*transform: scale(.8);*/
+        /*opacity: 0*/
+    /*}*/
+/*}*/
+
+/*@-webkit-keyframes copiedKeyFrames {*/
+    /*0% {*/
+        /*-webkit-transform: scale(1.2);*/
+        /*opacity: 0*/
+    /*}*/
+    /*100% {*/
+        /*-webkit-transform: scale(1);*/
+        /*opacity: 1*/
+    /*}*/
+/*}*/
+
+/*@-moz-keyframes copiedKeyFrames {*/
+    /*0% {*/
+        /*-moz-transform: scale(1.2);*/
+        /*opacity: 0*/
+    /*}*/
+    /*100% {*/
+        /*-moz-transform: scale(1);*/
+        /*opacity: 1*/
+    /*}*/
+/*}*/
+
+/*@keyframes copiedKeyFrames {*/
+    /*0% {*/
+        /*transform: scale(1.2);*/
+        /*opacity: 0*/
+    /*}*/
+    /*100% {*/
+        /*transform: scale(1);*/
+        /*opacity: 1*/
+    /*}*/
+/*}*/
+
+
+
+
+
+
+
+ /* The snackbar - position it at the bottom and in the middle of the screen */
+.snackbar {
+    visibility: hidden; /* Hidden by default. Visible on click */
+    min-width: 250px; /* Set a default minimum width */
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    background-color: #3498db; /* Black background color */
+    color: #fff; /* White text color */
+    text-align: center; /* Centered text */
+    border-radius: 2px; /* Rounded borders */
+    padding: 16px; /* Padding */
+    position: fixed; /* Sit on top of the screen */
+    z-index: 200 !important; /* Add a z-index if needed */
+    left: 50%; /* Center the snackbar */
+    bottom: 30px; /* 30px from the bottom */
+}
+
+/* Show the snackbar when clicking on a button (class added with JavaScript) */
+.snackbar.show {
+    visibility: visible; /* Show the snackbar */
+
+/* Add animation: Take 0.5 seconds to fade in and out the snackbar.
+However, delay the fade out process for 2.5 seconds */
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+/* Animations to fade the snackbar in and out */
+@-webkit-keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@-webkit-keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}
+
+@keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}

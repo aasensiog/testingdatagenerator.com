@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Generador de DNI</title>
+    <link rel="stylesheet" href="lib/bootstrap/4/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style2.css">
+
+    <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
+
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-7556109134559449",
+            enable_page_level_ads: true
+        });
+    </script>
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                        (i[r].q = i[r].q || []).push(arguments)
+                    }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                    m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-59242625-1', 'auto');
+        ga('send', 'pageview');
+
+    </script>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="jumbotron jumbotron-fluid">
+        <div class="container">
+            <h1 class="display-4">Hello world!</h1>
+            <p class="lead">Getting started with Bootstrap 4!</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            <ul class="list-group">
+                <li class="list-group-item"><a href="#">DNI, NIE, CIF</a></li>
+            </ul>
+        </div>
+        <div class="col-md-10">
+            <div class="card-deck">
+                <div class="card bg-warning">
+                    <div class="card-header">
+                        NIF
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-11 col-sm-12">
+                                <span class="albert copy_html hand" data-clipboard-target="#result_nif" data-toggle="tooltip" title="Click para copiar">
+                                    <span id='result_nif'></span>
+                                </span>
+                            </div>
+                            <div class="col-md-1 d-none d-md-block">
+                                <a href="#historial_nif_collapsible" data-toggle="collapse"><i class="fa fa-list" data-toggle="tooltip" title="Mostrar/Esconder historial"></i> </a>
+                            </div>
+                        </div>
+                        <div class="collapse" id="historial_nif_collapsible">
+                            <br>
+                            <p>Historial:</p>
+                            <ul id="historial_nif" class="col_historic">
+                            </ul>
+                            <div class="row justify-content-md-center">
+                                <button id="clean_historic_nif" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                                <button id="download_nif" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                            </div>
+                        </div>
+                        <hr>
+                        <button class="btn btn-lg btn-info btn-block pull-right" id='nif' data-toggle="tooltip" title="Genera otro">
+                            NIF
+                        </button>
+                    </div>
+
+                </div>
+                <div class="card bg-warning">
+                    <div class="card-header">
+                        NIE
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                        <div class="col-md-11 col-sm-12">
+                            <span class="albert copy_html hand" data-clipboard-target="#result_nie" data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_nie'></span>
+                            </span>
+                        </div>
+                            <div class="col-md-1 d-none d-md-block">
+                                <a href="#historial_nie_collapsible" data-toggle="collapse">H</a>
+                            </div>
+                        </div>
+                        <div class="collapse" id="historial_nie_collapsible">
+                            <br>
+                            <p>Historial:</p>
+                            <ul id="historial_nie" class="col_historic">
+                            </ul>
+                            <div class="row justify-content-md-center">
+                                <button id="clean_historic_nie" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                                <button id="download_nie" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                            </div>
+                        </div>
+                        <hr>
+                        <button class="btn btn-lg btn-info btn-block pull-right" id='nie' data-toggle="tooltip" title="Genera otro">
+                            NIE
+                        </button>
+                    </div>
+
+                </div>
+                <div class="card bg-warning">
+                    <div class="card-header">
+                        CIF
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                        <div class="col-md-11 col-sm-12">
+                            <span class="albert copy_html hand" data-clipboard-target="#result_cif" data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_cif'></span>
+                            </span>
+                        </div>
+                            <div class="col-md-1 d-none d-md-block">
+                                <a href="#historial_cif_collapsible" data-toggle="collapse">H</a>
+                            </div>
+                        </div>
+                        <div class="collapse" id="historial_cif_collapsible">
+                            <br>
+                            <p>Historial:</p>
+                            <ul id="historial_cif" class="col_historic">
+                            </ul>
+                            <div class="row justify-content-md-center">
+                                <button id="clean_historic_cif" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                                <button id="download_cif" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                            </div>
+                        </div>
+                        <hr>
+                        <button class="btn btn-lg btn-info btn-block pull-right" id='cif' data-toggle="tooltip" title="Genera otro">
+                            CIF
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ"
+        crossorigin="anonymous"></script>
+<script src="lib/bootstrap/4/js/bootstrap.min.js"></script>
+<script src="lib/clipboard.min.js"></script>
+
+
+<script src="js/app.min.js"></script>
+
+</body>
+</html>
