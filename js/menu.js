@@ -4,7 +4,9 @@
 $(document).ready(function() {
 
     $('#spinner').hide();
-    reload_page('dni');
+
+    var hash = ($(location).attr('hash') || '#dni').substr(1);
+    reload_page(hash);
 
     $('[data-role=menu]').click(function() {
         var item = $(this).data('menu-id');
@@ -21,6 +23,7 @@ var reload_page = function(item) {
     $('#menu-iban').removeClass('bg-info');
     $('#menu-qr').removeClass('bg-info');
 
+    $(location).attr('hash', '#' + item);
     $('#container-' + item).removeAttr('hidden');
     $('#menu-' + item).addClass('bg-info');
 };

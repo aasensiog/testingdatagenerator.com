@@ -64,7 +64,7 @@
 
     <script src="js/municipios.min.js"></script>
     <script src="js/provincias.min.js"></script>
-    <script src="js/whereiam.js"></script>
+    <script src="js/app.min.js"></script>
 
     <link rel="stylesheet" href="../css/launcherobfuscated.css">
     <link rel="stylesheet" href="../css/cssobfuscated.css">
@@ -167,7 +167,7 @@
 
     <ul class="nav nav-tabs" role="tablist">
         <li role="presentation" class="active"><a href="#usuario" aria-controls="home" role="tab" data-toggle="tab">Usuarios</a></li>
-        <li role="presentation"><a href="#empresa" aria-controls="profile" role="tab" data-toggle="tab">Empresa</a></li>
+        <!--<li role="presentation"><a href="#empresa" aria-controls="profile" role="tab" data-toggle="tab">Empresa</a></li>-->
         <li class="pull-right"><button id="nuevo_perfil" class="btn btn-primary" title="Genera otro" data-toggle="tooltip"><i class="glyphicon glyphicon-refresh"></i> Nuevo perfil</button></li>
     </ul>
 
@@ -302,81 +302,81 @@
             </div>
 
         </div>
-        <div role="tabpanel" class="tab-pane" id="empresa">
-            <div class="row">
-                <div class="col-md-12">
-                    <section class="">
-                        <div class="row">
-                            <legend><h3>Datos de empresa</h3></legend>
-                            <div class="col-md-2">
-                                <img id="result_logo_empresa" src="#" width="128px"/>
-                            </div>
-                            <div class="col-md-10">
-                                <div class="row">
-                                    <div class='col-md-3 col-xs-12'>
-                                        <span class="albert copy_html hand" data-clipboard-target="#result_cif" data-toggle="tooltip" title="CIF: Click para copiar">
-                                            <span id='result_cif'></span>
-                                        </span>
-                                    </div>
-                                    <div class='col-md-6 col-xs-12'>
-                                        <span class="albert copy_html hand" data-clipboard-target="#result_razon_social" data-toggle="tooltip" title="Razón social: Click para copiar">
-                                            <span id='result_razon_social'></span>
-                                        </span>
-                                    </div>
-                                    <div class='col-md-3 col-xs-12'>
-                                        <span class="albert copy_html hand" data-clipboard-target="#result_fecha_constitucion" data-toggle="tooltip" title="Fecha de constitución: Click para copiar">
-                                            <span id='result_fecha_constitucion'></span>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <section class="">
-                        <div class="row">
-                            <legend><h3>Contacto y Domicilio social</h3></legend>
-                            <div class="col-md-6">
-                                <span class="albert copy_html hand" data-clipboard-target="#result_email_empresa" data-toggle="tooltip" title="Correo electrónico: Click para copiar">
-                                    <i class="glyphicon glyphicon-envelope"></i> <span id='result_email_empresa'></span>
-                                </span>
-                            </div>
-                            <div class="col-md-3">
-                                <span class="albert copy_html hand" data-clipboard-target="#result_telefono_empresa" data-toggle="tooltip" title="Teléfono: Click para copiar">
-                                    <i class="glyphicon glyphicon-phone"></i> <span id='result_telefono_empresa'></span>
-                                </span>
-                            </div>
-                            <div class="col-md-3">
-                                <span class="albert copy_html hand" data-clipboard-target="#result_fax_empresa" data-toggle="tooltip" title="Fax: Click para copiar">
-                                    <i class="glyphicon glyphicon-print"></i> <span id='result_fax_empresa'></span>
-                                </span>
-                            </div>
+        <!--<div role="tabpanel" class="tab-pane" id="empresa">-->
+            <!--<div class="row">-->
+                <!--<div class="col-md-12">-->
+                    <!--<section class="">-->
+                        <!--<div class="row">-->
+                            <!--<legend><h3>Datos de empresa</h3></legend>-->
+                            <!--<div class="col-md-2">-->
+                                <!--<img id="result_logo_empresa" src="#" width="128px"/>-->
+                            <!--</div>-->
+                            <!--<div class="col-md-10">-->
+                                <!--<div class="row">-->
+                                    <!--<div class='col-md-3 col-xs-12'>-->
+                                        <!--<span class="albert copy_html hand" data-clipboard-target="#result_cif" data-toggle="tooltip" title="CIF: Click para copiar">-->
+                                            <!--<span id='result_cif'></span>-->
+                                        <!--</span>-->
+                                    <!--</div>-->
+                                    <!--<div class='col-md-6 col-xs-12'>-->
+                                        <!--<span class="albert copy_html hand" data-clipboard-target="#result_razon_social" data-toggle="tooltip" title="Razón social: Click para copiar">-->
+                                            <!--<span id='result_razon_social'></span>-->
+                                        <!--</span>-->
+                                    <!--</div>-->
+                                    <!--<div class='col-md-3 col-xs-12'>-->
+                                        <!--<span class="albert copy_html hand" data-clipboard-target="#result_fecha_constitucion" data-toggle="tooltip" title="Fecha de constitución: Click para copiar">-->
+                                            <!--<span id='result_fecha_constitucion'></span>-->
+                                        <!--</span>-->
+                                    <!--</div>-->
+                                <!--</div>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                    <!--</section>-->
+                    <!--<section class="">-->
+                        <!--<div class="row">-->
+                            <!--<legend><h3>Contacto y Domicilio social</h3></legend>-->
+                            <!--<div class="col-md-6">-->
+                                <!--<span class="albert copy_html hand" data-clipboard-target="#result_email_empresa" data-toggle="tooltip" title="Correo electrónico: Click para copiar">-->
+                                    <!--<i class="glyphicon glyphicon-envelope"></i> <span id='result_email_empresa'></span>-->
+                                <!--</span>-->
+                            <!--</div>-->
+                            <!--<div class="col-md-3">-->
+                                <!--<span class="albert copy_html hand" data-clipboard-target="#result_telefono_empresa" data-toggle="tooltip" title="Teléfono: Click para copiar">-->
+                                    <!--<i class="glyphicon glyphicon-phone"></i> <span id='result_telefono_empresa'></span>-->
+                                <!--</span>-->
+                            <!--</div>-->
+                            <!--<div class="col-md-3">-->
+                                <!--<span class="albert copy_html hand" data-clipboard-target="#result_fax_empresa" data-toggle="tooltip" title="Fax: Click para copiar">-->
+                                    <!--<i class="glyphicon glyphicon-print"></i> <span id='result_fax_empresa'></span>-->
+                                <!--</span>-->
+                            <!--</div>-->
 
-                            <div class="col-md-4">
-                                <span class="albert copy_html hand" data-clipboard-target="#result_direccion_empresa" data-toggle="tooltip" title="Dirección: Click para copiar">
-                                    <i class="glyphicon glyphicon-home"></i> <span id='result_direccion_empresa'></span>
-                                </span>
-                            </div>
-                            <div class="col-md-2">
-                                <span class="albert copy_html hand" data-clipboard-target="#result_codigo_postal_empresa" data-toggle="tooltip" title="Código postal: Click para copiar">
-                                    <span id='result_codigo_postal_empresa'></span>
-                                </span>
-                            </div>
-                            <div class="col-md-3">
-                                <span class="albert copy_html hand" data-clipboard-target="#result_municipio_empresa" data-toggle="tooltip" title="Municipio: Click para copiar">
-                                    <span id='result_municipio_empresa'></span>
-                                </span>
-                            </div>
-                            <div class="col-md-3">
-                                <span class="albert copy_html hand" data-clipboard-target="#result_provincia_empresa" data-toggle="tooltip" title="Provincia: Click para copiar">
-                                    <span id='result_provincia_empresa'></span>
-                                </span>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>
+                            <!--<div class="col-md-4">-->
+                                <!--<span class="albert copy_html hand" data-clipboard-target="#result_direccion_empresa" data-toggle="tooltip" title="Dirección: Click para copiar">-->
+                                    <!--<i class="glyphicon glyphicon-home"></i> <span id='result_direccion_empresa'></span>-->
+                                <!--</span>-->
+                            <!--</div>-->
+                            <!--<div class="col-md-2">-->
+                                <!--<span class="albert copy_html hand" data-clipboard-target="#result_codigo_postal_empresa" data-toggle="tooltip" title="Código postal: Click para copiar">-->
+                                    <!--<span id='result_codigo_postal_empresa'></span>-->
+                                <!--</span>-->
+                            <!--</div>-->
+                            <!--<div class="col-md-3">-->
+                                <!--<span class="albert copy_html hand" data-clipboard-target="#result_municipio_empresa" data-toggle="tooltip" title="Municipio: Click para copiar">-->
+                                    <!--<span id='result_municipio_empresa'></span>-->
+                                <!--</span>-->
+                            <!--</div>-->
+                            <!--<div class="col-md-3">-->
+                                <!--<span class="albert copy_html hand" data-clipboard-target="#result_provincia_empresa" data-toggle="tooltip" title="Provincia: Click para copiar">-->
+                                    <!--<span id='result_provincia_empresa'></span>-->
+                                <!--</span>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                    <!--</section>-->
+                <!--</div>-->
+            <!--</div>-->
 
-        </div>
+        <!--</div>-->
     </div>
 
     <br>
