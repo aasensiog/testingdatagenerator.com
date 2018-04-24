@@ -1,29 +1,36 @@
 /**
  * Created by aasensio on 19/4/18.
  */
+
+var default_item = '#dni';
+
 $(document).ready(function() {
 
     $('#spinner').hide();
 
-    var hash = ($(location).attr('hash') || '#dni').substr(1);
-    reload_page(hash);
+    var hash = ($(location).attr('hash') || default_item).substr(1);
+    run(hash);
 
     $('[data-role=menu]').click(function() {
-        var item = $(this).data('menu-id');
-        reload_page(item)
+        run($(this).data('menu-id'));
     })
 });
 
-var reload_page = function(item) {
-    $('#container-dni').attr('hidden', 'hidden');
-    $('#container-iban').attr('hidden', 'hidden');
-    $('#container-qr').attr('hidden', 'hidden');
+var run = function(item) {
 
-    $('#menu-dni').removeClass('bg-info');
-    $('#menu-iban').removeClass('bg-info');
-    $('#menu-qr').removeClass('bg-info');
+    var menu_items = [];
+    $('[data-role=menu]').each(function() {
+        menu_items.push($(this).data('menu-id'));
+    });
+
+    $.each(menu_items, function(i, item) {
+        $('#container-' + item).attr('hidden', 'hidden');
+        $('#menu-' + item).removeClass('bg-info');
+    });
 
     $(location).attr('hash', '#' + item);
     $('#container-' + item).removeAttr('hidden');
     $('#menu-' + item).addClass('bg-info');
+    $('#title').html(item.toUpperCase());
+
 };

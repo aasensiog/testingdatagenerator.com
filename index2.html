@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Generador de DNI</title>
+    <title id="title">Generador de DNI</title>
     <link rel="stylesheet" href="lib/bootstrap/4/css/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
     <link rel="stylesheet" href="qr/css/bootstrap-slider.min.css">
@@ -84,6 +84,7 @@
                 <li class="list-group-item hand" id="menu-dni" data-role="menu" data-menu-id="dni"><span>DNI, NIE, CIF</span></li>
                 <li class="list-group-item hand" id="menu-iban" data-role="menu" data-menu-id="iban"><span>IBAN, CCC, Tarjeta de crédito</span></li>
                 <li class="list-group-item hand" id="menu-qr" data-role="menu" data-menu-id="qr"><span>Generador QR</span></li>
+                <li class="list-group-item hand" id="menu-lorem" data-role="menu" data-menu-id="lorem"><span>Generador Lorem Ipsum</span></li>
                 <li class="list-group-item bg-light"><span>Próximamente...</span></li>
             </ul>
         </div>
@@ -393,6 +394,68 @@
                     </div>
                 </div>
             </div>
+            <div id="container-lorem" hidden>
+                <div class="card-deck">
+                    <div class="card border-info">
+                        <div class="card-header">
+                            <span class="text-info"><b>Caracteres</b></span>
+                        </div>
+                        <div class="card-body">
+                            <span class="albert_mini copy_html hand" data-clipboard-target="#result_lorem_char" data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_lorem_char'></span>
+                            </span>
+                            <br>
+                            <div class="input-group input-group-lg">
+                                <input type="number" class="form-control" id='lorem_char' maxlength='8192' title="Número de caracteres" placeholder="Ej. 256" value="256">
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-info" id='lorem_char_btn' title="Genera" data-toggle="tooltip">Genera caracteres <i class="fa fa-redo"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card border-info">
+                        <div class="card-header">
+                            <span class="text-info"><b>Palabras</b></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="col_historic">
+                            <span class="albert_mini copy_html hand" data-clipboard-target="#result_lorem_word" data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_lorem_word'></span>
+                            </span>
+                            </div>
+                            <br>
+                            <div class="input-group input-group-lg">
+                                <input type="number" class="form-control" id='lorem_word' maxlength='10000' title="Número de palabras" placeholder="Ej. 20" value="20">
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-info" id='lorem_word_btn' title="Genera" data-toggle="tooltip">Genera palabras <i class="fa fa-redo"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="card-deck">
+                    <div class="card border-info">
+                        <div class="card-header">
+                            <span class="text-info"><b>Frases</b></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="col_historic">
+                            <span class="albert_mini copy_html hand" data-clipboard-target="#result_lorem_sentence" data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_lorem_sentence'></span>
+                            </span>
+                            </div>
+                            <br>
+                            <div class="input-group input-group-lg">
+                                <input type="number" class="form-control" id='lorem_sentence' maxlength='50' title="Número de frases" placeholder="Ej. 5" value="5">
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-info" id='lorem_sentence_btn' title="Genera" data-toggle="tooltip">Genera frases <i class="fa fa-redo"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -442,6 +505,9 @@
 <script src='qr/js/html2canvas.min.js'></script>
 <script src="qr/js/app.min.js"></script>
 
+<!--LOREM-->
+<script src="lorem/js/lorem.min.js"></script>
+<script src="lorem/js/app.min.js"></script>
 
 <script type="text/javascript"  charset="utf-8">
 // Place this code snippet near the footer of your page before the close of the /body tag
