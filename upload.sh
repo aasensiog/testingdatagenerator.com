@@ -93,3 +93,5 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/qr/ index.html
 
 
 
+cd ../lorem/js/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/lorem/js/ *.min.js
