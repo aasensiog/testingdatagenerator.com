@@ -84,8 +84,10 @@
                 <li class="list-group-item hand" id="menu-dni" data-role="menu" data-menu-id="dni"><span>DNI, NIE, CIF</span></li>
                 <li class="list-group-item hand" id="menu-iban" data-role="menu" data-menu-id="iban"><span>IBAN, CCC, Tarjeta de crédito</span></li>
                 <li class="list-group-item hand" id="menu-qr" data-role="menu" data-menu-id="qr"><span>Generador QR</span></li>
-                <li class="list-group-item hand" id="menu-lorem" data-role="menu" data-menu-id="lorem"><span>Generador Lorem Ipsum</span></li>
-                <li class="list-group-item bg-light"><span>Próximamente...</span></li>
+                <li class="list-group-item hand" id="menu-lorem" data-role="menu" data-menu-id="lorem"><span>Generador Lorem Ipsum</span> <span class="badge badge-warning">Nuevo</span></li>
+                <li class="list-group-item hand" id="menu-profiles" data-role="menu" data-menu-id="profiles"><span>Generador de Perfiles</span> <span class="badge badge-warning">Nuevo</span></li>
+                <li class="list-group-item bg-light"><span>Seguimos construyendo herramientas...</span></li>
+                <li class="list-group-item list-group-item-secondary"><a href="./index.html"><i class="fa fa-arrow-left"></i> Versión cásica</a></li>
             </ul>
         </div>
         <div class="col-md-10">
@@ -101,7 +103,7 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-11 col-sm-12">
-                                    <span class="albert copy_html hand" data-clipboard-target="#result_nif" data-toggle="tooltip" title="Click para copiar">
+                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_nif" data-toggle="tooltip" title="Click para copiar">
                                         <span id='result_nif'></span>
                                     </span>
                                 </div>
@@ -456,6 +458,251 @@
                     </div>
                 </div>
             </div>
+            <div id="container-profiles" hidden>
+
+                <!--<ul class="nav nav-tabs" role="tablist">-->
+                    <!--<li role="presentation" class="active"><a href="#usuario" aria-controls="home" role="tab" data-toggle="tab">Usuarios</a></li>-->
+                    <!--&lt;!&ndash;<li role="presentation"><a href="#empresa" aria-controls="profile" role="tab" data-toggle="tab">Empresa</a></li>&ndash;&gt;-->
+                    <!--<li class="pull-right"><button id="nuevo_perfil" class="btn btn-primary" title="Genera otro" data-toggle="tooltip"><i class="glyphicon glyphicon-refresh"></i> Nuevo perfil</button></li>-->
+                <!--</ul>-->
+
+                <!--<div class="tab-content">-->
+                    <!--<div role="tabpanel" class="tab-pane active" id="usuario">-->
+
+                <div class="card border-info">
+                    <div class="card-header">
+                        <span class="text-info"><b>Perfiles</b></span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="usuario-tab" data-toggle="tab" href="#usuario" role="tab" aria-controls="usuario" aria-selected="true">Usuario</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="empresa-tab" data-toggle="tab" href="#empresa" role="tab" aria-controls="empresa" aria-selected="false">Empresa</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="usuario" role="tabpanel" aria-labelledby="usuario-tab">
+                                <br>
+                                <div class="row">
+                                    <div class="col">
+                                        <section>
+                                            <legend><b>Datos personales</b></legend>
+                                            <div class="row">
+
+                                                <div class="col">
+                                                    <img id="result_profile_avatar" src="#"/>
+                                                </div>
+
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_nif" data-toggle="tooltip" title="DOI: Click para copiar">
+                                                        <span id='result_profile_nif'></span>
+                                                    </span>
+                                                </div>
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_nombre" data-toggle="tooltip" title="Nombre: Click para copiar">
+                                                        <span id='result_profile_nombre'></span>
+                                                    </span>
+                                                </div>
+
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_apellido1" data-toggle="tooltip" title="Primer apellido: Click para copiar">
+                                                        <span id='result_profile_apellido1'></span>
+                                                    </span>
+                                                </div>
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_apellido2" data-toggle="tooltip" title="Segundo apellido: Click para copiar">
+                                                        <span id='result_profile_apellido2'></span>
+                                                    </span>
+                                                </div>
+
+                                                <div class='col-3'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_nombre_completo" data-toggle="tooltip" title="Nombre completo: Click para copiar">
+                                                        <span id='result_profile_nombre_completo'></span>
+                                                    </span>
+                                                </div>
+                                                <div class='col-2'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_fecha_nacimiento" data-toggle="tooltip" title="Fecha de nacimiento: Click para copiar">
+                                                        <i class="fa fa-birthday-cake"></i> <span id='result_profile_fecha_nacimiento'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                        </section>
+                                        <section>
+                                            <legend><b>Datos de contacto</b></legend>
+                                            <div class="row">
+
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_email" data-toggle="tooltip" title="Correo electrónico: Click para copiar">
+                                                        <i class="fa fa-envelope"></i> <span id='result_profile_email'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_telefono" data-toggle="tooltip" title="Teléfono: Click para copiar">
+                                                        <i class="fa fa-mobile-alt"></i> <span id='result_profile_telefono'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_direccion" data-toggle="tooltip" title="Dirección: Click para copiar">
+                                                        <i class="fa fa-home"></i> <span id='result_profile_direccion'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_codigo_postal" data-toggle="tooltip" title="Código postal: Click para copiar">
+                                                        <span id='result_profile_codigo_postal'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_municipio" data-toggle="tooltip" title="Municipio: Click para copiar">
+                                                        <span id='result_profile_municipio'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_provincia" data-toggle="tooltip" title="Provincia: Click para copiar">
+                                                        <span id='result_profile_provincia'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section>
+                                                <legend><b>Datos de usuario</b></legend>
+
+                                            <div class="row">
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_username" data-toggle="tooltip" title="Nombre de usuario: Click para copiar">
+                                                        <i class="fa fa-user"></i> <span id='result_profile_username'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_password" data-toggle="tooltip" title="Contraseña: Click para copiar">
+                                                        <i class="fa fa-lock"></i> <span id='result_profile_password'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section>
+                                                <legend><b>Datos de pago</b></legend>
+
+                                            <div class="row">
+                                                <div class="col-5">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_tarjeta" data-toggle="tooltip" title="Número de tajeta: Click para copiar">
+                                                        <i class="fa fa-credit-card"></i> <span id='result_profile_tarjeta'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_tarjeta_fecha" data-toggle="tooltip" title="Fecha de caducidad: Click para copiar">
+                                                        <span id='result_profile_tarjeta_fecha'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_tarjeta_cvc" data-toggle="tooltip" title="CVV: Click para copiar">
+                                                        <span id='result_profile_tarjeta_cvc'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col-5">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_iban" data-toggle="tooltip" title="IBAN: Click para copiar">
+                                                        <i class="fa fa-piggy-bank "></i> <span id='result_profile_iban'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="empresa" role="tabpanel" aria-labelledby="empresa-tab">
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <section>
+                                            <legend><B>Datos de empresa</B></legend>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <img id="result_profile_logo_empresa" src="#" width="128px"/>
+                                                </div>
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_cif" data-toggle="tooltip" title="CIF: Click para copiar">
+                                                        <span id='result_profile_cif'></span>
+                                                    </span>
+                                                </div>
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_razon_social" data-toggle="tooltip" title="Razón social: Click para copiar">
+                                                        <span id='result_profile_razon_social'></span>
+                                                    </span>
+                                                </div>
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_fecha_constitucion" data-toggle="tooltip" title="Fecha de constitución: Click para copiar">
+                                                        <span id='result_profile_fecha_constitucion'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class='col'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_cnae" data-toggle="tooltip" title="CNAE: Click para copiar">
+                                                        <span id='result_profile_cnae'></span>
+                                                    </span>
+                                                </div>
+                                                <div class='col-10'>
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_actividad" data-toggle="tooltip" title="Actividad: Click para copiar">
+                                                        <span id='result_profile_actividad'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section>
+                                            <legend><b>Contacto y Domicilio social</b></legend>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_email_empresa" data-toggle="tooltip" title="Correo electrónico: Click para copiar">
+                                                        <i class="fa fa-envelope"></i> <span id='result_profile_email_empresa'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_telefono_empresa" data-toggle="tooltip" title="Teléfono: Click para copiar">
+                                                        <i class="fa fa-phone"></i> <span id='result_profile_telefono_empresa'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_fax_empresa" data-toggle="tooltip" title="Fax: Click para copiar">
+                                                        <i class="fa fa-fax"></i> <span id='result_profile_fax_empresa'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_direccion_empresa" data-toggle="tooltip" title="Dirección: Click para copiar">
+                                                        <i class="fa fa-building"></i> <span id='result_profile_direccion_empresa'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_codigo_postal_empresa" data-toggle="tooltip" title="Código postal: Click para copiar">
+                                                        <span id='result_profile_codigo_postal_empresa'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_municipio_empresa" data-toggle="tooltip" title="Municipio: Click para copiar">
+                                                        <span id='result_profile_municipio_empresa'></span>
+                                                    </span>
+                                                </div>
+                                                <div class="col">
+                                                    <span class="albert copy_html hand" data-clipboard-target="#result_profile_provincia_empresa" data-toggle="tooltip" title="Provincia: Click para copiar">
+                                                        <span id='result_profile_provincia_empresa'></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <button id="nuevo_perfil" class="btn btn-outline-info btn-lg btn-block" title="Genera otro" data-toggle="tooltip"><i class="fa fa-redo"></i> Nuevo perfil</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -535,6 +782,15 @@
 <!--LOREM-->
 <script src="lorem/js/lorem.min.js"></script>
 <script src="lorem/js/app.min.js"></script>
+
+<!--PROFILES-->
+<script src="profiles/js/municipios.min.js"></script>
+<script src="profiles/js/provincias.min.js"></script>
+<script src="email/js/app.min.js"></script>
+<script src="password/js/app.min.js"></script>
+<script src="profiles/js/cnae.min.js"></script>
+<script src="profiles/js/nombres_empresa.min.js"></script>
+<script src="profiles/js/app2.min.js"></script>
 
 
 <!-- YOTPO REVIEWS -->
