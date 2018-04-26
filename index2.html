@@ -374,16 +374,16 @@
                             <div class="col">
                                 <legend>Introduce o pega el texto</legend>
                                 <input type="text" class="form-control" id="text" autofocus>
-                                <label for="sizeqr">Tamaño:</label> &nbsp;&nbsp;&nbsp;
-                                <input class="form-control"
-                                    type="number"
-                                    id="sizeqr"
-                                    data-provide="slider"
-                                    data-slider-min="100"
-                                    data-slider-max="200"
-                                    data-slider-step="10"
-                                    data-slider-value="120"
-                                    data-slider-handle="round">
+
+                                <div class="form-group">
+                                    <label for="sizeqr">Tamaño: <b><span class="text-info" id="size_label"></span></b></label>
+                                    <input type="range" class="form-control-range" id="sizeqr"
+                                        min="100"
+                                        max="200"
+                                        step="10"
+                                        value="120"
+                                    >
+                                </div>
                             </div>
                             <div class="col">
                                 <div id="qrcode"></div>
@@ -775,7 +775,6 @@
 <!--QR-->
 <script src="qr/js/jquery.qrcode.min.js"></script>
 <script src="qr/js/qrcode.min.js"></script>
-<script src="qr/js/bootstrap-slider.min.js"></script>
 <script src='qr/js/html2canvas.min.js'></script>
 <script src="qr/js/app.min.js"></script>
 

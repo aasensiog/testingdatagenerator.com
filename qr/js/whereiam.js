@@ -47,6 +47,7 @@ $(document).ready(function() {
 function render_qr() {
     $('#qrcode').html('');
     var size = $('#sizeqr').val();
+    $('#size_label').html(size);
     $('#qrcode').qrcode({
         width: size,
         height: size,
