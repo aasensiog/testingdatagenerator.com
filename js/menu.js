@@ -3,6 +3,13 @@
  */
 
 var default_item = '#dni';
+var _titles = {
+    'dni': 'NIF, NIE, CIF',
+    'iban': 'IBAN, CCC, Tarjetas de crédito',
+    'qr': 'Códigos QR',
+    'lorem': 'Textos Lorem Ipsum',
+    'profiles': 'Perfiles de usuario y empresas'
+};
 
 $(document).ready(function() {
 
@@ -31,6 +38,6 @@ var run = function(item) {
     $(location).attr('hash', '#' + item);
     $('#container-' + item).removeAttr('hidden');
     $('#menu-' + item).addClass('bg-info');
-    $('#title').html(item.toUpperCase());
+    $('#title').html(_titles[item]);
 
 };
