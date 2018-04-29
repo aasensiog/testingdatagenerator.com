@@ -28,6 +28,52 @@ body {
     }
 }
 
+.coloranimation {
+	color: #fff;
+	/*background: linear-gradient(-45deg, #EE7752, #E73C7E, #23A6D5, #23D5AB);*/
+    background: linear-gradient(-45deg, #1abc9c, #2ecc71, #3498db, #9b59b6, #16a085, #27ae60, #2980b9, #8e44ad, #f1c40f, #e67e22, #95a5a6);
+	background-size: 1100% 1100%;
+	-webkit-animation: Gradient 45s ease infinite;
+	-moz-animation: Gradient 45s ease infinite;
+	animation: Gradient 45s ease infinite;
+}
+
+@-webkit-keyframes Gradient {
+	0% {
+		background-position: 0% 50%
+	}
+	50% {
+		background-position: 100% 50%
+	}
+	100% {
+		background-position: 0% 50%
+	}
+}
+
+@-moz-keyframes Gradient {
+	0% {
+		background-position: 0% 50%
+	}
+	50% {
+		background-position: 100% 50%
+	}
+	100% {
+		background-position: 0% 50%
+	}
+}
+
+@keyframes Gradient {
+	0% {
+		background-position: 0% 50%
+	}
+	50% {
+		background-position: 100% 50%
+	}
+	100% {
+		background-position: 0% 50%
+	}
+}
+
 section {
     padding: 1px 20px 10px 20px;
     border-left: 8px solid #17a2b8;
@@ -68,11 +114,11 @@ section {
 /*.coloranimation {*/
     /*color: #3498db;*/
 /*}*/
-.coloranimation {
+/*.coloranimation {
     animation: 30s color infinite;
     -webkit-animation: 30s color infinite;
   }
-
+*/
 @keyframes color {
     0% {
       color: #1abc9c;
@@ -204,6 +250,7 @@ section {
       color: #f1c40f;
     }
 }
+
 
   .footer {
 	background: #e6e6ea;
