@@ -111,6 +111,14 @@ section {
     width: 200px;
 }
 
+.btn-group.expand_all {
+  display: flex;
+}
+
+.expand_all .btn {
+    flex: 1
+}
+
 /*.coloranimation {*/
     /*color: #3498db;*/
 /*}*/
