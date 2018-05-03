@@ -6,7 +6,7 @@ var default_item = '#dni';
 var _titles = {
     'dni': 'NIF, NIE, CIF',
     'iban': 'IBAN, CCC, Tarjetas de crédito',
-    'qr': 'Códigos QR',
+    'qr': 'Códigos de barras y QR',
     'lorem': 'Textos Lorem Ipsum',
     'profiles': 'Perfiles de usuario y empresas'
 };
