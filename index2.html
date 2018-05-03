@@ -267,6 +267,47 @@
                             <p id="cifra_control_cif_error" class="text-danger"></p>
                         </div>
                     </div>
+                    <div class="card border-info">
+                        <div class="card-header">
+                            <span class="text-info"><b>CIF personalizado</b> <span class="badge badge-warning">Nuevo</span></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <select class="form-control" id='cif_organismo'>
+                                    <option value='A' selected>A: Sociedad Anónima</option>
+                                    <option value='B'>B: Sociedad de responsabilidad limitada</option>
+                                    <option value='C'>C: Sociedad colectiva</option>
+                                    <option value='D'>D: Sociedad comanditaria</option>
+                                    <option value='E'>E: Comunidad de bienes y herencias yacentes</option>
+                                    <option value='F'>F: Sociedad cooperativa</option>
+                                    <option value='G'>G: Asociaciones</option>
+                                    <option value='H'>H: Comunidad de propietarios en régimen de propiedad horizontal</option>
+                                    <option value='J'>J: Sociedades Civiles, con o sin personalidad jurídica</option>
+                                    <option value='K'>K: Formato antiguo, en desuso</option>
+                                    <option value='L'>L: Formato antiguo, en desuso</option>
+                                    <option value='M'>M: Formato antiguo, en desuso</option>
+                                    <option value='N'>N: Entidades extranjeras</option>
+                                    <option value='P'>P: Corporación local</option>
+                                    <option value='Q'>Q: Organismo públicos</option>
+                                    <option value='R'>R: Congregaciones e Instituciones Religiosas</option>
+                                    <option value='S'>S: Organos de la Administración del Estado y Comunidades Autónomas</option>
+                                    <option value='U'>U: Uniones temporales de Empresas</option>
+                                    <option value='V'>V: Otros tipos no definidos en el resto de claves</option>
+                                    <option value='W'>W: Establecimientos permanentes de entidades no residentes en España</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id='result_custom_cif'>
+                            </div>
+                            <hr>
+                            <div class="btn-group expand_all" role="group">
+                                <button class="btn btn-outline-info copy" title="Copiar" data-clipboard-target="#result_custom_cif" data-toggle="tooltip"><i class="fa fa-copy"></i></button>
+                                <button class="btn btn-outline-info" id='custom_cif' data-toggle="tooltip" title="Genera CIF"><i class="fa fa-redo"></i></button>
+                            </div>
+
+                            <p id="custom_cif_error" class="text-danger"></p>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div id="container-iban" hidden>
@@ -417,7 +458,7 @@
                                     <a class="nav-link active" id="qr-tab" data-toggle="tab" href="#qr" role="tab" aria-controls="qr" aria-selected="true">QR</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" id="barcode-tab" data-toggle="tab" href="#barcode" role="tab" aria-controls="barcode" aria-selected="false">Barras</a>
+                                    <a class="nav-link" id="barcode-tab" data-toggle="tab" href="#barcode" role="tab" aria-controls="barcode" aria-selected="false">Barras <span class="badge badge-warning">Nuevo</span></a>
                                 </li>
                             </ul>
                             <div class="tab-content">

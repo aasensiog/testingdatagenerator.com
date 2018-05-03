@@ -1,6 +1,30 @@
 // var messages=["COPIADO!","LO TIENES!","PÉGAME!","LO PETARÉ","LO LLEVAS!", "A POR ELLO!", "ME VOY CONTIGO!", "DONDE VAMOS?"];
 var messages=["COPIADO!"];
 
+
+// var CIF_ORGANISMOS = {
+//     'A': 'Sociedad Anónima',
+//     'B': 'Sociedad de responsabilidad limitada',
+//     'C': 'Sociedad colectiva',
+//     'D': 'Sociedad comanditaria',
+//     'E': 'Comunidad de bienes y herencias yacentes',
+//     'F': 'Sociedad cooperativa',
+//     'G': 'Asociaciones',
+//     'H': 'Comunidad de propietarios en régimen de propiedad horizontal',
+//     'J': 'Sociedades Civiles, con o sin personalidad jurídica',
+//     'K': 'Formato antiguo, en desuso',
+//     'L': 'Formato antiguo, en desuso',
+//     'M': 'Formato antiguo, en desuso',
+//     'N': 'Entidades extranjeras',
+//     'P': 'Corporación local',
+//     'Q': 'Organismo públicos',
+//     'R': 'Congregaciones e Instituciones Religiosas',
+//     'S': 'Organos de la Administración del Estado y Comunidades Autónomas',
+//     'U': 'Uniones temporales de Empresas',
+//     'V': 'Otros tipos no definidos en el resto de claves',
+//     'W': 'Establecimientos permanentes de entidades no residentes en España'
+// };
+
 $(document).ready(function() {
 
 	var nif_historic = [],
@@ -72,10 +96,23 @@ $(document).ready(function() {
 			eventLabel: 'CIF'
 		});
 	});
+	$('#custom_cif').click(function() {
+		var organismo = $('#cif_organismo').val();
+		var custom_cif = genera_custom_cif(organismo);
+		$('#result_custom_cif').val(custom_cif);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'CUSTOM CIF',
+			eventAction: 'generate',
+			eventLabel: 'CUSTOM CIF'
+		});
+	});
 
 	$('#nif').click();
 	$('#nie').click();
 	$('#cif').click();
+	$('#custom_cif').click();
+
 
 	$('#clean_historic_nif').click(function() {
 		nif_historic = [];
@@ -239,6 +276,13 @@ function genera_cif() {
 	// O P P N N N N N C
 	var O = "ABCDEFGHJNPQRSUVW"; //17 //KLM formato antiguo
 	O = O.charAt(Math.floor(Math.random() * 17));
+	var P = Math.floor((Math.random() * 100));
+	var N = Math.floor((Math.random() * 100000));
+	var cif = O + pad(P.toString(), 2) + pad(N.toString(), 5);
+	return cif + calcula_control_cif(cif);
+}
+
+function genera_custom_cif(O) {
 	var P = Math.floor((Math.random() * 100));
 	var N = Math.floor((Math.random() * 100000));
 	var cif = O + pad(P.toString(), 2) + pad(N.toString(), 5);
