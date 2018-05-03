@@ -119,6 +119,10 @@ section {
     flex: 1
 }
 
+.jumbotron {
+    padding: 1rem 2rem;
+}
+
 /*.coloranimation {*/
     /*color: #3498db;*/
 /*}*/
