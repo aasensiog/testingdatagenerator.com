@@ -1,0 +1,30 @@
+#!/bin/bash
+
+HOST=albertasensio.es  #This is the FTP servers host or IP address.
+USER=alberta             #This is the FTP user that has access to the server.
+PASS=$1          #This is the password for the FTP user.
+
+# Call 1. Uses the ftp command with the -inv switches. 
+#-i turns off interactive prompting. 
+#-n Restrains FTP from attempting the auto-login feature.
+#-v enables verbose and progress. 
+
+$PASS
+if [ ! $PASS ]
+then
+printf "Falta el password\n"
+printf "Fin\n"
+exit
+fi
+
+
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ *.html
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ *.shtml
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ sitemap.xml
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ ads.txt
+
+cd css/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/css/ *obfuscated*
+
+cd ../js/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/js/ *.min.js
