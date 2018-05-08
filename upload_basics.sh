@@ -28,3 +28,4 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/css/ *obfuscated*
 
 cd ../js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/js/ *.min.js
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/js/ redirect.js
