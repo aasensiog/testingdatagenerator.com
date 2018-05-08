@@ -8,7 +8,8 @@ var _titles = {
     'iban': 'IBAN, CCC, Tarjetas de crédito',
     'qr': 'Códigos de barras y QR',
     'lorem': 'Textos Lorem Ipsum',
-    'profiles': 'Perfiles de usuario y empresas'
+    'profiles': 'Perfiles de usuario y empresas',
+    'password': 'Contraseñas'
 };
 
 $(document).ready(function() {
