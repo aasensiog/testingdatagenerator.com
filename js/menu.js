@@ -12,6 +12,8 @@ var _titles = {
     'password': 'Contraseñas'
 };
 
+var storage_available = (typeof(Storage) !== "undefined");
+
 $(document).ready(function() {
 
     $('#spinner').hide();
@@ -21,7 +23,24 @@ $(document).ready(function() {
 
     $('[data-role=menu]').click(function() {
         run($(this).data('menu-id'));
-    })
+    });
+
+    $('#theme_btn').click(function() {
+        change_theme();
+    });
+
+    if (storage_available) {
+        var theme = sessionStorage.getItem("THEME");
+        if (theme) {
+            if (theme == 'ON') { //colors activated
+                //pass
+            } else { //colors desactivated
+                change_theme();
+            }
+        }
+    }
+
+
 });
 
 var run = function(item) {
@@ -41,4 +60,25 @@ var run = function(item) {
     $('#menu-' + item).addClass('bg-info');
     $('#title').html(_titles[item]);
 
+};
+
+var change_theme = function() {
+    var classname = 'coloranimation',
+        $theme_btn = $('#theme_btn');
+
+    $("[data-role=theme]").each(function() {
+        if ($(this).hasClass(classname)) {
+            $(this).removeClass(classname);
+            $theme_btn.html('Colores desactivados');
+            if (storage_available) {
+                sessionStorage.setItem("THEME", 'OFF')
+            }
+        } else {
+            $(this).addClass(classname);
+            $theme_btn.html('Colores activados');
+            if (storage_available) {
+                sessionStorage.setItem("THEME", 'ON')
+            }
+        }
+    });
 };
