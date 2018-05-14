@@ -11,12 +11,49 @@ var _titles = {
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas'
 };
+var dependencies = {
+    'dni': [
+        'js/app.min.js'
+    ],
+    'iban': [
+        'iban/js/iban.min.js',
+        'iban/js/bancos.min.js',
+        'iban/js/app.min.js'
+    ],
+    'qr': [
+        'qr/js/jquery.qrcode.min.js',
+        'qr/js/qrcode.min.js',
+        'qr/js/html2canvas.min.js',
+        'qr/js/JsBarcode.all.min.js',
+        'qr/js/app2.min.js'
+    ],
+    'lorem': [
+        'lorem/js/lorem.min.js',
+        'lorem/js/app.min.js'
+    ],
+    'profiles': [
+        'js/app.min.js',
+        'iban/js/iban.min.js',
+        'iban/js/bancos.min.js',
+        'iban/js/app.min.js',
+        'profiles/js/municipios.min.js',
+        'profiles/js/provincias.min.js',
+        'email/js/app.min.js',
+        'password/js/app.min.js',
+        'profiles/js/cnae.min.js',
+        'profiles/js/nombres_empresa.min.js',
+        'profiles/js/app2.min.js'
+    ],
+    'password': [
+        'password/js/app2.min.js'
+    ]
+};
+
+var loaded = {};
 
 var storage_available = (typeof(Storage) !== "undefined");
 
 $(document).ready(function() {
-
-    $('#spinner').hide();
 
     var hash = ($(location).attr('hash') || default_item).substr(1);
     run(hash);
@@ -40,15 +77,26 @@ $(document).ready(function() {
         }
     }
 
-
 });
 
 var run = function(item) {
+
+    $('#spinner').show();
 
     var menu_items = [];
     $('[data-role=menu]').each(function() {
         menu_items.push($(this).data('menu-id'));
     });
+
+    if (!loaded[item]) {
+        //TODO: Probarlo
+        $("#container-" + item).load("templates/" + item + ".html", function () {
+            $.each(dependencies[item], function (i, item) {
+                $.getScript(item);
+            });
+        });
+        loaded[item] = true;
+    }
 
     $.each(menu_items, function(i, item) {
         $('#container-' + item).attr('hidden', 'hidden');
@@ -60,6 +108,7 @@ var run = function(item) {
     $('#menu-' + item).addClass('bg-info');
     $('#title').html(_titles[item]);
 
+    $('#spinner').hide();
 };
 
 var change_theme = function() {
