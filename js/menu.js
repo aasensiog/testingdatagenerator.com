@@ -12,41 +12,49 @@ var _titles = {
     'password': 'Contraseñas'
 };
 var dependencies = {
-    'dni': [
-        'js/app.min.js'
-    ],
-    'iban': [
-        'iban/js/iban.min.js',
-        'iban/js/bancos.min.js',
-        'iban/js/app.min.js'
-    ],
-    'qr': [
-        'qr/js/jquery.qrcode.min.js',
-        'qr/js/qrcode.min.js',
-        'qr/js/html2canvas.min.js',
-        'qr/js/JsBarcode.all.min.js',
-        'qr/js/app2.min.js'
-    ],
-    'lorem': [
-        'lorem/js/lorem.min.js',
-        'lorem/js/app.min.js'
-    ],
-    'profiles': [
-        'js/app.min.js',
-        'iban/js/iban.min.js',
-        'iban/js/bancos.min.js',
-        'iban/js/app.min.js',
-        'profiles/js/municipios.min.js',
-        'profiles/js/provincias.min.js',
-        'email/js/app.min.js',
-        'password/js/app.min.js',
-        'profiles/js/cnae.min.js',
-        'profiles/js/nombres_empresa.min.js',
-        'profiles/js/app2.min.js'
-    ],
-    'password': [
-        'password/js/app2.min.js'
-    ]
+    dni: {
+        deps: null,
+        run: ['js/app.min.js']
+    },
+    iban: {
+        deps: [
+            'iban/js/iban.min.js',
+            'iban/js/bancos.min.js'
+        ],
+        run: ['iban/js/app.min.js']
+    },
+    qr: {
+        deps: [
+            'qr/js/jquery.qrcode.min.js',
+            'qr/js/qrcode.min.js',
+            'qr/js/html2canvas.min.js',
+            'qr/js/JsBarcode.all.min.js'
+        ],
+        run: ['qr/js/app2.min.js']
+    },
+    lorem: {
+        deps: ['lorem/js/lorem.min.js'],
+        run: ['lorem/js/app.min.js']
+    },
+    profiles: {
+        deps: [
+            'js/app.min.js',
+            'iban/js/iban.min.js',
+            'iban/js/bancos.min.js',
+            'iban/js/app.min.js',
+            'profiles/js/municipios.min.js',
+            'profiles/js/provincias.min.js',
+            'email/js/app.min.js',
+            'password/js/app.min.js',
+            'profiles/js/cnae.min.js',
+            'profiles/js/nombres_empresa.min.js'
+        ],
+        run: ['profiles/js/app2.min.js']
+    },
+    password: {
+        deps: null,
+        run: ['password/js/app2.min.js']
+    }
 };
 
 var loaded = {};
@@ -79,8 +87,18 @@ $(document).ready(function() {
 
 });
 
+function getScripts(scripts, callback) {
+    var progress = 0;
+    scripts.forEach(function(script) {
+        $.getScript(script, function () {
+            if (++progress == scripts.length) callback();
+        });
+    });
+}
+
 var run = function(item) {
 
+    $("#container").hide();
     $('#spinner').show();
 
     var menu_items = [];
@@ -88,26 +106,31 @@ var run = function(item) {
         menu_items.push($(this).data('menu-id'));
     });
 
+    $.each(menu_items, function(i, item) {
+       $('#menu-' + item).removeClass('bg-info');
+    });
+
     if (!loaded[item]) {
-        //TODO: Probarlo
-        $("#container-" + item).load("templates/" + item + ".html", function () {
-            $.each(dependencies[item], function (i, item) {
-                $.getScript(item);
-            });
+        $("#container").load("templates/" + item + ".html", function () {
+            if (dependencies[item].deps) {
+                getScripts(dependencies[item].deps, function () {
+                    getScripts(dependencies[item].run, function() {});
+                });
+            } else {
+                getScripts(dependencies[item].run, function() {});
+            }
         });
         loaded[item] = true;
     }
-
-    $.each(menu_items, function(i, item) {
-        $('#container-' + item).attr('hidden', 'hidden');
-        $('#menu-' + item).removeClass('bg-info');
+    $("#container").load("templates/" + item + ".html", function() {
+        getScripts(dependencies[item].run, function() {});
     });
 
     $(location).attr('hash', '#' + item);
-    $('#container-' + item).removeAttr('hidden');
     $('#menu-' + item).addClass('bg-info');
     $('#title').html(_titles[item]);
 
+    $("#container").show();
     $('#spinner').hide();
 };
 

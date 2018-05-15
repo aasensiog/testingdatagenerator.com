@@ -30,7 +30,6 @@
     <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
     <link rel="stylesheet" href="qr/css/bootstrap-slider.min.css">
     <link rel="stylesheet" href="css/cssobfuscated2.css">
-    <link rel="stylesheet" href="css/theme.css">
 
     <!-- JS in HEAD -->
     <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
@@ -112,11 +111,9 @@
 </div>
 <br>
 <div class="container-fluid">
-
     <div class="snackbar">
         <div><i class="fa fa-clipboard-check"></i> COPIADO!</div>
     </div>
-
     <div class="row">
         <div class="col-md-2" id="menu">
             <ul class="list-group">
@@ -156,24 +153,15 @@
             </div>
         </div>
         <div class="col-md-10">
-            <span class="align-content-center align-items-center" style="color:#17a2b8" id="spinner">
-                <i class="fa fa-spinner fa-spin fa-10x"></i>
-            </span>
-            <div id="container-dni" hidden>
+            <div id="spinner" class="text-center">
+                <span style="color:#17a2b8">
+                    <i class="fa fa-spinner fa-spin fa-10x"></i>
+                </span>
             </div>
-            <div id="container-iban" hidden>
-            </div>
-            <div id="container-qr" hidden>
-            </div>
-            <div id="container-lorem" hidden>
-            </div>
-            <div id="container-profiles" hidden>
-            </div>
-            <div id="container-password" hidden>
-            </div>
-        </div> <!-- END COL-10 -->
-    </div> <!-- END ROW -->
-</div> <!-- END CONTAINER -->
+            <div id="container"></div>
+        </div>
+    </div>
+</div>
 <br>
 <div class="container-fluid text-center">
     <div class="row secondary">
