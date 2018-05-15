@@ -23,6 +23,9 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ *.shtml
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ sitemap.xml
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/ ads.txt
 
+cd templates/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/templates/ *.shtml
+
 cd css/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/css/ *obfuscated*
 
