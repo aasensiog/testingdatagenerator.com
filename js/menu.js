@@ -85,6 +85,12 @@ $(document).ready(function() {
         }
     }
 
+    setTimeout(function() {
+        if (!loaded[hash]) {
+            run(hash);
+        }
+    }, 500)
+
 });
 
 function getScripts(scripts, callback) {
@@ -121,10 +127,12 @@ var run = function(item) {
             }
         });
         loaded[item] = true;
+    } else {
+        $("#container").load("templates/" + item + ".html", function () {
+            getScripts(dependencies[item].run, function () {
+            });
+        });
     }
-    $("#container").load("templates/" + item + ".html", function() {
-        getScripts(dependencies[item].run, function() {});
-    });
 
     $(location).attr('hash', '#' + item);
     $('#menu-' + item).addClass('bg-info');
