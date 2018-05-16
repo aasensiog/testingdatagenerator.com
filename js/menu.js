@@ -83,13 +83,29 @@ $(document).ready(function() {
                 change_theme();
             }
         }
+
+        // var alert_dismissed = sessionStorage.getItem("ALERT");
+        // if (alert_dismissed != 'DISMISSED') {
+        //     $("#container-alert").load("templates/alert.html", function () {
+        //         $('#alert-text').html(
+        //             'Hemos detectado un problema con la carga dinámica en Chrome que obligaba a refrescar la página. ' +
+        //             'Creemos que el problema está resuelto. Perdonad las molestias y muchas gracias a los que nos habéis avisado');
+        //         $('#alert').alert();
+        //     });
+        // }
     }
 
     setTimeout(function() {
         if (!loaded[hash]) {
             run(hash);
         }
-    }, 500)
+    }, 500);
+
+    // $('#alert').on('closed.bs.alert', function () {
+    //     if (storage_available) {
+    //         sessionStorage.setItem("ALERT", 'DISMISSED');
+    //     }
+    // })
 
 });
 
@@ -112,12 +128,8 @@ var run = function(item) {
         menu_items.push($(this).data('menu-id'));
     });
 
-    $.each(menu_items, function(i, item) {
-       $('#menu-' + item).removeClass('bg-info');
-    });
-
     if (!loaded[item]) {
-        $("#container").load("templates/" + item + ".html", function () {
+        $("#container-" + item).load("templates/" + item + ".html", function () {
             if (dependencies[item].deps) {
                 getScripts(dependencies[item].deps, function () {
                     getScripts(dependencies[item].run, function() {});
@@ -127,18 +139,18 @@ var run = function(item) {
             }
         });
         loaded[item] = true;
-    } else {
-        $("#container").load("templates/" + item + ".html", function () {
-            getScripts(dependencies[item].run, function () {
-            });
-        });
     }
 
+    $.each(menu_items, function(i, item) {
+        $('#container-' + item).attr('hidden', 'hidden');
+        $('#menu-' + item).removeClass('bg-info');
+    });
+
     $(location).attr('hash', '#' + item);
+    $('#container-' + item).removeAttr('hidden');
     $('#menu-' + item).addClass('bg-info');
     $('#title').html(_titles[item]);
 
-    $("#container").show();
     $('#spinner').hide();
 };
 

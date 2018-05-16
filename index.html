@@ -111,9 +111,13 @@
 </div>
 <br>
 <div class="container-fluid">
+
+    <div id="container-alert"></div>
+
     <div class="snackbar">
         <div><i class="fa fa-clipboard-check"></i> COPIADO!</div>
     </div>
+
     <div class="row">
         <div class="col-md-2" id="menu">
             <ul class="list-group">
@@ -158,7 +162,12 @@
                     <i class="fa fa-spinner fa-spin fa-10x"></i>
                 </span>
             </div>
-            <div id="container"></div>
+            <div id="container-dni" hidden></div>
+            <div id="container-iban" hidden></div>
+            <div id="container-qr" hidden></div>
+            <div id="container-lorem" hidden></div>
+            <div id="container-profiles" hidden></div>
+            <div id="container-password" hidden></div>
         </div>
     </div>
 </div>
@@ -224,7 +233,7 @@
 <!--<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>-->
 <script src="lib/jquery-3.3.1.min.js"></script>
 <script src="lib/jquery.formatter.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
+<script src="lib/popper.min.js"></script>
 <script src="lib/bootstrap/4/js/bootstrap.min.js"></script>
 <script src="lib/clipboard.min.js"></script>
 
