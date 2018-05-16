@@ -1,6 +1,8 @@
 http://www.jsobfuscate.com/index.php
 http://cssobfuscator.com/
 
+python -m SimpleHTTPServer 8000
+
 PROD
 --------------------------------------------
 <script src="js/iban.min.js"></script>
