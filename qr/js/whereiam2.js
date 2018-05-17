@@ -41,6 +41,18 @@ $(document).ready(function() {
     $("#barcode_input").keydown(function() {
         render_barcode();
     });
+    $("#barcode_textarea").change(function() {
+        render_barcode();
+    });
+    $("#barcode_textarea").keydown(function() {
+        render_barcode();
+    });
+    $("#barcode_textarea").keyup(function() {
+        render_barcode();
+    });
+    // $("#barcode_textarea").keydown(function() {
+    //     render_barcode_multiple();
+    // });
 
     $("#barcodeType").change(function(){
         render_barcode();
@@ -88,13 +100,24 @@ $(document).ready(function() {
     });
 
     $('#barcode_output').click(function() {
-        downloadCanvas('barcode_container');
+        downloadCanvas('#barcode_container');
     });
 
     $('#download_barcode').click(function() {
-        downloadCanvas('barcode_container');
+        downloadCanvas('#barcode_container');
     });
 
+    $('[name=gridRadios]').change(function() {
+        var modo = $('[name=gridRadios]:checked').val();
+        if (modo === 'simple') {
+            $('#barcode_textarea').attr('hidden', 'hidden');
+            $('#barcode_input').removeAttr('hidden');
+        } else {
+            $('#barcode_input').attr('hidden', 'hidden');
+            $('#barcode_textarea').removeAttr('hidden');
+        }
+        render_barcode();
+    });
 
 
     // $('.color').colorPicker({renderCallback: render_barcode});
@@ -146,8 +169,8 @@ var alerta_copiado = function () {
     }, 1000);
 };
 
-function downloadCanvas(canvasId) {
-    var element = $('#' + canvasId)[0].firstElementChild;
+function downloadCanvas(canvas_selector) {
+    var element = $(canvas_selector)[0].firstElementChild;
     html2canvas(element).then(function(canvas) {
         // Export the canvas to its data URI representation
         var base64image = canvas.toDataURL("image/png");
@@ -158,8 +181,70 @@ function downloadCanvas(canvasId) {
 }
 
 var render_barcode = function() {
+    var modo = $('[name=gridRadios]:checked').val();
+    if (modo === 'simple') {
+        render_barcode_simple();
+    } else {
+        render_barcode_multiple();
+    }
+    $("#bar-width-display").text($("#bar-width").val());
+    $("#bar-height-display").text($("#bar-height").val());
+    $("#bar-fontSize-display").text($("#bar-fontSize").val());
+    $("#bar-margin-display").text($("#bar-margin").val());
+    $("#bar-text-margin-display").text($("#bar-text-margin").val());
+};
+
+var render_barcode_multiple = function () {
+    $("#barcode_container").html('');
+    var splitted = $('#barcode_textarea').val().split("\n");
+    var row = $('<div class="row"></div>').appendTo("#barcode_container");
+    $.each(splitted, function(i, item) {
+        var lg_size;
+        if (item.length < 30) {
+            lg_size = 'col-lg-4';
+        } else if (item.length < 50) {
+            lg_size = 'col-lg-6';
+        } else {
+            lg_size = 'col-lg-12';
+        }
+        var col = $('<div class="'+ lg_size +' col-sm-12"></div>').appendTo(row);
+        var canvas = $('<canvas></canvas>');
+        canvas.JsBarcode(
+            item,
+        {
+            "format": $("#barcodeType").val(),
+            "background": $("#background-color").val(),
+            "lineColor": $("#line-color").val(),
+            "fontSize": parseInt($("#bar-fontSize").val()),
+            "height": parseInt($("#bar-height").val()),
+            "width": parseInt($("#bar-width").val()),
+            "margin": parseInt($("#bar-margin").val()),
+            "textMargin": parseInt($("#bar-text-margin").val()),
+            "displayValue": $(".display-text.btn-info").val() == "true",
+            "font": $("#font").val(),
+            "fontOptions": $(".font-option.btn-info").map(function(){return this.value;}).get().join(" "),
+            "textAlign": $(".text-align.btn-info").val(),
+            "valid":
+                function(valid){
+                    if(valid){
+                        $("#barcode_output").show();
+                        $("#invalid").hide();
+                    }
+                    else{
+                        $("#barcode_output").hide();
+                        $("#invalid").show();
+                    }
+                }
+        });
+        canvas.appendTo(col);
+    });
+};
+
+var render_barcode_simple = function() {
+    $("#barcode_container").html('');
     //Convert to boolean
-    $("#barcode_output").JsBarcode(
+    var canvas = $('<canvas></canvas>');
+    canvas.JsBarcode(
         $("#barcode_input").val(),
         {
             "format": $("#barcodeType").val(),
@@ -187,9 +272,5 @@ var render_barcode = function() {
                 }
         });
 
-    $("#bar-width-display").text($("#bar-width").val());
-    $("#bar-height-display").text($("#bar-height").val());
-    $("#bar-fontSize-display").text($("#bar-fontSize").val());
-    $("#bar-margin-display").text($("#bar-margin").val());
-    $("#bar-text-margin-display").text($("#bar-text-margin").val());
+    canvas.appendTo("#barcode_container");
 };
