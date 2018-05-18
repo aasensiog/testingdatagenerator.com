@@ -11,6 +11,7 @@ var _titles = {
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas'
 };
+
 var dependencies = {
     dni: {
         deps: null,
@@ -60,6 +61,10 @@ var dependencies = {
 var loaded = {};
 
 var storage_available = (typeof(Storage) !== "undefined");
+
+var v = function() {
+    return '?' + (Math.random() * 100000).toString();
+};
 
 $(document).ready(function() {
 
@@ -112,7 +117,7 @@ $(document).ready(function() {
 function getScripts(scripts, callback) {
     var progress = 0;
     scripts.forEach(function(script) {
-        $.getScript(script, function () {
+        $.getScript(script + v(), function () {
             if (++progress == scripts.length) callback();
         });
     });

@@ -200,9 +200,9 @@ var render_barcode_multiple = function () {
     var row = $('<div class="row"></div>').appendTo("#barcode_container");
     $.each(splitted, function(i, item) {
         var lg_size;
-        if (item.length < 30) {
+        if (item.length < 20) {
             lg_size = 'col-lg-4';
-        } else if (item.length < 50) {
+        } else if (item.length < 40) {
             lg_size = 'col-lg-6';
         } else {
             lg_size = 'col-lg-12';
