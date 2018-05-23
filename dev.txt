@@ -14,10 +14,10 @@ PROD
 
 DEV
 --------------------------------------------
-<script src="js/ibanwhereiam.js"></script>
-<script src="js/whereiam.js"></script>
-<script src="js/mailwhereiam.js"></script>
-<script src="js/launcher_whereiam.js"></script>
+<script src="js/iban.js"></script>
+<script src="js/app.js"></script>
+<script src="js/mail.js"></script>
+<script src="js/launcher.js"></script>
 <link rel="stylesheet" href="css/launcher_whereiam.css">
 <link rel="stylesheet" href="css/style.css">
 
