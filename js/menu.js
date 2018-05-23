@@ -9,7 +9,8 @@ var _titles = {
     'qr': 'Códigos de barras y QR',
     'lorem': 'Textos Lorem Ipsum',
     'profiles': 'Perfiles de usuario y empresas',
-    'password': 'Contraseñas'
+    'password': 'Contraseñas',
+    'otrosdc': 'Pasaporte y Seguridsad social'
 };
 
 var dependencies = {
@@ -55,6 +56,12 @@ var dependencies = {
     password: {
         deps: null,
         run: ['password/js/app2.min.js']
+    },
+    otrosdc: {
+        deps: [
+            'profiles/js/provincias.min.js'
+        ],
+        run: ['otrosdc/js/app.min.js']
     }
 };
 

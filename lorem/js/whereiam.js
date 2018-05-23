@@ -33,6 +33,28 @@ $(document).ready(function() {
     $('#lorem_char_btn').click();
     $('#lorem_word_btn').click();
     $('#lorem_sentence_btn').click();
+
+    new Clipboard('.copy', {
+		text: function(trigger) {
+			return $(trigger.getAttribute('data-clipboard-target')).val();
+		}
+	});
+
+	new Clipboard('.copy_html', {
+		text: function(trigger) {
+			return $(trigger.getAttribute('data-clipboard-target')).html();
+		}
+	});
+
+    $('.copy_html').click(function() {
+		alerta_copiado();
+	});
+
+	$('.copy').click(function() {
+		alerta_copiado();
+	});
+
+	reload_tooltips();
     
 });
 
@@ -50,4 +72,15 @@ var generate_sentences = function(sentences) {
     Lorem.settings.paragraph.min = sentences;
     Lorem.settings.paragraph.max = sentences;
     return Lorem.getParagraph(false);
+};
+
+function reload_tooltips() {
+	$('[data-toggle="tooltip"]').tooltip();
+}
+
+var alerta_copiado = function () {
+	$(".snackbar").addClass("show");
+    setTimeout(function(){
+		$(".snackbar").removeClass("show");
+	}, 1000);
 };

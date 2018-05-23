@@ -1,0 +1,87 @@
+<div class="card-deck">
+    <div class="card border-info">
+        <div class="card-header">
+            <span class="text-info"><b>Genera Número de la Seguridad Social</b></span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-11 col-sm-12">
+                    <span class="albert copy_html hand" data-clipboard-target="#result_ssn" data-toggle="tooltip" title="Click para copiar">
+                        <span id='result_ssn'></span>
+                    </span>
+                </div>
+                <a href="#historial_ssn_collapsible" data-toggle="collapse" class="historial hand">
+                    <span data-toggle="tooltip" title="Mostrar/Esconder historial">
+                        <i class="fa fa-list"></i>
+                    </span>
+                </a>
+            </div>
+
+            <div class="collapse" id="historial_ssn_collapsible">
+                <br>
+                <p>Historial:</p>
+                <ul id="historial_ssn" class="col_historic">
+                </ul>
+                <div class="row justify-content-md-center">
+                    <button id="clean_historic_ssn" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                    <button id="download_ssn" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                </div>
+            </div>
+            <hr>
+            <button class="btn btn-lg btn-outline-info btn-block pull-right" id='ssn' data-toggle="tooltip" title="Genera otro">
+                SSN <i class="fa fa-redo"></i>
+            </button>
+        </div>
+        <div class="card-footer">
+            <i class="fa fa-info"></i> Formato: <b>PP NNNNNNNN DC</b>
+            <ul class="list-group">
+                <li class="list-group-item"><b>PP</b>: 2 dígitos de la provincia</li>
+                <li class="list-group-item"><b>NNNNNNNN</b>: 8 dígitos, número secuencial</li>
+                <li class="list-group-item"><b>DC</b>: 2 dígitos de control</li>
+            </ul>
+        </div>
+    </div>
+    <div class="card border-info">
+        <div class="card-header">
+            <span class="text-info"><b>Genera Pasaporte</b></span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-11 col-sm-12">
+                    <span class="albert copy_html hand" data-clipboard-target="#result_pasaporte" data-toggle="tooltip" title="Click para copiar">
+                        <span id='result_pasaporte'></span>
+                    </span>
+                </div>
+                <a href="#historial_pasaporte_collapsible" data-toggle="collapse" class="historial hand">
+                    <span data-toggle="tooltip" title="Mostrar/Esconder historial">
+                        <i class="fa fa-list"></i>
+                    </span>
+                </a>
+            </div>
+
+            <div class="collapse" id="historial_pasaporte_collapsible">
+                <br>
+                <p>Historial:</p>
+                <ul id="historial_pasaporte" class="col_historic">
+                </ul>
+                <div class="row justify-content-md-center">
+                    <button id="clean_historic_pasaporte" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                    <button id="download_pasaporte" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                </div>
+            </div>
+            <hr>
+            <button class="btn btn-lg btn-outline-info btn-block pull-right" id='pasaporte' data-toggle="tooltip" title="Genera otro">
+                Pasaporte <i class="fa fa-redo"></i>
+            </button>
+        </div>
+        <div class="card-footer">
+            <i class="fa fa-info"></i> Formato: <b>LLL NNNNNN C</b>
+            <ul class="list-group">
+                <li class="list-group-item"><b>LLL</b>: 3 caracteres</li>
+                <li class="list-group-item"><b>NNNNNN</b>: 6 dígitos, número secuencial</li>
+                <li class="list-group-item"><b>C</b>: dígito de control</li>
+            </ul>
+        </div>
+    </div>
+
+</div>

@@ -32,12 +32,12 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="lib/bootstrap/4/css/bootstrap.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
+    <link rel="stylesheet" href="css/quicksand.css">
     <link rel="stylesheet" href="qr/css/bootstrap-slider.min.css">
     <link rel="stylesheet" href="css/cssobfuscated2.css">
 
     <!-- JS in HEAD -->
-    <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
+
     <script type="text/javascript">
         window.cookieconsent_options = {
             "message": "Este sitio utiliza cookies. Si usted continúa con la navegación, entendemos que nos ofrece su consentimiento para el uso de cookies. Para más información sobre nuestra Política de Cookies",
@@ -130,9 +130,10 @@
                 <li class="list-group-item hand" id="menu-dni" data-role="menu" data-menu-id="dni" data-toggle="tooltip" title="Generador de DNI (NIF, NIE, CIF) y Calculador de la cifra de control" data-placement="right"><i class="fa fa-angle-right"></i> <span>NIF, NIE, CIF</span></li>
                 <li class="list-group-item hand" id="menu-iban" data-role="menu" data-menu-id="iban" data-toggle="tooltip" title="Generador de IBAN, Cuenta corriente y Tarjeta de crédito" data-placement="right"><i class="fa fa-angle-right"></i> <span>IBAN, CCC, Tarjeta de crédito</span></li>
                 <li class="list-group-item hand" id="menu-qr" data-role="menu" data-menu-id="qr" data-toggle="tooltip" title="Generador de códigos QR y descárgalos como imagen" data-placement="right"><i class="fa fa-angle-right"></i> <span>Códigos de barras y QR</span></li>
-                <li class="list-group-item hand" id="menu-lorem" data-role="menu" data-menu-id="lorem" data-toggle="tooltip" title="Generador de textos aleatorios. Control por caracteres, palabras o frases" data-placement="right"><i class="fa fa-angle-right"></i> <span>Textos Lorem Ipsum</span> <span class="badge badge-warning">Nuevo</span></li>
-                <li class="list-group-item hand" id="menu-profiles" data-role="menu" data-menu-id="profiles" data-toggle="tooltip" title="Generador de perfiles para formularios. Personas y empresas" data-placement="right"><i class="fa fa-angle-right"></i> <span>Perfiles usuario y empresas</span> <span class="badge badge-warning">Nuevo</span></li>
-                <li class="list-group-item hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de cotraseñas. Validador de seguridad de contraseña" data-placement="right"><i class="fa fa-angle-right"></i> <span>Generador de contraseñas</span> <span class="badge badge-warning">Nuevo</span></li>
+                <li class="list-group-item hand" id="menu-lorem" data-role="menu" data-menu-id="lorem" data-toggle="tooltip" title="Generador de textos aleatorios. Control por caracteres, palabras o frases" data-placement="right"><i class="fa fa-angle-right"></i> <span>Textos Lorem Ipsum</span></li>
+                <li class="list-group-item hand" id="menu-profiles" data-role="menu" data-menu-id="profiles" data-toggle="tooltip" title="Generador de perfiles para formularios. Personas y empresas" data-placement="right"><i class="fa fa-angle-right"></i> <span>Perfiles usuario y empresas</span></li>
+                <li class="list-group-item hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de cotraseñas. Validador de seguridad de contraseña" data-placement="right"><i class="fa fa-angle-right"></i> <span>Generador de contraseñas</span></li>
+                <li class="list-group-item hand" id="menu-otrosdc" data-role="menu" data-menu-id="otrosdc" data-toggle="tooltip" title="Generador Pasaporte, Seguridad social" data-placement="right"><i class="fa fa-angle-right"></i> <span>Pasaporte y Seguridad social</span> <span class="badge badge-warning">Nuevo</span></li>
                 <!--<li class="list-group-item bg-light"><span>Seguimos construyendo herramientas</span> <i class="fa fa-spinner fa-spin"></i></li>-->
                 <!--<li class="list-group-item list-group-item-secondary"><a href="index_old.html"><i class="fa fa-arrow-left"></i> Versión clásica</a></li>-->
             </ul>
@@ -173,11 +174,72 @@
             <div id="container-lorem" hidden></div>
             <div id="container-profiles" hidden></div>
             <div id="container-password" hidden></div>
+            <div id="container-otrosdc" hidden></div>
         </div>
     </div>
 </div>
 <br>
+
 <div class="container-fluid text-center">
+    <div class="row thirdy">
+        <div class="col">
+            <legend class="text-black-50">FAQ</legend>
+            <div class="card-columns">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Hola, posibilidad de generar documentos identificativos de menores. Los que empiezan por K, M o L. Gracias</h5>
+                        <p class="card-text">En el apartado de <a href="/#dni" class="card-link">NIF, NIE, CIF</a>, Tarjeta <b>Calcula cifra de control NIF/NIE</b> puedes escribir la letra que quieras, seguida de 7 números aleatorios y con ello puedes calcular el dígito de control y así conseguirl el DOI entero</p>
+
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Errores de carga en Google Chrome</h5>
+                        <p class="card-text">Se detectaron errores con Goolge Chrome debido a la cache del navegador. Debido a las últimas actualizaciones si el navegador no refrescaba los archivos, no funcionaba. Es un tema que ya debería estar arreglado</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Generador de nombres, teléfonos, móviles, emails</h5>
+                        <p class="card-text">Esto ya existe, y está en el apartado <a href="/#profiles" class="card-link">Perfiles usuario y empresas Nuevo</a>, pestaña <b>Usuario</b></p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Generador de tarjetas de crédito</h5>
+                        <p class="card-text">Esto ya existe, y está en el apartado <a href="/#iban" class="card-link">IBAN, CCC, Tarjeta de crédito</a></p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body bg-warning">
+                        <h5 class="card-title">Generador de números de seguridad social</h5>
+                        <p class="card-text">Lo estamos construyendo...</p>
+                    </div>
+                </div>
+                <div class="card bg-warning">
+                    <div class="card-body">
+                        <h5 class="card-title">Generador de números de pasaporte</h5>
+                        <p class="card-text">Lo estamos construyendo...</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">Generar número determinado de CIFs, NIFs, etc</h5>
+                        <p class="card-text">Por ahora se pueden generar indefinidos CIFs, NIFs y NIEs y dentro del histórico <i class=""></i> pinchar en el botón <b>Descargar</b>. El sistema descargará un fichero .txt con todos los DOIs generados.<br>Estamos pensando en crear un servicio <b>API REST</b> para automatización de pruebas</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Que permita generar CIFs por tipo</h5>
+                        <p class="card-text">Petición que se ha repetido bastante, que ya se ha añadido. La podéis encontrar en el apartado <a href="/#cni" class="card-link">NIF, NIE, CIF</a>, tarjeta <b>CIF personalizado</b></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
     <div class="row secondary">
         <div class="col-md-6 col-sm-12">
             <legend class="text-black-50">Valoraciones y comentarios</legend>
@@ -240,10 +302,11 @@
 <script src="lib/jquery.formatter.min.js"></script>
 <script src="lib/popper.min.js"></script>
 <script src="lib/bootstrap/4/js/bootstrap.min.js"></script>
+<script src="lib/fontawesome-all.js"></script>
 <script src="lib/clipboard.min.js"></script>
 
 <!--MENU-->
-<script src="js/menu.min.js?6"></script>
+<script src="js/menu.min.js?7"></script>
 
 <!-- YOTPO REVIEWS -->
 <script type="text/javascript">
