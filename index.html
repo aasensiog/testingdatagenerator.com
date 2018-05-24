@@ -179,82 +179,90 @@
     </div>
 </div>
 <br>
-
+<hr>
 <div class="container-fluid text-center">
-    <div class="row thirdy">
-        <div class="col">
-            <legend class="text-black-50">FAQ</legend>
-            <div class="card-columns">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title text-success">Hola, posibilidad de generar documentos identificativos de menores. Los que empiezan por K, M o L. Gracias</h5>
-                        <p class="card-text">En el apartado de <a href="/#dni" class="card-link">NIF, NIE, CIF</a>, Tarjeta <b>Calcula cifra de control NIF/NIE</b> puedes escribir la letra que quieras, seguida de 7 números aleatorios y con ello puedes calcular el dígito de control y así conseguirl el DOI entero</p>
+    <button href="#faq" data-toggle="collapse" class="btn btn-info">
+        <span>Mostrar/Esconder FAQ y peticiones <i class="fa fa-arrows-alt-v"></i></span>
+    </button>
+    <button href="#rating" data-toggle="collapse" class="btn btn-info">
+        <span>Mostrar/Esconder Valoraciones y encuesta <i class="fa fa-arrows-alt-v"></i></span>
+    </button>
+    <div class="collapse show" id="faq">
+            <div class="row thirdy">
+            <div class="col">
+                <legend class="text-black-50">FAQ y peticiones</legend>
+                <div class="card-columns">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Hola, posibilidad de generar documentos identificativos de menores. Los que empiezan por K, M o L. Gracias</h5>
+                            <p class="card-text">En el apartado de <a href="/#dni" data-role="menu" data-menu-id="dni">NIF, NIE, CIF</a>, Tarjeta <b>Calcula cifra de control NIF/NIE</b> puedes escribir la letra que quieras, seguida de 7 números aleatorios y con ello puedes calcular el dígito de control y así conseguir el DOI entero</p>
 
+                        </div>
                     </div>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title text-success">Errores de carga en Google Chrome</h5>
-                        <p class="card-text">Se detectaron errores con Goolge Chrome debido a la cache del navegador. Debido a las últimas actualizaciones si el navegador no refrescaba los archivos, no funcionaba. Es un tema que ya debería estar arreglado</p>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Errores de carga en Google Chrome</h5>
+                            <p class="card-text">Se detectaron errores con Goolge Chrome debido a la cache del navegador. Debido a las últimas actualizaciones si el navegador no refrescaba los archivos, no funcionaba. Es un tema que ya debería estar arreglado</p>
+                        </div>
                     </div>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title text-success">Generador de nombres, teléfonos, móviles, emails</h5>
-                        <p class="card-text">Esto ya existe, y está en el apartado <a href="/#profiles" class="card-link">Perfiles usuario y empresas Nuevo</a>, pestaña <b>Usuario</b></p>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Generador de nombres, teléfonos, móviles, emails</h5>
+                            <p class="card-text">Esto ya existe, y está en el apartado <a href="/#profiles" data-role="menu" data-menu-id="profiles">Perfiles usuario y empresas</a>, pestaña <b>Usuario</b></p>
+                        </div>
                     </div>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title text-success">Generador de tarjetas de crédito</h5>
-                        <p class="card-text">Esto ya existe, y está en el apartado <a href="/#iban" class="card-link">IBAN, CCC, Tarjeta de crédito</a></p>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Generador de tarjetas de crédito</h5>
+                            <p class="card-text">Esto ya existe, y está en el apartado <a href="/#iban" data-role="menu" data-menu-id="iban">IBAN, CCC, Tarjeta de crédito</a></p>
+                        </div>
                     </div>
-                </div>
-                <div class="card">
-                    <div class="card-body bg-warning">
-                        <h5 class="card-title">Generador de números de seguridad social</h5>
-                        <p class="card-text">Lo estamos construyendo...</p>
+                    <div class="card">
+                        <div class="card-body bg-warning">
+                            <h5 class="card-title">Generador de números de seguridad social</h5>
+                            <p class="card-text">En fase de pruebas...</p>
+                        </div>
                     </div>
-                </div>
-                <div class="card bg-warning">
-                    <div class="card-body">
-                        <h5 class="card-title">Generador de números de pasaporte</h5>
-                        <p class="card-text">Lo estamos construyendo...</p>
+                    <div class="card bg-warning">
+                        <div class="card-body">
+                            <h5 class="card-title">Generador de números de pasaporte</h5>
+                            <p class="card-text">En fase de pruebas...</p>
+                        </div>
                     </div>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title text-warning">Generar número determinado de CIFs, NIFs, etc</h5>
-                        <p class="card-text">Por ahora se pueden generar indefinidos CIFs, NIFs y NIEs y dentro del histórico <i class=""></i> pinchar en el botón <b>Descargar</b>. El sistema descargará un fichero .txt con todos los DOIs generados.<br>Estamos pensando en crear un servicio <b>API REST</b> para automatización de pruebas</p>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-warning">Generar número determinado de CIFs, NIFs, etc</h5>
+                            <p class="card-text">Por ahora se pueden generar indefinidos CIFs, NIFs y NIEs y dentro del <b>Histórico</b> <i class="fa fa-list"></i> pinchar en el botón <b>Descargar</b>. El sistema descargará un fichero .txt con todos los DOIs generados.<br>Estamos pensando en crear un servicio <b>API REST</b> para automatización de pruebas</p>
+                        </div>
                     </div>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title text-success">Que permita generar CIFs por tipo</h5>
-                        <p class="card-text">Petición que se ha repetido bastante, que ya se ha añadido. La podéis encontrar en el apartado <a href="/#cni" class="card-link">NIF, NIE, CIF</a>, tarjeta <b>CIF personalizado</b></p>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Que permita generar CIFs por tipo</h5>
+                            <p class="card-text">Petición que se ha repetido bastante, que ya se ha añadido. La podéis encontrar en el apartado <a href="/#dni" data-role="menu" data-menu-id="dni">NIF, NIE, CIF</a>, tarjeta <b>CIF personalizado</b></p>
+                        </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
     </div>
-
-
-    <div class="row secondary">
-        <div class="col-md-6 col-sm-12">
-            <legend class="text-black-50">Valoraciones y comentarios</legend>
-            <br>
-            <div class="yotpo yotpo-main-widget"
-                 data-product-id="10"
-                 data-name="Generador de DNI - Rnovado"
-                 data-url="http://www.generadordni.es/index2.html"
-                 data-image-url="http://www.generadordni.es/img/generadordni_thumb.png"
-                 data-description="Generador de DNI - Renovado">
+    <div class="collapse show" id="rating">
+        <div class="row secondary">
+            <div class="col-md-6 col-sm-12">
+                <legend class="text-black-50">Valoraciones y comentarios</legend>
+                <br>
+                <div class="yotpo yotpo-main-widget"
+                     data-product-id="10"
+                     data-name="Generador de DNI - Renovado"
+                     data-url="http://www.generadordni.es/index2.html"
+                     data-image-url="http://www.generadordni.es/img/generadordni_thumb.png"
+                     data-description="Generador de DNI - Renovado">
+                </div>
             </div>
-        </div>
-        <div class="col-md-6 col-sm-12">
-            <legend class="text-black-50">Encuesta</legend>
-            <script>(function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src=["https:"===location.protocol?"https://":"http://","widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgd_2Ba3nsETgZJaBApiAQLAsqvjFCpV2gdTTxDDS5SZ_2BmEG.js"].join(""),a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");</script>
+            <div class="col-md-6 col-sm-12">
+                <legend class="text-black-50">Encuesta</legend>
+                <script>(function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src=["https:"===location.protocol?"https://":"http://","widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgd_2Ba3nsETgZJaBApiAQLAsqvjFCpV2gdTTxDDS5SZ_2BmEG.js"].join(""),a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");</script>
+            </div>
         </div>
     </div>
 </div>
