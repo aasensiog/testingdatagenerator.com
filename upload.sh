@@ -89,7 +89,7 @@ cd ../lorem/js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/lorem/js/ *.min.js
 
 
-cd ../otrosdc/js/
+cd ../../otrosdc/js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/otrosdc/js/ *.min.js
 
 printf "Done"

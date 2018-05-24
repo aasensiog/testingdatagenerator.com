@@ -10,7 +10,7 @@ var _titles = {
     'lorem': 'Textos Lorem Ipsum',
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas',
-    'otrosdc': 'Pasaporte y Seguridsad social'
+    'otrosdc': 'Pasaporte y Seguridad social'
 };
 
 var dependencies = {
@@ -58,9 +58,7 @@ var dependencies = {
         run: ['password/js/app2.min.js']
     },
     otrosdc: {
-        deps: [
-            'profiles/js/provincias.min.js'
-        ],
+        deps: ['profiles/js/provincias.min.js'],
         run: ['otrosdc/js/app.min.js']
     }
 };
