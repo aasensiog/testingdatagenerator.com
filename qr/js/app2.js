@@ -24,11 +24,11 @@ $(document).ready(function() {
     });
 
     $('#download_qr').click(function() {
-        downloadCanvas('qrcode')
+        downloadCanvas('#qrcode')
     });
 
     $('#qr_container').click(function() {
-        downloadCanvas('qrcode');
+        downloadCanvas('#qrcode');
     });
 
     render_qr();
