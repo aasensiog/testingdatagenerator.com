@@ -92,5 +92,10 @@ ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/lorem/js/ *.min.j
 cd ../../otrosdc/js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/otrosdc/js/ *.min.js
 
+
+cd ../../crono/js/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/crono/js/ load_font.js
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/crono/js/ *.min.js
+
 printf "Done"
 exit

@@ -10,7 +10,8 @@ var _titles = {
     'lorem': 'Textos Lorem Ipsum',
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas',
-    'otrosdc': 'Pasaporte y Seguridad social'
+    'otrosdc': 'Pasaporte y Seguridad social',
+    'menu': 'Cronómetro online'
 };
 
 var dependencies = {
@@ -60,6 +61,13 @@ var dependencies = {
     otrosdc: {
         deps: ['profiles/js/provincias.min.js'],
         run: ['otrosdc/js/app.min.js']
+    },
+    crono: {
+        deps: [
+            'crono/js/webfont.min.js',
+            'crono/js/load_font.js'
+        ],
+        run: ['crono/js/app.min.js']
     }
 };
 
