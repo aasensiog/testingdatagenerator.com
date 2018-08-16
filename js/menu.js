@@ -3,73 +3,6 @@
  */
 
 var default_item = '#dni';
-var _titles = {
-    'dni': 'NIF, NIE, CIF',
-    'iban': 'IBAN, CCC, Tarjetas de crédito',
-    'qr': 'Códigos de barras y QR',
-    'lorem': 'Textos Lorem Ipsum',
-    'profiles': 'Perfiles de usuario y empresas',
-    'password': 'Contraseñas',
-    'otrosdc': 'Pasaporte y Seguridad social',
-    'menu': 'Cronómetro online'
-};
-
-var dependencies = {
-    dni: {
-        deps: null,
-        run: ['js/app.min.js']
-    },
-    iban: {
-        deps: [
-            'iban/js/iban.min.js',
-            'iban/js/bancos.min.js'
-        ],
-        run: ['iban/js/app.min.js']
-    },
-    qr: {
-        deps: [
-            'qr/js/jquery.qrcode.min.js',
-            'qr/js/qrcode.min.js',
-            'qr/js/html2canvas.min.js',
-            'qr/js/JsBarcode.all.min.js'
-        ],
-        run: ['qr/js/app2.min.js']
-    },
-    lorem: {
-        deps: ['lorem/js/lorem.min.js'],
-        run: ['lorem/js/app.min.js']
-    },
-    profiles: {
-        deps: [
-            'js/app.min.js',
-            'iban/js/iban.min.js',
-            'iban/js/bancos.min.js',
-            'iban/js/app.min.js',
-            'profiles/js/municipios.min.js',
-            'profiles/js/provincias.min.js',
-            'email/js/app.min.js',
-            'password/js/app.min.js',
-            'profiles/js/cnae.min.js',
-            'profiles/js/nombres_empresa.min.js'
-        ],
-        run: ['profiles/js/app2.min.js']
-    },
-    password: {
-        deps: null,
-        run: ['password/js/app2.min.js']
-    },
-    otrosdc: {
-        deps: ['profiles/js/provincias.min.js'],
-        run: ['otrosdc/js/app.min.js']
-    },
-    crono: {
-        deps: [
-            'crono/js/webfont.min.js',
-            'crono/js/load_font.js'
-        ],
-        run: ['crono/js/app.min.js']
-    }
-};
 
 var loaded = {};
 
@@ -167,8 +100,9 @@ var run = function(item) {
     $(location).attr('hash', '#' + item);
     $('#container-' + item).removeAttr('hidden');
     $('#menu-' + item).addClass('bg-info');
+    $('[data-role=titulo]').html(_titles[item]);
     $('#title').html(_titles[item]);
-
+    
     $('#spinner').hide();
 };
 

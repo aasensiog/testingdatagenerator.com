@@ -5,7 +5,7 @@ var diff = 0;
 var timerID = 0;
 var time = null;
 var start_string = '0:00:00:000';
-
+var texto_inicio = "Iniciar";var texto_pausa = "Pausar"; var texto_continuar = "Continuar";
 $(document).ready(function(){
     $('#chronotime').html(start_string);
 	
@@ -51,19 +51,24 @@ function chrono() {
 	document.getElementById("chronotime").innerHTML = hr + ":" + min + ":" + sec + ":" + msec;
 	timerID = setTimeout("chrono()", 10);
 }
+
+
 function chronoStart() {
-	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> Start";
+	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> " + texto_pausa;
 	document.chronoForm.startstop.onclick = chronoStop;
 	document.chronoForm.reset.onclick = chronoReset;
 	start = new Date();
+	$('#stopwatch').addClass('fa-spin');
 	chrono();
+
 }
 function chronoContinue() {
-	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> Stop";
+	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> " +  texto_pausa;
 	document.chronoForm.startstop.onclick = chronoStop;
 	document.chronoForm.reset.onclick = chronoReset;
 	start = new Date() - diff;
 	start = new Date(start);
+	$('#stopwatch').addClass('fa-spin');
 	chrono();
 }
 function chronoReset() {
@@ -72,11 +77,13 @@ function chronoReset() {
 }
 function chronoStopReset() {
 	document.getElementById("chronotime").innerHTML = start_string;
+	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> " + texto_inicio;
 	document.chronoForm.startstop.onclick = chronoStart;
 }
 function chronoStop() {
-	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> Start";
+	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> " + texto_continuar;
 	document.chronoForm.startstop.onclick = chronoContinue;
 	document.chronoForm.reset.onclick = chronoStopReset;
+	$('#stopwatch').removeClass('fa-spin');
 	clearTimeout(timerID);
 }

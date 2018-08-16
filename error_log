@@ -1,0 +1,3 @@
+[22-Mar-2018 15:48:15 Europe/Madrid] PHP Parse error:  syntax error, unexpected ',' in /home/alberta/public_html/generadordni.es/api/getRandomPerson.php on line 3
+[13-Jun-2018 09:55:54 Europe/Madrid] PHP Fatal error:  Call to undefined function genera_nif() in /home/alberta/public_html/generadordni.es/api/getRandomPerson.php on line 10
+[13-Jun-2018 09:56:03 Europe/Madrid] PHP Fatal error:  Call to undefined function genera_nif() in /home/alberta/public_html/generadordni.es/api/getRandomPerson.php on line 10
