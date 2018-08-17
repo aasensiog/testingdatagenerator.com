@@ -1,0 +1,737 @@
+<HTML>
+
+<HEAD>
+  <META HTTP-EQUIV="content-type" CONTENT="text/html; charset=ibm850">
+  <META NAME="content-language" CONTENT="ca">
+  <META NAME="resource-type" CONTENT="document">
+  <META NAME="author" CONTENT="David Gimeno i Ayuso">
+  <META NAME="description" CONTENT="cÖlcul n£mero d'identificaci¢ fiscal comunitari">
+  <META NAME="keywords" CONTENT="cÖlcul nif, uni¢ europea">
+  <LINK REL="stylesheet" HREF="/estil.css" TYPE="text/css">
+  <TITLE>
+    SIMA sl : C&aacute;lculo NIF comunitario UE27  </TITLE>
+</HEAD>
+
+<BODY>
+
+  <SCRIPT SRC="/fsize.js" TYPE="text/javascript"></SCRIPT>
+  Verifique un n&uacute;mero de identificaci&oacute;n fiscal de &aacute;mbito europeo. Si quiere calcular el car&aacute;cter de control, introduzca &quot;?&quot; (interrogante) en su lugar.<FORM METHOD='GET' ACTION='/nif.php'><TABLE><TR><TH>PAIS</TH><TH>NIF</TH><TH>RESULTADO</TH></TR><TR>  <TD>    <SELECT NAME='pais' SIZE='1'><OPTION VALUE='AX'>ISLAS ALAND</OPTION><OPTION VALUE='DE'>ALEMANIA</OPTION><OPTION VALUE='AT'>AUSTRIA</OPTION><OPTION VALUE='BE'>BêLGICA</OPTION><OPTION VALUE='BG'>BULGARIA</OPTION><OPTION VALUE='CZ'>REPÈBLICA CHECA</OPTION><OPTION VALUE='CY'>CHIPRE</OPTION><OPTION VALUE='HR'>CROACIA</OPTION><OPTION VALUE='DK'>DINAMARCA</OPTION><OPTION VALUE='SK'>ESLOVAQUIA</OPTION><OPTION VALUE='SI'>ESLOVENIA</OPTION><OPTION SELECTED VALUE='ES'>ESPA•A</OPTION><OPTION VALUE='EE'>ESTONIA</OPTION><OPTION VALUE='FI'>FINLANDIA</OPTION><OPTION VALUE='FR'>FRANCIA</OPTION><OPTION VALUE='GR'>GRECIA</OPTION><OPTION VALUE='NL'>HOLANDA</OPTION><OPTION VALUE='HU'>HUNGR÷A</OPTION><OPTION VALUE='IE'>IRLANDA</OPTION><OPTION VALUE='IT'>ITALIA</OPTION><OPTION VALUE='LV'>LETONIA</OPTION><OPTION VALUE='LT'>LITUANIA</OPTION><OPTION VALUE='LU'>LUXEMBURGO</OPTION><OPTION VALUE='MT'>MALTA</OPTION><OPTION VALUE='PL'>POLONIA</OPTION><OPTION VALUE='PT'>PORTUGAL</OPTION><OPTION VALUE='GB'>REINO UNIDO</OPTION><OPTION VALUE='RO'>RUMAN÷A</OPTION><OPTION VALUE='SE'>SUECIA</OPTION>    </SELECT>  </TD><TD>    <INPUT TYPE='TEXT' MAXLENGTH='15' NAME='nif' VALUE=''>    <SCRIPT>document.forms[0].nif.focus();document.forms[0].nif.select();</SCRIPT>    <INPUT TYPE='SUBMIT' VALUE='ENTER' CLASS='BUTTON'>  </TD><TD>  </TD></TR></TABLE></FORM><P>F&oacute;rmulas de c&aacute;lculo del NIF para los paises integrantes de la Uni&oacute;n Europea de 27 estados: <A HREF='#AX'>Islas Aland</A>, <A HREF='#DE'>Alemania</A>, <A HREF='#AT'>Austria</A>, <A HREF='#BE'>BÇlgica</A>, <A HREF='#BG'>Bulgaria</A>, <A HREF='#CZ'>Rep£blica Checa</A>, <A HREF='#CY'>Chipre</A>, <A HREF='#HR'>Croacia</A>, <A HREF='#DK'>Dinamarca</A>, <A HREF='#SK'>Eslovaquia</A>, <A HREF='#SI'>Eslovenia</A>, <A HREF='#ES'>Espa§a</A>, <A HREF='#EE'>Estonia</A>, <A HREF='#FI'>Finlandia</A>, <A HREF='#FR'>Francia</A>, <A HREF='#GR'>Grecia</A>, <A HREF='#NL'>Holanda</A>, <A HREF='#HU'>Hungr°a</A>, <A HREF='#IE'>Irlanda</A>, <A HREF='#IT'>Italia</A>, <A HREF='#LV'>Letonia</A>, <A HREF='#LT'>Lituania</A>, <A HREF='#LU'>Luxemburgo</A>, <A HREF='#MT'>Malta</A>, <A HREF='#PL'>Polonia</A>, <A HREF='#PT'>Portugal</A>, <A HREF='#GB'>Reino Unido</A>, <A HREF='#RO'>Ruman°a</A> y <A HREF='#SE'>Suecia</A>. Consulte la <A HREF='#notacio'>notaci&oacute;n</A> usada a las f&oacute;rmulas.<P><CENTER><A HREF="/nif.php?BAIXAR">Desc&aacute;rguese la funci&oacute;n en PHP.</A></CENTER><P><TABLE BORDER='1'><TR>  <TH>Pais</TH><TH>Comentario</TH><TH>Formato</TH><TH>Ejemplo</TH></TR><TR>
+      <TD ID='AT' ROWSPAN='2'>AT<BR>Austria
+      </TD><TD>
+      </TD><TD NOWRAP>
+        A(1)+N(1-7)+C(1)                                                <BR>
+        A(1)={U}                                                 
+      </TD><TD>
+        U12345675
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=N(1)+2#N(2)+N(3)+2#N(4)+N(5)+2#N(6)+N(7)                      <BR>
+        C(1)=10-(S+4)%10; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='BE' ROWSPAN='2'>BE<BR>BÇlgica
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-8)+C(1-2)                                                   <BR>
+        N(2)>1                                                   
+      </TD><TD>
+        1234567894
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        C(1-2)=97-N(1-7)%97
+      </TD></TR><TR>
+      <TD ID='BG' ROWSPAN='2'>BG<BR>Bulgaria
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-9)+C(1)                                                     <BR>
+        si N(1)={2,3}, N(2-3)={22}
+      </TD><TD>
+        1234567892
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=4*N(1)+3*N(2)+2*N(3)+7*N(4)+6*N(5)+5*N(6)+4*N(7)+3*N(8)+2*N(9)<BR>
+        C(1)=11-S%11; si C(1)=11, C(1)=0; si C(1)=10, incorrecto
+      </TD></TR><TR>
+      <TD ID='CY' ROWSPAN='2'>CY<BR>Chipre
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-8)+C(1)                                                     <BR>
+        N(1)={0,1,3,4,5,9}
+      </TD><TD>
+        12345678F
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        N(1,3,5,7){0,1,2,3,4,5,6,7,8,9}
+        &rarr;
+        N(1,3,5,7){1,0,5,7,9,13,15,17,19,21}                            <BR>
+        S=N(1)+N(2)+N(3)+N(4)+N(5)+N(6)+N(7)+N(8)                       <BR>
+        C(1)=S%26                                                       <BR>
+        C{0-25} &rarr; C{A-Z}
+      </TD></TR><TR>
+      <TD ID='CZ' ROWSPAN='8'>CZ<BR>Rep£blica Checa
+      </TD><TD>
+        Entidades legales
+      </TD><TD NOWRAP>
+        N(1-7)+C(1)                                                     <BR>
+        N(1)={0,1,2,3,4,5,6,7,8}
+      </TD><TD>
+        12345679
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(1)+7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(7)              <BR>
+        C(1)=11-S%11; si C(1)=10, C(1)=0; si C(1)=11, C(1)=1
+      </TD>
+    </TR><TR>
+      <TD>
+        Casos especiales
+      </TD><TD NOWRAP>
+        N(1-8)+C(1)                                                     <BR>
+        N(1)={6}
+      </TD><TD>
+        612345670
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(2)+7*N(3)+6*N(4)+5*N(5)+4*N(6)+3*N(7)+2*N(8)              <BR>
+        C(1)=9-(11-S%11)%10
+      </TD>
+    </TR><TR>
+      <TD>
+        Individuales 9 d&iacute;gitos
+      </TD><TD NOWRAP>
+        N(1-9)                                                          <BR>
+        N(1-2)={00-53,80-99}                                            <BR>
+        N(3-4)={01-12,51-62}                                            <BR>
+        si N(3-4)={02,52} y N(1-2)%4>0,
+          N(5-6)={01-28}                                                <BR>
+        si N(3-4)={02,52} y N(1-2)%4=0,
+          N(5-6)={01-29}                                                <BR>
+        si N(3-4)={04,06,09,11,54,56,59,61},
+          N(5-6)={01-30}                                                <BR>
+        si N(3-4)={01,03,05,07,08,10,12,51,53,55,57,58,60,62},
+          N(5-6)={01-31}
+      </TD><TD>
+        991231123
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>&nbsp;
+      </TD>
+    </TR><TR>
+      <TD>
+        Individuales 10 d&iacute;gitos
+      </TD><TD NOWRAP>
+        N(1-10)                                                         <BR>
+        N(1-2)={54-99}                                                  <BR>
+        N(3-4)={01-12,51-62}                                            <BR>
+        si N(3-4)={02,52} y N(1-2)%4>0,
+          N(5-6)={01-28}                                                <BR>
+        si N(3-4)={02,52} y N(1-2)%4=0,
+          N(5-6)={01-29}                                                <BR>
+        si N(3-4)={04,06,09,11,54,56,59,61},
+          N(5-6)={01-30}                                                <BR>
+        si N(3-4)={01,03,05,07,08,10,12,51,53,55,57,58,60,62},
+          N(5-6)={01-31}
+      </TD><TD>
+        6306150004
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        si (N(1-2)+N(3-4)+N(5-6)+N(7-8)+N(9-10))%11=0 y N(1-10)%11=0, correcto
+      </TD></TR><TR>
+      <TD ID='DE' ROWSPAN='2'>DE<BR>Alemania
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-8)+C(1)                                                     <BR>
+        N(1-8)>0                                             
+      </TD><TD>
+        123456788
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+  	S=0                                                             <BR>
+  	FOR I=1 TO 8                                                    <BR>
+	<DD>S=2*((N(I)+S+9)%10+1)%11                                    <BR>
+	NEXT I                                                          <BR>
+        C(1)=11-S; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='DK' ROWSPAN='2'>DK<BR>Dinamarca
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-8)                                                          <BR>
+        N(1)>0 
+      </TD><TD>
+        12345674
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=2*N(1)+7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(7)+N(8)         <BR>
+        si S%11=0, correcto
+      </TD></TR><TR>
+      <TD ID='EE' ROWSPAN='2'>EE<BR>Estonia
+      </TD><TD>
+      <TD NOWRAP>
+        N(1-8)+C(1)
+      </TD><TD>
+        123456780
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=3*N(1)+7*N(2)+1*N(3)+3*N(4)+7*N(5)+1*N(6)+3*N(7)+7*N(8)       <BR>
+        C(1)=10-S%10; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='ES' ROWSPAN='8'>ES<BR>Espa§a
+      </TD><TD>
+        Personas jur&iacute;dicas con &aacute;nimo de lucro
+      </TD><TD NOWRAP>
+        A(1)+N(1-7)+C(1)                                                <BR>
+        A(1)={A-H,J,U,V}
+      </TD><TD>
+        A12345674
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=2#N(1)+N(2)+2#N(3)+N(4)+2#N(5)+N(6)+2#N(7)                    <BR>
+        C(1)=10-S%10; si C=10, C=0
+      </TD>
+    </TR><TR>
+      <TD>
+        Personas jur&iacute;dicas sin &aacute;nimo de lucro o extranjeras con establecimiento permanente
+      </TD><TD NOWRAP>
+        A(1)+N(1-7)+C(1)                                                <BR>
+        A(1)={N,P,Q,R,S,W}
+      </TD><TD>
+        P1234567D
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=2#N(1)+N(2)+2#N(3)+N(4)+2#N(5)+N(6)+2#N(7)                    <BR>
+        C(1)=10-S%10                                                    <BR>
+        C{1-10} &rarr; C{A-J}
+      </TD>
+    </TR><TR>
+      <TD>
+        Personas f&iacute;sicas espa&ntilde;olas
+      </TD>
+      <TD NOWRAP>
+        N(1-8)+C(1)
+      </TD>
+      <TD>
+        12345678Z
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        C(1)=1+N(1-8)%23                                                <BR>
+        C{1-23} &rarr; C{T,R,W,A,G,M,Y,F,P,D,X,B,N,J,Z,S,Q,V,H,L,C,K,E}
+      </TD>
+    </TR><TR>
+      <TD>
+        Personas f&iacute;sicas extranjeras, menores de 14 a&ntilde;os o no residentes
+      </TD>
+      <TD NOWRAP>
+        A(1)+N(1-7)+C(1)                                                <BR>
+        A(1)={K,L,M,X}
+      </TD>
+      <TD>
+        K1234567L
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        C(1)=1+N(1-7)%23                                                <BR>
+        C{1-23} &rarr; C{T,R,W,A,G,M,Y,F,P,D,X,B,N,J,Z,S,Q,V,H,L,C,K,E}
+      </TD></TR><TR>
+      <TD ID='FI' ROWSPAN='2'>FI<BR>Finlandia
+      </TD><TD>
+      <TD NOWRAP>
+        N(1-7)+C(1)
+      </TD><TD>
+        12345671
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=7*N(1)+9*N(2)+10*N(3)+5*N(4)+8*N(5)+4*N(6)+2*N(7)             <BR>
+        C(1)=11-S%11; si C(1)=11, C(1)=0; si C(1)=10, incorrecto
+      </TD></TR><TR>
+      <TD ID='FR' ROWSPAN='5'>FR<BR>Francia
+      </TD><TD>
+        Sistema antiguo
+      </TD><TD NOWRAP>
+        C(1-2)+N(1-9)                                                   <BR>
+        N(1-9)>0
+      </TD><TD>
+        32123456789
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        C(1-2)=(N(1-9)*100+12)%97
+      </TD>
+    </TR><TR>
+      <TD>
+        Sistema nuevo
+      </TD><TD NOWRAP>
+        C(1-2)+N(1-9)                                                   <BR>
+        N(1-9)>0                                                        <BR>
+        C(1-2)={A-H,J-N,P-Z} | {0-9}                                    <BR>
+        si C(1) es alfab&eacute;tico, C(2) ha de ser num&eacute;rico y al rev&eacute;s.
+      </TD><TD>
+        2H123456789
+      </TD>
+    </TR><TR>
+      <TD CLASS='revhig' COLSPAN='3'>
+        Para un N(1-9) dado, hay m&aacute;s de un C(1-2) posible, por tanto, no se puede calcular &eacute;ste.
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        C{0-9,A-H,J-N,P-Z} &rarr; C{0-33}                               <BR>
+        si C(1)<10, S=C(1)*24+C(2)-10                                   <BR>
+        si C(1)>9, S=C(1)*34+C(2)-100                                   <BR>
+        X=S%11                                                          <BR>
+        S=S\11+1                                                       <BR>
+        Y=(N(1-9)+S)%11                                                 <BR>
+        si X=Y, correcto
+      </TD></TR><TR>
+      <TD ID='GB' ROWSPAN='12'>GB<BR>Reino Unido
+      </TD><TD>
+        Departamento del govierno
+      </TD><TD NOWRAP>
+        A(1-2)+N(1-3)                                                   <BR>
+        A(1-2)={GD}                                                     <BR>
+        N(1-3)<500
+      </TD><TD>
+        GD123
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>&nbsp;
+      </TD>
+    </TR><TR>
+      <TD>
+        Autoridad sanitaria
+      </TD><TD NOWRAP>
+        A(1-2)+N(1-3)                                                   <BR>
+        A(1-2)={HA}                                                     <BR>
+        N(1-3)>499
+      </TD><TD>
+        HA567
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>&nbsp;
+      </TD>
+    </TR><TR>
+      <TD>
+        Est&aacute;ndar
+      </TD><TD NOWRAP>
+        N(1-9)                                                          <BR>
+        N(1-7)={0000001-0019999,1000000-9999999}                        <BR>
+        N(8-9)<97
+      </TD><TD>
+        123456782
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(1)+7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(7)+10*N(8)+N(9) <BR>
+        si S%97=0, correcto
+      </TD>
+    </TR><TR>
+      <TD>
+        Grupo comercial
+      </TD><TD NOWRAP>
+        N(1-10)                                                         <BR>
+        N(1-7)={0000001-0019999,1000000-9999999}                        <BR>
+        N(8-9)<97                                                       <BR>
+        N(10)={3}
+      </TD><TD>
+        1234567823
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(1)+7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(7)+10*N(8)+N(9) <BR>
+        si S%97=0, correcto
+      </TD>
+    </TR><TR>
+      <TD>
+        Isla de Man
+      </TD><TD NOWRAP>
+        N(1-12)                                                         <BR>
+        N(1-3)={000,001}                                                <BR>
+        N(4-10)={0000001-0019999,1000000-9999999}                       <BR>
+        N(11-12)<97
+      </TD><TD>
+        001123456782
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(4)+7*N(5)+6*N(6)+5*N(7)+4*N(8)+3*N(9)+2*N(10)+10*N(11)+N(12)<BR>
+        si S%97=0, correcto
+      </TD>
+    </TR><TR>
+      <TD>
+        Grupo comercial Isla de Man
+      </TD><TD NOWRAP>
+        N(1-13)                                                         <BR>
+        N(1-3)={000,001}                                                <BR>
+        N(4-10)={0000001-0019999,1000000-9999999}                       <BR>
+        N(11-12)<97                                                     <BR>
+        N(13)={3}
+      </TD><TD>
+        0011234567823
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(4)+7*N(5)+6*N(6)+5*N(7)+4*N(8)+3*N(9)+2*N(10)+10*N(11)+N(12)<BR>
+        si S%97=0, correcto
+      </TD></TR><TR>
+      <TD ID='GR' ROWSPAN='5'>GR<BR>Grecia
+      </TD><TD CLASS='revhig' COLSPAN='3'>
+        Seg&uacute;n la norma ISO-3166-1, a Grecia le corresponde el identificativo GR pero la directiva europea 2001/115, a instancias de Grecia, cambi&oacute; el identificativo por EL. Pueden usarse cualesquiera de los dos.
+      </TD>
+    </TR><TR>
+      <TD>
+        Sistema de 7 d&iacute;gitos
+      </TD><TD NOWRAP>
+        N(1-7)+C(1)
+      </TD><TD>
+        12345670
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=128*N(1)+64*N(2)+32*N(3)+16*N(4)+8*N(5)+4*N(6)+2*N(7)         <BR>
+        C(1)=S%11; si C(1)=10, C(1)=0
+      </TD>
+    </TR><TR>
+      <TD>
+        Sistema de 8 d&iacute;gitos
+      </TD><TD NOWRAP>
+        N(1-8)+C(1)
+      </TD><TD>
+        123456783
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=256*N(1)+128*N(2)+64*N(3)+32*N(4)+16*N(5)+8*N(6)+4*N(7)+2*N(8)<BR>
+        C(1)=S%11; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='HU' ROWSPAN='2'>HU<BR>Hungr°a
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-7)+C(1)                                                     <BR>
+        N(1)>0
+      </TD><TD>
+        12345676
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=9*N(1)+7*N(2)+3*N(3)+1*N(4)+9*N(5)+7*N(6)+3*N(7)              <BR>
+        C(1)=10-S%10; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='IE' ROWSPAN='4'>IE<BR>Irlanda
+      </TD><TD>
+        Antiguo
+      </TD><TD NOWRAP>
+        N(1)+A(1)+N(2-6)+C(1)                                           <BR>
+        N(1)>6                                                          <BR>
+        A(1)={A-Z,+,*}
+      </TD><TD>
+        7A12345J
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(1)                     <BR>
+        C(1)=S%23                                                       <BR>
+        C{0-22} &rarr; C{W,A-V}
+      </TD>
+    </TR><TR>
+      <TD>
+        Nuevo
+      </TD><TD NOWRAP>
+        N(1-7)+C(1)                                                     <BR>
+        N(1-7)>0
+      </TD><TD>
+        1234567T
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(1)+7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(7)              <BR>
+        C(1)=S%23                                                       <BR>
+        C{0-22} &rarr; C{W,A-V}
+      </TD></TR><TR>
+      <TD ID='IT' ROWSPAN='3'>IT<BR>Italia
+      </TD><TD CLASS='revhig' COLSPAN='3'>
+        El c&oacute;digo fiscal italiano para personas f&iacute;sicas, aprobado por el decreto 13813 de 23/12/1976, no se verifica porqu&eacute; no se admite como c&oacute;digo v&aacute;lido para operaciones intracomunitarias sujetas a IVA.
+      </TD>
+    </TR><TR>
+      <TD></TD>
+      <TD NOWRAP>
+        N(1-10)+C(1)                                                    <BR>
+        N(1-7)>0                                                        <BR>
+        N(8-10)={1-100,120,121}
+      </TD><TD>
+        12345670017
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=N(1)+2#N(2)+N(3)+2#N(4)+N(5)+2#N(6)+N(7)+2#N(8)+N(9)+2#N(10)  <BR>
+        C(1)=10-S%10; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='LT' ROWSPAN='4'>LT<BR>Lituania
+      </TD><TD>
+        Personas legales
+      </TD><TD NOWRAP>
+        N(1-8)+C(1)                                                     <BR>
+        N(8)={1}
+      </TD><TD>
+        123456715
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=1*N(1)+2*N(2)+3*N(3)+4*N(4)+5*N(5)+6*N(6)+7*N(7)+8*N(8)       <BR>
+        si S%11=10,
+          S=3*N(1)+4*N(2)+5*N(3)+6*N(4)+7*N(5)+8*N(6)+9*N(7)+1*N(8)     <BR>
+        C(1)=S%11; si C(1)=10, C(1)=0
+      </TD>
+    </TR><TR>
+      <TD>
+        Contribuyentes temporales y personas naturales
+      </TD><TD NOWRAP>
+        N(1-11)+C(1)                                                    <BR>
+        N(11)={1}
+      </TD><TD>
+        123456789011
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=1*N(1)+2*N(2)+3*N(3)+4*N(4)+5*N(5)+6*N(6)+7*N(7)+8*N(8)+9*N(9)+1*N(10)+2*N(11)<BR>
+        si S%11=10,
+          S=3*N(1)+4*N(2)+5*N(3)+6*N(4)+7*N(5)+8*N(6)+9*N(7)+1*N(8)+2*N(9)+3*N(10)+4*N(11)<BR>
+        C(1)=S%11; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='LU' ROWSPAN='2'>LU<BR>Luxemburgo
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-6)+C(1-2)                                                   <BR>
+        N(1-6)>0
+      </TD><TD>
+        12345613
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        C(1-2)=N(1-6)%89
+      </TD></TR><TR>
+      <TD ID='LV' ROWSPAN='4'>LV<BR>Letonia
+      </TD><TD>
+        Personas legales
+      </TD><TD NOWRAP>
+        N(1-10)+C(1)                                                    <BR>
+        N(1)={4,5,6,7,8,9}
+      </TD><TD>
+        41234567891
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=9*N(1)+1*N(2)+4*N(3)+8*N(4)+3*N(5)+10*N(6)+2*N(7)+5*N(8)+7*N(9)+6*N(10)<BR>
+        si S%11=4 y N(1)=9, S=S-45                                      <BR>
+        si S%11=4, C(1)=4-S%11                                          <BR>
+        si S%11>4, C(1)=14-S%11                                         <BR>
+        si S%11<4, C(1)=3-S%11
+      </TD>
+    </TR><TR>
+      <TD>
+        Personas naturales
+      </TD><TD NOWRAP>
+        N(1-11)                                                         <BR>
+        si N(3-4)={02} y N(5-6)%4>0, N(1-2)={01-28}                     <BR>
+        si N(3-4)={02} y N(5-6)%4=0, N(1-2)={01-29}                     <BR>
+        si N(3-4)={04,06,09,11}, N(1-2)={01-30}                         <BR>
+        si N(3-4)={01,03,05,07,08,10,12}, N(1-2)={01-31}                <BR>
+        N(3-4)={01-12}                                                  <BR>
+      </TD><TD>
+        15066312345
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>&nbsp;
+      </TD></TR><TR>
+      <TD ID='MT' ROWSPAN='2'>MT<BR>Malta
+      </TD><TD>
+      <TD NOWRAP>
+        N(1-6)+C(1-2)                                                   <BR>
+        N(1-6)>100000
+      </TD><TD>
+        12345634
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=3*N(1)+4*N(2)+6*N(3)+7*N(4)+8*N(5)+9*N(6)                     <BR>
+        C(1-2)=37-S%37
+      </TD></TR><TR>
+      <TD ID='NL' ROWSPAN='2'>NL<BR>Holanda
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-8)+C(1)+A(1)+N(9-10)                                        <BR>
+        N(1-8)>0                                                        <BR>
+        A(1)={B}
+      </TD><TD>
+        123456782B90
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=9*N(1)+8*N(2)+7*N(3)+6*N(4)+5*N(5)+4*N(6)+3*N(7)+2*N(8)       <BR>
+        C(1)=S%11; si C(1)=10, incorrecto
+      </TD></TR><TR>
+      <TD ID='PL' ROWSPAN='2'>PL<BR>Polonia
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-9)+C(1)
+      </TD><TD>
+        1234567883
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=6*N(1)+5*N(2)+7*N(3)+2*N(4)+3*N(5)+4*N(6)+5*N(7)+6*N(8)+7*N(9)<BR>
+        C(1)=S%11; si C(1)=10, incorrecto
+      </TD></TR><TR>
+      <TD ID='PT' ROWSPAN='2'>PT<BR>Portugal
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-8)+C(1)                                                     <BR>
+        N(1)>0
+      </TD><TD>
+        123456789
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=9*N(1)+8*N(2)+7*N(3)+6*N(4)+5*N(5)+4*N(6)+3*N(7)+2*N(8)       <BR>
+        C(1)=11-S%11; si C(1)=10, C(1)=0; si C(1)=11, C(1)=0
+      </TD></TR><TR>
+      <TD ID='RO' ROWSPAN='4'>RO<BR>Ruman°a
+      </TD><TD>
+        Personas legales
+      </TD><TD NOWRAP>
+        N(1-9)+C(1)
+      </TD><TD>
+        1234567897
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=7*N(1)+5*N(2)+3*N(3)+2*N(4)+1*N(5)+7*N(6)+5*N(7)+3*N(8)+2*N(9)<BR>
+        C(1)=S*10%11; si C(1)=10, C(1)=0
+      </TD>
+    </TR><TR>
+      <TD>
+        Personas naturales
+      </TD><TD NOWRAP>
+        N(1-12)+C(1)                                                    <BR>
+        N(1)={1,2,3,4,6}                                                <BR>
+        N(4-5)={01-12}                                                  <BR>
+        si N(4-5)={02} y N(2-3)%4>0, N(6-7)={01-28}   <BR>
+        si N(4-5)={02} y N(2-3)%4=0, N(6-7)={01-29}   <BR>
+        si N(4-5)={04,06,09,11}, N(6-7)={01-30}                <BR>
+        si N(4-5)={01,03,05,07,08,10,12}, N(6-7)={01-31}
+      </TD><TD>
+        1630615123457
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=2*N(1)+7*N(2)+9*N(3)+1*N(4)+4*N(5)+6*N(6)+3*N(7)+5*N(8)+8*N(9)+2*N(10)+7*N(11)+9*N(12)<BR>
+        C(1)=S%11; si C(1)=10, C(1)=1
+      </TD></TR><TR>
+      <TD ID='SE' ROWSPAN='2'>SE<BR>Suecia
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-9)+C(1)+N(10-11)                                            <BR>
+        N(10-11)>0
+      </TD><TD>
+        123456789701
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=2#N(1)+N(2)+2#N(3)+N(4)+2#N(5)+N(6)+2#N(7)+N(8)+2#N(9)        <BR>
+        C(1)=10-S%10; si C(1)=10, C(1)=0
+      </TD></TR><TR>
+      <TD ID='SI' ROWSPAN='2'>SI<BR>Eslovenia
+      </TD><TD>
+      </TD><TD NOWRAP>
+        N(1-7)+C(1)                                                     <BR>
+        N(1-7)>999999
+      </TD><TD>
+        12345679
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(1)+7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(7)              <BR>
+        C(1)=11-S%11; si C(1)=10, C(1)=0; si C(1)=11, C(1)=1
+      </TD></TR><TR>
+      <TD ID='SK' ROWSPAN='9'>SK<BR>Eslovaquia
+      </TD><TD CLASS='revhig' COLSPAN='3'>
+        No se pueden diferenciar persona nacida el a&ntilde;o 2000, n&uacute;mero de identidad y n&uacute;mero de contribuyente.
+      </TD>
+    </TR><TR>
+      <TD>
+        N&uacute;mero de identidad
+      </TD><TD NOWRAP>
+        N(1-9)+C(1)                                                     <BR>
+        N(1-2)={00}
+      </TD><TD>
+        0012345675
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>
+        S=8*N(3)+7*N(4)+6*N(5)+5*N(6)+4*N(7)+3*N(8)+2*N(9)              <BR>
+        C(1)=11-S%11; si C(1)=10, C(1)=0; si C(1)=11, C(1)=1
+      </TD>
+    </TR><TR>
+      <TD>
+        N&uacute;mero de contribuyente
+      </TD><TD NOWRAP>
+        N(1-10)                                                         <BR>
+        N(1-2)={00}
+      </TD><TD>
+        0012345678
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>&nbsp;
+      </TD>
+    </TR><TR>
+      <TD>
+        Persona (nacida antes 1/1/1954)
+      </TD><TD NOWRAP>
+        N(1-9)                                                          <BR>
+        N(1-2)={00-53}                                                  <BR>
+        N(3-4)={01-12,51-62}                                            <BR>
+        si N(3-4)={02,52} y N(1-2)%4>0,
+          N(5-6)={01-28}                                                <BR>
+        si N(3-4)={02,52} y N(1-2)%4=0,
+          N(5-6)={01-29}                                                <BR>
+        si N(3-4)={04,06,09,11,54,56,59,61},
+          N(5-6)={01-30}                                                <BR>
+        si N(3-4)={01,03,05,07,08,10,12,51,53,55,57,58,60,62},
+          N(5-6)={01-31}
+      </TD><TD>
+        531231123
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>&nbsp;
+      </TD>
+    </TR><TR>
+      <TD>
+        Persona (nacida despu&eacute;s 31/12/1953)
+      </TD><TD NOWRAP>
+        N(1-10)                                                         <BR>
+        N(1-2)={54-99}                                                  <BR>
+        N(3-4)={01-12,51-62}                                            <BR>
+        si N(3-4)={02,52} y N(1-2)%4>0,
+          N(5-6)={01-28}                                                <BR>
+        si N(3-4)={02,52} y N(1-2)%4=0,
+          N(5-6)={01-29}                                                <BR>
+        si N(3-4)={04,06,09,11,54,56,59,61},
+          N(5-6)={01-30}                                                <BR>
+        si N(3-4)={01,03,05,07,08,10,12,51,53,55,57,58,60,62},
+          N(5-6)={01-31}
+      </TD><TD>
+        6306151234
+      </TD>
+    </TR><TR>
+      <TD CLASS='revnor' COLSPAN='3'>&nbsp;
+      </TD></TR></TABLE><P ID='notacio'><U>Notaci&oacute;n</U><P>X+Y : X sumado con Y.<P>X-Y : X restado por Y.<P>X*Y : X multiplicado por Y.<P>X#Y : X multiplicado con suma de d&iacute;gitos por Y. Por ejemplo, 2*6=12, 1+2=3, por tanto, 2#6=3.<P>X/Y : X dividido por Y.<P>X\Y : divisi&oacute; entera de X entre Y. Per exemple,
+            15/6=2 i en resten 3, per tant, 15\6=2.<P>X%Y : resta de la divisi&oacute;n entera de X entre Y. Por ejemplo, 15/6=2 y restan 3, por tanto, 15%6=3.<P>X{a-b} &rarr; X{c-d} : transformaci&oacute; dels elements a-b pel
+            seu corresponent c-d. Per exemple X{1-3} &rarr; X{a-c},
+            convertir&agrave; 1 en a, 2 en b i 3 en c.<P>La multiplicaci&oacute;n, la multiplicaci&oacute;n con suma de d&iacute;gitos, la divisi&oacute;n, la divisi&oacute;n entera y el resto de la divisi&oacute;n entera, se calculan antes que las sumas o las restas, si no hay par&eacute;ntesis que indiquen lo contrari.<P>En la casilla formato se especifica primero el formato y despu&eacute;s las condiciones que debe cumplir para ser v&aacute;lido. Los n&uacute;meros se identifican con &quot;N&quot; seguido de la cantitat de cifras entre par&eacute;ntesis; los caracteres alfanum&eacute;ricos, con &quot;A&quot; seguido de la cantidad de caracteres entre par&eacute;ntesis, y los caracteres de control, con &quot;C&quot; seguido de la cantidad de caracteres entre par&eacute;ntesis. Por ejemplo, el format N(1-5)+A(1-2)+N(6-7) corresponde a un c&oacute;digo tipo 45273HM68.<P>En las f&oacute;rmulas y en las condiciones, se hace referencia a los valores indicando los sub&iacute;ndices afectados. As&iacute;, con el formato N(1-5)+A(1-2)+N(6-7), referenciaremos la posici&oacute;n 7 con A(2) y la 9 amb N(7).<P><HR><TABLE WIDTH='100%'><TR><TD><A HREF='?lang=cat'>[catalÖ]</A><A HREF='?lang=eng'>[english]</A>[castellano]</TD><TD><DIV ALIGN='RIGHT'>23/7/2015 09:46:19 GMT+0000</DIV></TD></TR></TABLE></BODY>
+
+</HTML>

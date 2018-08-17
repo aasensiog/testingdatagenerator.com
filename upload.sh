@@ -97,5 +97,9 @@ cd ../../crono/js/
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/crono/js/ load_font.js
 ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/crono/js/ *.min.js
 
+
+cd ../../europeo/js/
+ftp -in -u ftp://$USER:$PASS@$HOST/public_html/generadordni.es/europeo/js/ *.min.js
+
 printf "Done"
 exit
