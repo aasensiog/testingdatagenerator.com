@@ -1295,45 +1295,47 @@ $(document).ready(function() {
 			provincia_empresa = genera_provincia(municipio_empresa[0]),
 			direccion_empresa = genera_direccion(),
 			numero_via_empresa = genera_numero_via(),
-			codigo_postal_empresa = genera_codigo_postal(municipio_empresa[0]);
+			codigo_postal_empresa = genera_codigo_postal(municipio_empresa[0]),
+            cnae = genera_cnae(),
+            actividad = genera_actividad(cnae);
 
-		$('#result_nif').html(nif);
-		$('#result_nombre').html(nombre);
-		$('#result_apellido1').html(apellido1);
-		$('#result_apellido2').html(apellido2);
-		$('#result_iban').html(iban);
-		$('#result_avatar').attr('src', avatar_url);
-        $('#result_avatar').attr('data-toggle', 'tooltip');
-        $('#result_avatar').attr('title', nombre + ' ' + apellido1 + ' ' + apellido2);
-		$('#result_nombre_completo').html(nombre + ' ' + apellido1 + ' ' + apellido2);
-		$('#result_fecha_nacimiento').html(fecha_nacimiento);
-		$('#result_telefono').html(telefono);
-		$('#result_email').html(email);
-		$('#result_username').html(username);
-		$('#result_password').html(password);
-		$('#result_municipio').html(municipio[1]);
-		$('#result_provincia').html(provincia);
-		$('#result_direccion').html(direccion + ', ' + numero_via);
-		$('#result_codigo_postal').html(codigo_postal);
-		$('#result_tarjeta').html(tarjeta);
-		$('#result_tarjeta_fecha').html(tarjeta_fecha);
-		$('#result_tarjeta_cvc').html(tarjeta_cvc);
+		$('#result_profile_nif').html(nif);
+		$('#result_profile_nombre').html(nombre);
+		$('#result_profile_apellido1').html(apellido1);
+		$('#result_profile_apellido2').html(apellido2);
+		$('#result_profile_iban').html(iban);
+		$('#result_profile_avatar').attr('src', avatar_url);
+        $('#result_profile_avatar').attr('data-toggle', 'tooltip');
+        $('#result_profile_avatar').attr('title', nombre + ' ' + apellido1 + ' ' + apellido2);
+		$('#result_profile_nombre_completo').html(nombre + ' ' + apellido1 + ' ' + apellido2);
+		$('#result_profile_fecha_nacimiento').html(fecha_nacimiento);
+		$('#result_profile_telefono').html(telefono);
+		$('#result_profile_email').html(email);
+		$('#result_profile_username').html(username);
+		$('#result_profile_password').html(password);
+		$('#result_profile_municipio').html(municipio[1]);
+		$('#result_profile_provincia').html(provincia);
+		$('#result_profile_direccion').html(direccion + ', ' + numero_via);
+		$('#result_profile_codigo_postal').html(codigo_postal);
+		$('#result_profile_tarjeta').html(tarjeta);
+		$('#result_profile_tarjeta_fecha').html(tarjeta_fecha);
+		$('#result_profile_tarjeta_cvc').html(tarjeta_cvc);
 
-		$('#result_cif').html(cif);
-		$('#result_razon_social').html(razon_social);
-		$('#result_logo_empresa').attr('src', logo_empresa_url);
-        $('#result_logo_empresa').attr('data-toggle', 'tooltip');
-        $('#result_logo_empresa').attr('title', razon_social);
-		$('#result_fecha_constitucion').html(fecha_constitucion);
-		$('#result_telefono_empresa').html(telefono_empresa);
-		$('#result_fax_empresa').html(fax_empresa);
-		$('#result_email_empresa').html(email_empresa);
-		$('#result_municipio_empresa').html(municipio_empresa[1]);
-		$('#result_provincia_empresa').html(provincia_empresa);
-		$('#result_direccion_empresa').html(direccion_empresa + ', ' + numero_via_empresa);
-		$('#result_codigo_postal_empresa').html(codigo_postal_empresa);
-
-
+		$('#result_profile_cif').html(cif);
+		$('#result_profile_razon_social').html(razon_social);
+		$('#result_profile_logo_empresa').attr('src', logo_empresa_url);
+        $('#result_profile_logo_empresa').attr('data-toggle', 'tooltip');
+        $('#result_profile_logo_empresa').attr('title', razon_social);
+		$('#result_profile_fecha_constitucion').html(fecha_constitucion);
+		$('#result_profile_telefono_empresa').html(telefono_empresa);
+		$('#result_profile_fax_empresa').html(fax_empresa);
+		$('#result_profile_email_empresa').html(email_empresa);
+		$('#result_profile_municipio_empresa').html(municipio_empresa[1]);
+		$('#result_profile_provincia_empresa').html(provincia_empresa);
+		$('#result_profile_direccion_empresa').html(direccion_empresa + ', ' + numero_via_empresa);
+		$('#result_profile_codigo_postal_empresa').html(codigo_postal_empresa);
+        $('#result_profile_cnae').html(cnae);
+        $('#result_profile_actividad').html(actividad);
 
         reload_tooltips();
 	};
@@ -1378,11 +1380,11 @@ function genera_apellido() {
 
 function genera_avatar_url(chico) {
 	var avatar = (chico) ? avatar_chico : avatar_chica;
-	return  '../profiles/img/avatar/' + avatar[Math.floor(Math.random() * avatar.length)] + '.png';
+	return  'profiles/img/avatar/' + avatar[Math.floor(Math.random() * avatar.length)] + '.png';
 }
 
 function genera_logo_empresa_url() {
-	return  '../profiles/img/logo_empresa/' + logo_empresa[Math.floor(Math.random() * logo_empresa.length)] + '.' + 'svg';
+	return  'profiles/img/logo_empresa/' + logo_empresa[Math.floor(Math.random() * logo_empresa.length)] + '.' + 'svg';
 }
 
 function genera_fecha_nacimiento() {
@@ -1436,221 +1438,16 @@ function genera_tarjeta_cvc() {
 }
 
 function genera_razon_social() {
-	return 'Aidalai SL';
+    var sufix = (Math.floor((Math.random() * 100)) % 2 == 0)? 'SA' : 'SL';
+	return nombres_empresa[Math.floor(Math.random() * nombres_empresa.length)] + ' ' + sufix;
 }
 
-
-
-
-///////////////////////////////////////////////////////////
-
-
-
-
-
-
-
-function genera_nif() {
-	var numero = Math.floor((Math.random() * 100000000));
-	return pad(numero.toString(), 8) + calcula_letra(numero);
+function genera_cnae() {
+    var cnae_keys = Object.keys(CNAE);
+    var cnae = cnae_keys[Math.floor(Math.random() * cnae_keys.length)];
+    return cnae;
 }
 
-function genera_nie() {
-	var primer_digito = Math.floor((Math.random() * 3));
-	var numero = Math.floor((Math.random() * 10000000));
-    var letra = calcula_letra(pad(parseInt(primer_digito.toString() + pad(numero.toString(), 7), 10), 8));
-    return "XYZ".charAt(primer_digito) + pad(numero.toString(), 7) + letra;
+function genera_actividad(cnae) {
+    return CNAE[cnae];
 }
-
-function genera_cif() {
-	//http://www.jagar.es/Economia/Ccif.htm
-	// O P P N N N N N C
-	var O = "ABCDEFGHJNPQRSUVW"; //17 //KLM formato antiguo
-	O = O.charAt(Math.floor(Math.random() * 17));
-	var P = Math.floor((Math.random() * 100));
-	var N = Math.floor((Math.random() * 100000));
-	var cif = O + pad(P.toString(), 2) + pad(N.toString(), 5);
-	return cif + calcula_control_cif(cif);
-}
-
-function calcula_letra(dni_int) {
-    var lockup = 'TRWAGMYFPDXBNJZSQVHLCKE';
-    return lockup.charAt(dni_int % 23);
-}
-
-function calcula_control_cif(cif) {
-	var valueCif = cif.substr(1, cif.length - 1);
-	var suma = 0,
-		i = 0;
-	for (i = 1; i < valueCif.length; i = i + 2) {
-		suma = suma + parseInt(valueCif.substr(i, 1));
-	}
-	var suma2 = 0;
-	for (i = 0; i < valueCif.length; i = i + 2) {
-		result = parseInt(valueCif.substr(i, 1)) * 2;
-		if (String(result).length == 1) {
-			suma2 = suma2 + parseInt(result);
-		} else {
-			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1));
-		}
-	}
-	suma = suma + suma2;
-	var unidad;
-	if (suma > 10 ) {
-		unidad = String(suma).substr(1, 1);
-	} else {
-		unidad = suma;
-	}
-	unidad = 10 - parseInt(unidad);
-	var primerCaracter = cif.substr(0, 1).toUpperCase();
-	if (primerCaracter.match(/^[FJKNPQRSUVW]$/)) {
-		return String.fromCharCode(64 + unidad).toUpperCase();
-	} else if (primerCaracter.match(/^[XYZ]$/)) {
-		var newcif;
-		if (primerCaracter == "X") {
-			newcif = cif.substr(1);
-		}
-		else if (primerCaracter == "Y") {
-			newcif = "1" + cif.substr(1);
-		}
-		else if (primerCaracter == "Z") {
-			newcif="2" + cif.substr(1);
-		}
-		return calcula_letra(newcif);
-	} else if (primerCaracter.match(/^[ABCDEFGHLM]$/)) {
-		if (unidad == 10) {
-			unidad=0;
-		}
-		return unidad;
-	} else {
-		return calcula_letra(cif);
-	}
-}
-
-function calcula_control_otros_nif(nif) {
-	var valueNIF = nif.substr(1, nif.length - 1);
-	var suma = 0,
-		i = 0;
-	for (i = 1; i < valueNIF.length; i = i + 2) {
-		suma = suma + parseInt(valueNIF.substr(i, 1));
-	}
-	var suma2 = 0;
-	for (i = 0; i < valueNIF.length; i = i + 2) {
-		result = parseInt(valueNIF.substr(i, 1)) * 2;
-		if (String(result).length == 1) {
-			suma2 = suma2 + parseInt(result);
-		} else {
-			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1));
-		}
-	}
-	suma = suma + suma2;
-	var unidad;
-	if (suma > 10 ) {
-		unidad = String(suma).substr(1, 1);
-	} else {
-		unidad = suma;
-	}
-	unidad = 10 - parseInt(unidad);
-
-    var tabla = ['J', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
-    return tabla[unidad];
-
-}
-
-// #################### GENERADOR IBAN ########################
-
-function calcula_dc(numeroCuenta) {
-	var valores = new Array(1, 2, 4, 8, 5, 10, 9, 7, 3, 6),
-		controlCS = 0,
-		controlCC = 0,
-		i = 0;
-
-    for (; i <= 7; i++)
-    {
-		controlCS += parseInt(numeroCuenta.charAt(i)) * valores[i + 2];
-    }
-    controlCS = 11 - (controlCS % 11);
-    if (controlCS == 11) {
-		controlCS = 0;
-	}
-    else if (controlCS == 10) {
-		controlCS = 1;
-	}
-
-    for (i = 10; i <= 19; i++)
-    controlCC += parseInt(numeroCuenta.charAt(i)) * valores[i - 10];
-    controlCC = 11 - (controlCC % 11);
-    if (controlCC == 11) {
-		controlCC = 0;
-	}
-    else if (controlCC == 10) {
-		controlCC = 1;
-	}
-
-	return controlCS.toString() + controlCC.toString();
-}
-
-function genera_ccc() {
-
-    var entidad = bancos[Math.floor(Math.random() * bancos.length)],
-	//var entidad = pad((Math.floor((Math.random() * 10000))).toString(), 4),
-		oficina = pad((Math.floor((Math.random() * 10000))).toString(), 4),
-		cuenta = pad((Math.floor((Math.random() * 10000000000))).toString(), 10),
-		numeroCuenta = entidad + oficina + "--" + cuenta;
-
-	return entidad + oficina + calcula_dc(numeroCuenta) + cuenta;
-}
-
-function genera_iban() {
-	return IBAN.convertir(genera_ccc()).split(' ').join('');
-}
-
-function genera_tarjeta(tipo_tarjeta) {
-	var tarjeta = pad((Math.floor((Math.random() * 100000000000000))).toString(), 14),
-        emisora = tipo_tarjeta || '4',
-        numero_con_0 = emisora + tarjeta + '0';
-	return emisora + tarjeta + (calcula_dc_tarjeta(numero_con_0)).toString();
-}
-
-function calcula_dc_tarjeta(value) {
-	// Numero de tarjeta con el último número que es el DC siendo 0
-
-	// accept only digits, dashes or spaces
-	if (/[^0-9-\s]+/.test(value)) return false;
-
-	// The Luhn Algorithm. It's so pretty.
-	var nCheck = 0, nDigit = 0, bEven = false;
-	var value = value.replace(/\D/g, "");
-
-	for (var n = value.length - 1; n >= 0; n--) {
-		var cDigit = value.charAt(n),
-			  nDigit = parseInt(cDigit, 10);
-
-		if (bEven) {
-			if ((nDigit *= 2) > 9) nDigit -= 9;
-		}
-
-		nCheck += nDigit;
-		bEven = !bEven;
-	}
-	return (10 - (nCheck % 10)) % 10;
-}
-
-
-// #################### COMMON ########################
-
-function pad (str, max) {
-	str = str.toString();
-  	return str.length < max ? pad("0" + str, max) : str;
-}
-
-function reload_tooltips() {
-	$('[data-toggle="tooltip"]').tooltip();
-}
-
-var alerta_copiado = function () {
-	$(".snackbar").addClass("show");
-    setTimeout(function(){
-		$(".snackbar").removeClass("show");
-	}, 1000);
-};
