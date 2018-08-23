@@ -1,0 +1,9 @@
+http://www.jsobfuscate.com/index.php
+http://cssobfuscator.com/
+
+python -m SimpleHTTPServer 8000
+
+https://es.surveymonkey.com
+
+npm install -g grunt-cli
+npm install

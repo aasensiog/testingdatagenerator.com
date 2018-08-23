@@ -18,13 +18,31 @@ module.exports = function (grunt) {
                     }
                 }]
             }
+        },
+        'ftp-deploy': {
+            build: {
+                auth: {
+                    host: 'albertasensio.es',
+                    port: 21,
+                    authKey: 'key'
+                },
+                src: '.',
+                dest: 'www/g2/',
+                exclusions: ['js/src', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', 'upload', 'ignore', '.git', '.idea', '.DS_Store'],
+                forceVerbose: true
+            }
         }
     });
 
     // Load the plugin that provides the "uglify" task.
     grunt.loadNpmTasks('grunt-contrib-uglify');
+    grunt.registerTask('uglify', ['uglify']);
 
-    // Default task(s).
-    grunt.registerTask('default', ['uglify']);
+
+    grunt.loadNpmTasks('grunt-ftp-deploy');
+    grunt.loadNpmTasks('grunt-contrib-uglify');
+
+    grunt.registerTask('only_upload', ['ftp-deploy']);
+    grunt.registerTask('upload', ['uglify', 'ftp-deploy']);
 
 };
