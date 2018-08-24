@@ -7,3 +7,9 @@ https://es.surveymonkey.com
 
 npm install -g grunt-cli
 npm install
+
+// UPLOAD
+grunt upload
+
+// UGLIFY
+grunt uglify

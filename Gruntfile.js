@@ -4,6 +4,12 @@ module.exports = function (grunt) {
     grunt.initConfig({
         pkg: grunt.file.readJSON('package.json'),
         uglify: {
+            options: {
+                compress: true,
+                mangle: true,
+                banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - ' + '<%= grunt.template.today("yyyy-mm-dd") %> */'
+
+            },
             my_target: {
                 files: [{
                     expand: true,
@@ -19,7 +25,7 @@ module.exports = function (grunt) {
                 }]
             }
         },
-        'ftp-deploy': {
+        'ftpdeploy': {
             build: {
                 auth: {
                     host: 'albertasensio.es',
@@ -27,8 +33,8 @@ module.exports = function (grunt) {
                     authKey: 'key'
                 },
                 src: '.',
-                dest: 'www/g2/',
-                exclusions: ['js/src', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', 'upload', 'ignore', '.git', '.idea', '.DS_Store'],
+                dest: 'www/beta.generadordni.es/',
+                exclusions: ['./js/src', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', 'upload', 'ignore', '.git', '.idea', '.DS_Store'],
                 forceVerbose: true
             }
         }
@@ -42,7 +48,7 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.loadNpmTasks('grunt-contrib-uglify');
 
-    grunt.registerTask('only_upload', ['ftp-deploy']);
-    grunt.registerTask('upload', ['uglify', 'ftp-deploy']);
+    grunt.registerTask('only_upload', ['ftpdeploy']);
+    grunt.registerTask('upload', ['uglify', 'ftpdeploy']);
 
 };

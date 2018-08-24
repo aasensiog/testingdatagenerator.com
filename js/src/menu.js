@@ -71,6 +71,9 @@ function getScripts(scripts, callback) {
 
 var run = function(item) {
 
+    //Reset keydown listener
+    $(document).off("keydown");
+
     $("#container").hide();
     $('#spinner').show();
 
@@ -80,16 +83,21 @@ var run = function(item) {
     });
 
     if (!loaded[item]) {
+
         $("#container-" + item).load("templates/" + item + ".html", function () {
+
             if (dependencies[item].deps) {
                 getScripts(dependencies[item].deps, function () {
-                    getScripts(dependencies[item].run, function() {});
+                    getScripts(dependencies[item].run, function () {
+                    });
                 });
             } else {
-                getScripts(dependencies[item].run, function() {});
+                getScripts(dependencies[item].run, function () {});
             }
         });
         loaded[item] = true;
+    } else {
+        getScripts(dependencies[item].run, function () {});
     }
 
     $.each(menu_items, function(i, item) {
