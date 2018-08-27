@@ -3,6 +3,7 @@ module.exports = function (grunt) {
     // Project configuration.
     grunt.initConfig({
         pkg: grunt.file.readJSON('package.json'),
+
         uglify: {
             options: {
                 compress: true,
@@ -10,7 +11,7 @@ module.exports = function (grunt) {
                 banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - ' + '<%= grunt.template.today("yyyy-mm-dd") %> */'
 
             },
-            my_target: {
+            own: {
                 files: [{
                     expand: true,
                     cwd: 'js/src',
@@ -23,9 +24,33 @@ module.exports = function (grunt) {
                         // return src;
                     }
                 }]
+            },
+            commonlib: {
+                files: {
+                    'js/build/lib.min.js': [
+                        'js/lib/clipboard.min.js',
+                        'js/lib/cookieconsent.min.js',
+                        'js/lib/fontawesome-all.min.js',
+                        'js/lib/jquery-3.3.1.min.js',
+                        'js/lib/jquery.formatter.min.js',
+                        'js/lib/popper.min.js'
+                    ]
+                }
+            }
+
+        },
+        cssmin: {
+            options: {
+                mergeIntoShorthands: false,
+                roundingPrecision: -1
+            },
+            target: {
+                files: {
+                    'css/build/css.min.css': ['css/src/*']
+                }
             }
         },
-        'ftpdeploy': {
+        'ftp-deploy': {
             build: {
                 auth: {
                     host: 'albertasensio.es',
@@ -33,22 +58,22 @@ module.exports = function (grunt) {
                     authKey: 'key'
                 },
                 src: '.',
-                dest: 'www/beta.generadordni.es/',
-                exclusions: ['./js/src', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', 'upload', 'ignore', '.git', '.idea', '.DS_Store'],
+                dest: 'www/g5/',
+                exclusions: ['./js/src', './css/src', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
                 forceVerbose: true
             }
         }
     });
 
-    // Load the plugin that provides the "uglify" task.
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.registerTask('uglify', ['uglify']);
+    
+    grunt.loadNpmTasks('grunt-contrib-cssmin');
+    grunt.registerTask('cssmin', ['cssmin']);
 
-
-    grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.loadNpmTasks('grunt-contrib-uglify');
-
-    grunt.registerTask('only_upload', ['ftpdeploy']);
-    grunt.registerTask('upload', ['uglify', 'ftpdeploy']);
+    grunt.loadNpmTasks('grunt-contrib-cssmin');
+    grunt.loadNpmTasks('grunt-ftp-deploy');
+    grunt.registerTask('upload', ['uglify', 'cssmin', 'ftp-deploy']);
 
 };
