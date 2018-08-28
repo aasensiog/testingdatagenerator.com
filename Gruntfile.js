@@ -58,7 +58,7 @@ module.exports = function (grunt) {
                     authKey: 'key'
                 },
                 src: '.',
-                dest: 'www/g5/',
+                dest: 'www/g6/',
                 exclusions: ['./js/src', './css/src', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
                 forceVerbose: true
             }

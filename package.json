@@ -1,6 +1,6 @@
 {
   "name": "generadordni.es",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "devDependencies": {
     "grunt": "^1.0.3",
     "grunt-contrib-cssmin": "^2.2.1",
