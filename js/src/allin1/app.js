@@ -26,6 +26,10 @@ $(document).ready(function() {
 				$('#a_result_tarjeta').click();
 				event.preventDefault();
 				break;
+			case 32: //espacio
+				$('.albert_thirdy').click();
+				event.preventDefault();
+				break;
 			default:
 				return event;
 		}
