@@ -292,7 +292,7 @@ function checkPassword(strPassword)
     // Numbers
     var nNumberCount = countContain(strPassword, m_strNumber);
     // -- 1 number
-    if (nNumberCount == 1) {
+    if (1 >= nNumberCount < 3) {
         nScore += 10;
         password_scores.push('+10: Contiene 1 número');
     }

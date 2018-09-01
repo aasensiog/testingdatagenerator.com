@@ -1,13 +1,16 @@
-var startTime = 0;
-var start = 0;
-var end = 0;
-var diff = 0;
-var timerID = 0;
-var time = null;
-var start_string = '0:00:00:000';
+var startTime = startTime || 0;
+var start = start || 0;
+var end = end || 0;
+var diff = diff || 0;
+var timerID = timerID || 0;
+var time = time || null;
+var start_string = start_string || '0:00:00:000';
+var current_string = current_string || start_string;
 var texto_inicio = "Iniciar";var texto_pausa = "Pausar"; var texto_continuar = "Continuar";
+
 $(document).ready(function(){
-    $('#chronotime').html(start_string);
+
+    $('#chronotime').html(current_string);
 	
 	$(document).keydown(function(event) {
 		switch(event.which) {
@@ -48,7 +51,8 @@ function chrono() {
 	} else if (msec < 100) {
 		msec = "0" + msec;
 	}
-	document.getElementById("chronotime").innerHTML = hr + ":" + min + ":" + sec + ":" + msec;
+	current_string = hr + ":" + min + ":" + sec + ":" + msec;
+	document.getElementById("chronotime").innerHTML = current_string;
 	timerID = setTimeout("chrono()", 10);
 }
 
@@ -73,10 +77,12 @@ function chronoContinue() {
 }
 function chronoReset() {
 	document.getElementById("chronotime").innerHTML = start_string;
+	current_string = null;
 	start = new Date();
 }
 function chronoStopReset() {
 	document.getElementById("chronotime").innerHTML = start_string;
+	current_string = null;
 	document.chronoForm.startstop.innerHTML = "<i class='fa fa-caret-square-left'></i> " + texto_inicio;
 	document.chronoForm.startstop.onclick = chronoStart;
 }
