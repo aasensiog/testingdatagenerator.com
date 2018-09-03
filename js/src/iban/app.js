@@ -1,22 +1,118 @@
-$(document).ready(function() {
+$(document).ready(function () {
 
-	var ccc_historic = [],
-		iban_historic = [],
-		tarjeta_historic = [];
+    var ccc_historic = [],
+        iban_historic = [],
+        tarjeta_historic = [];
 
-	var draw_historic = function(list_id, array) {
-		$(list_id).html('');
-		var copy_array = array.slice();
-		var array_reversed = copy_array.reverse();
-		$.each(array_reversed, function(i, elem) {
-			var val = elem,
-				number = ("0" + (array_reversed.length - i)).slice(-2),
-				val_id = val.replace(/\s+/g, '-').toLowerCase();
-			$(list_id).append(
-				'<li class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_'+val_id+'" data-toggle="tooltip">'+number+': <span id="li_'+val_id+'">'+val+'</span></li>'
-			);
-			reload_tooltips();
+    var draw_historic = function (list_id, array) {
+        $(list_id).html('');
+        var copy_array = array.slice();
+        var array_reversed = copy_array.reverse();
+        $.each(array_reversed, function (i, elem) {
+            var val = elem,
+                number = ("0" + (array_reversed.length - i)).slice(-2),
+                val_id = val.replace(/\s+/g, '-').toLowerCase();
+            $(list_id).append(
+                '<li class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_' + val_id + '" data-toggle="tooltip">' + number + ': <span id="li_' + val_id + '">' + val + '</span></li>'
+            );
+            reload_tooltips();
 
+            $('.copy_html').click(function () {
+                alerta_copiado();
+            });
+
+            $('.copy').click(function () {
+                alerta_copiado();
+            });
+        });
+    };
+
+    $('#ccc').click(function () {
+        $('#clean_historic_ccc').show();
+        var primer_ccc = genera_ccc();
+        $('#result_ccc').val(IBAN.formatear(primer_ccc));
+        $('#result_ccc_2').val(primer_ccc.split('-').join(''));
+
+        ccc_historic.push(IBAN.formatear(primer_ccc));
+        draw_historic('#historial_ccc', ccc_historic);
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'CCC',
+            eventAction: 'generate',
+            eventLabel: 'CCC'
+        });
+    });
+
+    $('#iban').click(function () {
+        $('#clean_historic_iban').show();
+        var primer_iban = genera_iban();
+        $('#result_iban').val(IBAN.formatear(primer_iban));
+        $('#result_iban_2').val(primer_iban);
+
+        iban_historic.push(IBAN.formatear(primer_iban));
+        draw_historic('#historial_iban', iban_historic);
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'IBAN',
+            eventAction: 'generate',
+            eventLabel: 'IBAN'
+        });
+    });
+
+    $('#tarjeta').click(function () {
+        $('#clean_historic_tarjeta').show();
+        var tipo_tarjeta = $('#tipo_tarjeta').val();
+        var tarjeta = genera_tarjeta(tipo_tarjeta);
+        $('#result_tarjeta').val(IBAN.formatear(tarjeta));
+
+        tarjeta_historic.push(IBAN.formatear(tarjeta));
+        draw_historic('#historial_tarjeta', tarjeta_historic);
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'Tarjeta',
+            eventAction: 'generate',
+            eventLabel: 'Tarjeta'
+        });
+    });
+
+    $('#mas_bancos').click(function() {
+        var list_id = '#codigos_bancarios_espanya';
+        $(list_id).html('');
+        $(list_id).append(
+            '<tr>' + '<th>Entidad</th>' + '<th>CCC</th>' + '<th>CCC separador</th>' + '<th>IBAN</th>' + '<th>IBAN separador</th></tr>'
+        );
+        $.each(principales_espanya.sort(), function (i, elem) {
+            var val = elem.codigo,
+                ccc = genera_ccc_banco(elem.codigo),
+                ccc_sep = IBAN.formatear(ccc, '-'),
+                iban = IBAN.convertir(ccc).split(' ').join(''),
+                iban_sep = IBAN.convertir(ccc);
+            $(list_id).append(
+                '<tr>' +
+                '<td>' + elem.nombre + '</td>' +
+                '<td>' +
+                '<span class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_' + val + '" data-toggle="tooltip">' +
+                '<span id="li_' + val + '">' + ccc + '</span>' +
+                '</span>' +
+                '</td>' +
+                '<td>' +
+                '<span class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_' + val + '_con" data-toggle="tooltip">' +
+                '<span id="li_' + val + '_con">' + ccc_sep + '</span>' +
+                '</span>' +
+                '</td>' +
+                '<td>' +
+                '<span class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_' + val + '_iban" data-toggle="tooltip">' +
+                '<span id="li_' + val + '_iban">' + iban + '</span>' +
+                '</span>' +
+                '</td>' +
+                '<td>' +
+                '<span class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_' + val + '_iban_con" data-toggle="tooltip">' +
+                '<span id="li_' + val + '_iban_con">' + iban_sep + '</span>' +
+                '</span>' +
+                '</td>' +
+                '</tr>'
+            );
+            reload_tooltips();
             $('.copy_html').click(function() {
                 alerta_copiado();
             });
@@ -24,166 +120,119 @@ $(document).ready(function() {
             $('.copy').click(function() {
                 alerta_copiado();
             });
-		});
-	};
-
-	$('#ccc').click(function() {
-		$('#clean_historic_ccc').show();
-		var primer_ccc = genera_ccc();
-		$('#result_ccc').val(IBAN.formatear(primer_ccc));
-		$('#result_ccc_2').val(primer_ccc.split('-').join(''));
-
-		ccc_historic.push(IBAN.formatear(primer_ccc));
-		draw_historic('#historial_ccc', ccc_historic);
-		ga('send', {
-			hitType: 'event',
-			eventCategory: 'CCC',
-			eventAction: 'generate',
-			eventLabel: 'CCC'
-		});
-	});
-
-	$('#iban').click(function() {
-		$('#clean_historic_iban').show();
-		var primer_iban = genera_iban();
-		$('#result_iban').val(IBAN.formatear(primer_iban));
-		$('#result_iban_2').val(primer_iban);
-
-		iban_historic.push(IBAN.formatear(primer_iban));
-		draw_historic('#historial_iban', iban_historic);
-		ga('send', {
-			hitType: 'event',
-			eventCategory: 'IBAN',
-			eventAction: 'generate',
-			eventLabel: 'IBAN'
-		});
-	});
-
-	$('#tarjeta').click(function() {
-		$('#clean_historic_tarjeta').show();
-		var tipo_tarjeta = $('#tipo_tarjeta').val();
-		var tarjeta = genera_tarjeta(tipo_tarjeta);
-		$('#result_tarjeta').val(IBAN.formatear(tarjeta));
-
-		tarjeta_historic.push(IBAN.formatear(tarjeta));
-		draw_historic('#historial_tarjeta', tarjeta_historic);
-		ga('send', {
-			hitType: 'event',
-			eventCategory: 'Tarjeta',
-			eventAction: 'generate',
-			eventLabel: 'Tarjeta'
-		});
-	});
+        });
+    });
 
 
+    $('#ccc').click();
+    $('#iban').click();
+    $('#tarjeta').click();
+    $('#mas_bancos').click();
 
-	$('#ccc').click();
-	$('#iban').click();
-	$('#tarjeta').click();
-	$('#tipo_tarjeta').change(function() {
-		$('#tarjeta').click();
-	});
 
-	$('#clean_historic_ccc').click(function() {
-		ccc_historic = [];
-		draw_historic('#historial_ccc', ccc_historic);
-		$(this).hide();
-	});
+    $('#tipo_tarjeta').change(function () {
+        $('#tarjeta').click();
+    });
 
-	$('#clean_historic_iban').click(function() {
-		iban_historic = [];
-		draw_historic('#historial_iban', iban_historic);
-		$(this).hide();
-	});
+    $('#clean_historic_ccc').click(function () {
+        ccc_historic = [];
+        draw_historic('#historial_ccc', ccc_historic);
+        $(this).hide();
+    });
 
-	$('#clean_historic_tarjeta').click(function() {
-		tarjeta_historic = [];
-		draw_historic('#historial_tarjeta', tarjeta_historic);
-		$(this).hide();
-	});
+    $('#clean_historic_iban').click(function () {
+        iban_historic = [];
+        draw_historic('#historial_iban', iban_historic);
+        $(this).hide();
+    });
 
-    $('#iban_btn').click(function() {
-		$('#iban_error').text('');
-		var escape = function() {
-			$('#iban_error').text('* Formato inválido');
-		};
-		var string = $('#calcula_iban').val();
-		if (string.split('-').join('').split(' ').join('').length == 20) {
-			try {
+    $('#clean_historic_tarjeta').click(function () {
+        tarjeta_historic = [];
+        draw_historic('#historial_tarjeta', tarjeta_historic);
+        $(this).hide();
+    });
+
+    $('#iban_btn').click(function () {
+        $('#iban_error').text('');
+        var escape = function () {
+            $('#iban_error').text('* Formato inválido');
+        };
+        var string = $('#calcula_iban').val();
+        if (string.split('-').join('').split(' ').join('').length == 20) {
+            try {
                 var iban = IBAN.calcular(string);
-				$('#calcula_iban').val(IBAN.formatear(iban));
+                $('#calcula_iban').val(IBAN.formatear(iban));
                 $('#calcula_iban_2').val(iban);
-			} catch (e) {
-				escape();
-			}
-		} else {
-			escape();
-		}
-	});
+            } catch (e) {
+                escape();
+            }
+        } else {
+            escape();
+        }
+    });
 
-	$('#calc_dc_btn').click(function() {
-		$('#calc_dc_error').text('');
-		var escape = function() {
-			$('#calc_dc_error').text('* Formato inválido');
-		};
-		var ccc = $('#cod_banco').val();
-		if (ccc.length == 21) {
-			var res = ccc.substr(0, 4) + ccc.substr(5, 4) + calcula_dc(ccc.replace('-', '')) + ccc.substr(11, 10);
-			$('#calcula_dc_con').val(IBAN.formatear(res));
-			$('#calcula_dc_sin').val(res);
-			$('#cod_banco').val(IBAN.formatear(res));
-		} else {
-			escape();
-		}
-	});
-
+    $('#calc_dc_btn').click(function () {
+        $('#calc_dc_error').text('');
+        var escape = function () {
+            $('#calc_dc_error').text('* Formato inválido');
+        };
+        var ccc = $('#cod_banco').val();
+        if (ccc.length == 21) {
+            var res = ccc.substr(0, 4) + ccc.substr(5, 4) + calcula_dc(ccc.replace('-', '')) + ccc.substr(11, 10);
+            $('#calcula_dc_con').val(IBAN.formatear(res));
+            $('#calcula_dc_sin').val(res);
+            $('#cod_banco').val(IBAN.formatear(res));
+        } else {
+            escape();
+        }
+    });
 
 // #################### COMMON ########################
 
-	new Clipboard('.copy', {
-		text: function(trigger) {
-			return $(trigger.getAttribute('data-clipboard-target')).val();
-		}
-	});
+    new Clipboard('.copy', {
+        text: function (trigger) {
+            return $(trigger.getAttribute('data-clipboard-target')).val();
+        }
+    });
 
-	new Clipboard('.copy_html', {
-		text: function(trigger) {
-			return $(trigger.getAttribute('data-clipboard-target')).html();
-		}
-	});
+    new Clipboard('.copy_html', {
+        text: function (trigger) {
+            return $(trigger.getAttribute('data-clipboard-target')).html();
+        }
+    });
 
-	$('.copy_html').click(function() {
-		alerta_copiado();
-	});
+    $('.copy_html').click(function () {
+        alerta_copiado();
+    });
 
-	$('.copy').click(function() {
-		alerta_copiado();
-	});
+    $('.copy').click(function () {
+        alerta_copiado();
+    });
 
-	$('[data-toggle="tooltip"]').tooltip();
+    $('[data-toggle="tooltip"]').tooltip();
 
-	$('#cod_banco').formatter({
-		'pattern': '{{9999}}-{{9999}}--{{9999999999}}'
-	});
+    $('#cod_banco').formatter({
+        'pattern': '{{9999}}-{{9999}}--{{9999999999}}'
+    });
 
 });
 
 // #################### COMMON ########################
 
-function pad (str, max) {
-	str = str.toString();
-  	return str.length < max ? pad("0" + str, max) : str;
+function pad(str, max) {
+    str = str.toString();
+    return str.length < max ? pad("0" + str, max) : str;
 }
 
 function reload_tooltips() {
-	$('[data-toggle="tooltip"]').tooltip();
+    $('[data-toggle="tooltip"]').tooltip();
 }
 
 var alerta_copiado = function () {
-	$(".snackbar").addClass("show");
-    setTimeout(function(){
-		$(".snackbar").removeClass("show");
-	}, 1000);
+    $(".snackbar").addClass("show");
+    setTimeout(function () {
+        $(".snackbar").removeClass("show");
+    }, 1000);
 
 
     // $(".snackbar").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);

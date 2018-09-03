@@ -76,3 +76,11 @@ function calcula_dc_tarjeta(value) {
 	}
 	return (10 - (nCheck % 10)) % 10;
 }
+
+function genera_ccc_banco(entidad) {
+	var entidad = entidad,
+		oficina = pad((Math.floor((Math.random() * 10000))).toString(), 4),
+		cuenta = pad((Math.floor((Math.random() * 10000000000))).toString(), 10),
+		numeroCuenta = entidad + oficina + "--" + cuenta;
+	return entidad + oficina + calcula_dc(numeroCuenta) + cuenta;
+}

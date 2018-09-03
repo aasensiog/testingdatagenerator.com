@@ -387,4 +387,48 @@ var bancos = [
 '8512',
 '8835',
 '9000'
-]
+];
+var principales_espanya = [
+    {
+        codigo: '2100',
+        nombre: 'Caixabank'
+    },{
+        codigo: '0182',
+        nombre: 'BBVA'
+    },{
+        codigo: '0081',
+        nombre: 'Banc Sabadell'
+    },{
+        codigo: '0049',
+        nombre: 'Banco Santander'
+    },{
+        codigo: '2038',
+        nombre: 'Bankia'
+    },{
+        codigo: '0128',
+        nombre: 'Bankinter'
+    },{
+        codigo: '2103',
+        nombre: 'Unicaja'
+    },{
+        codigo: '2085',
+        nombre: 'Ibercaja'
+    },{
+        codigo: '2095',
+        nombre: 'Kutxabank'
+    },{
+        codigo: '2080',
+        nombre: 'Abanca'
+    },{
+        codigo: '2048',
+        nombre: 'Liberbank'
+    }
+];
+principales_espanya.sort(function(a, b){
+    var nameA=a.nombre.toLowerCase(), nameB=b.nombre.toLowerCase();
+    if (nameA < nameB) //sort string ascending
+        return -1;
+    if (nameA > nameB)
+        return 1;
+    return 0; //default return value (no sorting)
+});
