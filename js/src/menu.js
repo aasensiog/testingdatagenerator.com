@@ -110,7 +110,9 @@ var run = function(item) {
     $('#menu-' + item).addClass('bg-info');
     $('[data-role=titulo]').html(_titles[item]);
     $('#title').html(_titles[item]);
-    
+
+    ga('send', 'pageview', item);
+
     $('#spinner').hide();
 };
 
