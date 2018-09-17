@@ -3,12 +3,11 @@
 body {
     /*font-family: 'Anonymous Pro', monospace;*/
     font-family: 'Quicksand', sans-serif;
-    /*background-color: #f4f4f8;*/
-    /*background: url(../img/halloween.jpg) no-repeat center center fixed; */
-  /*-webkit-background-size: cover;*/
-  /*-moz-background-size: cover;*/
-  /*-o-background-size: cover;*/
-  /*background-size: cover;*/
+    background: #f4f4f8 url(../../img/99.jpg) no-repeat fixed center center;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
 }
 
 @media (min-width: 978px) {
@@ -76,7 +75,7 @@ body {
 
 section {
     padding: 1px 20px 10px 20px;
-    border-left: 8px solid #17a2b8;
+    border-left: 8px solid transparent;
 }
 
 .title_border {
@@ -95,16 +94,16 @@ section {
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 0px 0px 0 rgba(0, 0, 0, 0.19);
 }
 .advertisement {
-    background-color: #e6e6ea;
+    background-color: rgba(230,230,234,0.6);
     padding: 1rem;
 }
 
 .secondary {
-    background-color: #9edee6;
+    background-color: rgba(158,222,230,0.6);
 }
 
 .thirdy {
-    background-color: #17a2b8;
+    background-color: rgba(23,162,184,0.6);
 }
 
 * {
@@ -440,126 +439,6 @@ section {
     -ms-user-select: none;
     user-select: none
 }
-
-/*@media (max-width: 685px) {*/
-    /*body.modal--open .modal {*/
-        /*display: none !important*/
-    /*}*/
-
-    /*header {*/
-        /*display: none*/
-    /*}*/
-
-    /*.colors {*/
-        /*height: 100%;*/
-        /*top: 0 !important*/
-    /*}*/
-
-    /*.copied div {*/
-        /*height: 60px;*/
-        /*line-height: 60px;*/
-        /*font-size: 60px;*/
-        /*margin-top: -60px*/
-    /*}*/
-/*}*/
-
-/*.copied div.animateIn {*/
-    /*-webkit-animation: copiedKeyFrames .4s ease !important;*/
-    /*-moz-animation: copiedKeyFrames .4s ease !important;*/
-    /*-ms-animation: copiedKeyFrames .4s ease !important;*/
-    /*-o-animation: copiedKeyFrames .4s ease !important;*/
-    /*animation: copiedKeyFrames .4s ease !important;*/
-    /*-webkit-animation-fill-mode: forwards;*/
-    /*-moz-animation-fill-mode: forwards;*/
-    /*-o-animation-fill-mode: forwards;*/
-    /*-ms-animation-fill-mode: forwards;*/
-    /*animation-fill-mode: forwards*/
-/*}*/
-
-/*.copied div.animateOut {*/
-    /*-webkit-animation: copiedKeyFramesOut .4s ease !important;*/
-    /*-moz-animation: copiedKeyFramesOut .4s ease !important;*/
-    /*-ms-animation: copiedKeyFramesOut .4s ease !important;*/
-    /*-o-animation: copiedKeyFramesOut .4s ease !important;*/
-    /*animation: copiedKeyFramesOut .4s ease !important;*/
-    /*-webkit-animation-fill-mode: forwards !important;*/
-    /*-moz-animation-fill-mode: forwards;*/
-    /*-o-animation-fill-mode: forwards;*/
-    /*-ms-animation-fill-mode: forwards;*/
-    /*animation-fill-mode: forwards*/
-/*}*/
-
-/*@-webkit-keyframes copiedKeyFramesOut {*/
-    /*0% {*/
-        /*-webkit-transform: scale(1);*/
-        /*opacity: 1*/
-    /*}*/
-    /*100% {*/
-        /*-webkit-transform: scale(.8);*/
-        /*opacity: 0*/
-    /*}*/
-/*}*/
-
-/*@-moz-keyframes copiedKeyFramesOut {*/
-    /*0% {*/
-        /*-moz-transform: scale(1);*/
-        /*opacity: 1*/
-    /*}*/
-    /*100% {*/
-        /*-moz-transform: scale(.8);*/
-        /*opacity: 0*/
-    /*}*/
-/*}*/
-
-/*@keyframes copiedKeyFramesOut {*/
-    /*0% {*/
-        /*transform: scale(1);*/
-        /*opacity: 1*/
-    /*}*/
-    /*100% {*/
-        /*transform: scale(.8);*/
-        /*opacity: 0*/
-    /*}*/
-/*}*/
-
-/*@-webkit-keyframes copiedKeyFrames {*/
-    /*0% {*/
-        /*-webkit-transform: scale(1.2);*/
-        /*opacity: 0*/
-    /*}*/
-    /*100% {*/
-        /*-webkit-transform: scale(1);*/
-        /*opacity: 1*/
-    /*}*/
-/*}*/
-
-/*@-moz-keyframes copiedKeyFrames {*/
-    /*0% {*/
-        /*-moz-transform: scale(1.2);*/
-        /*opacity: 0*/
-    /*}*/
-    /*100% {*/
-        /*-moz-transform: scale(1);*/
-        /*opacity: 1*/
-    /*}*/
-/*}*/
-
-/*@keyframes copiedKeyFrames {*/
-    /*0% {*/
-        /*transform: scale(1.2);*/
-        /*opacity: 0*/
-    /*}*/
-    /*100% {*/
-        /*transform: scale(1);*/
-        /*opacity: 1*/
-    /*}*/
-/*}*/
-
-
-
-
-
-
 
  /* The snackbar - position it at the bottom and in the middle of the screen */
 .snackbar {
