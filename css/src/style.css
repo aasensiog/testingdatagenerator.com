@@ -3,11 +3,11 @@
 body {
     /*font-family: 'Anonymous Pro', monospace;*/
     font-family: 'Quicksand', sans-serif;
-    background: #f4f4f8 url(../../img/99.jpg) no-repeat fixed center center;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
+    /*background: #f4f4f8 url(../../img/99.jpg) no-repeat fixed center center;*/
+    /*-webkit-background-size: cover;*/
+    /*-moz-background-size: cover;*/
+    /*-o-background-size: cover;*/
+    /*background-size: cover;*/
 }
 
 @media (min-width: 978px) {
@@ -99,11 +99,11 @@ section {
 }
 
 .secondary {
-    background-color: rgba(158,222,230,0.6);
+    background-color: rgba(230,230,234,0.6);
 }
 
 .thirdy {
-    background-color: rgba(23,162,184,0.6);
+    background-color: rgba(230,230,234,0.6);
 }
 
 * {

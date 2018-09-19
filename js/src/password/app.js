@@ -366,11 +366,11 @@ function title_from_score(score) {
 
 
 function color_from_score(score) {
-    if (score >= 90) return "progress-bar-success";
-    else if (score >= 80) return "progress-bar-success";
-    else if (score >= 70) return "progress-bar-info";
-    else if (score >= 60) return "progress-bar-info";
-    else if (score >= 50) return "progress-bar-warning";
-    else if (score >= 25) return "progress-bar-danger";
-    else if (score >= 0) return "progress-bar-danger";
+    if (score >= 90) return "bg-success";
+    else if (score >= 80) return "bg-success";
+    else if (score >= 70) return "bg-info";
+    else if (score >= 60) return "bg-info";
+    else if (score >= 50) return "bg-warning";
+    else if (score >= 25) return "bg-danger";
+    else if (score >= 0) return "bg-danger";
 }
