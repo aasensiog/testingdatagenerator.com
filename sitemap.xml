@@ -9,34 +9,13 @@
 
 <url>
   <loc>http://generadordni.es/</loc>
-  <lastmod>2018-01-24T16:27:37+00:00</lastmod>
+  <lastmod>2018-09-15T16:27:37+00:00</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
-  <loc>http://generadordni.es/iban/index.html</loc>
-  <lastmod>2018-01-24T16:27:43+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>http://generadordni.es/email/index.html</loc>
-  <lastmod>2018-01-24T16:27:41+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>http://generadordni.es/password/index.html</loc>
-  <lastmod>2018-01-24T16:27:45+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
   <loc>http://generadordni.es/cookies.html</loc>
-  <lastmod>2018-01-19T11:57:57+00:00</lastmod>
-  <priority>0.80</priority>
+  <lastmod>2018-09-15T11:57:57+00:00</lastmod>
+  <priority>0.10</priority>
 </url>
-<url>
-  <loc>http://generadordni.es/index.html</loc>
-  <lastmod>2018-01-24T16:27:37+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-
 
 </urlset>
