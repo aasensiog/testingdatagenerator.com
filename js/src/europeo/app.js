@@ -36,9 +36,10 @@ $(document).ready(function() {
 		draw_historic('#historial_nif_it', nif_it_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'NIF_IT',
-			eventAction: 'generate',
-			eventLabel: 'NIF_IT'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'NIF_IT',
+			eventValue: 1
 		});
 	});
 	var nif_it_historic = [];
@@ -64,9 +65,10 @@ $(document).ready(function() {
 		draw_historic('#historial_nif_be', nif_be_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'NIF_BE',
-			eventAction: 'generate',
-			eventLabel: 'NIF_BE'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'NIF_BE',
+			eventValue: 1
 		});
 	});
 	var nif_be_historic = [];
@@ -210,8 +212,9 @@ var download = function(filename, text) {
 	document.body.removeChild(element);
     ga('send', {
         hitType: 'event',
-        eventCategory: 'DOWNLOAD_FILE',
+        eventCategory: 'click',
         eventAction: 'DOWNLOAD',
-        eventLabel: 'DOWNLOAD_FILE'
+        eventLabel: 'DOWNLOAD_FILE',
+		eventValue: 1
     });
 };

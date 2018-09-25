@@ -42,9 +42,10 @@ $(document).ready(function() {
 		$('#a_result_nif').html(nif);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'NIF',
-			eventAction: 'generate',
-			eventLabel: 'NIF'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'NIF',
+			eventValue: 1
 		});
 	};
     
@@ -53,9 +54,10 @@ $(document).ready(function() {
 		$('#a_result_nie').html(nie);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'NIE',
-			eventAction: 'generate',
-			eventLabel: 'NIE'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'NIE',
+			eventValue: 1
 		});
 	};
     
@@ -64,9 +66,10 @@ $(document).ready(function() {
 		$('#a_result_cif').html(cif);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'CIF',
-			eventAction: 'generate',
-			eventLabel: 'CIF'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'CIF',
+			eventValue: 1
 		});
 	};
 
@@ -77,9 +80,10 @@ $(document).ready(function() {
 		$('#a_result_iban').html(IBAN.formatear(primer_iban));
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'IBAN',
-			eventAction: 'generate',
-			eventLabel: 'IBAN'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'IBAN',
+			eventValue: 1
 		});
     };
 
@@ -88,9 +92,10 @@ $(document).ready(function() {
 		$('#a_result_ccc').html(primer_ccc);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'IBAN',
-			eventAction: 'generate',
-			eventLabel: 'IBAN'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'CCC',
+			eventValue: 1
 		});
     };
 
@@ -100,9 +105,10 @@ $(document).ready(function() {
 		$('#a_result_tarjeta').html(IBAN.formatear(tarjeta));
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'IBAN',
-			eventAction: 'generate',
-			eventLabel: 'IBAN'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'TARJETA',
+			eventValue: 1
 		});
     };
 
@@ -115,9 +121,10 @@ $(document).ready(function() {
         nuevo_tarjeta();
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'ALLin1',
-			eventAction: 'generate',
-			eventLabel: 'REGENERA_TODO'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'REGENERA_TODO',
+			eventValue: 1
 		});
     };
 

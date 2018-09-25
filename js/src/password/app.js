@@ -52,9 +52,10 @@ $(document).ready(function() {
 
         ga('send', {
             hitType: 'event',
-            eventCategory: 'PASSWORD 6',
+            eventCategory: 'click',
             eventAction: 'GENERATE',
-            eventLabel: 'PASSWORD'
+            eventLabel: 'PASSWORD_6',
+			eventValue: 1
         });
 	});
 
@@ -75,9 +76,10 @@ $(document).ready(function() {
 
         ga('send', {
             hitType: 'event',
-            eventCategory: 'PASSWORD 8',
+            eventCategory: 'click',
             eventAction: 'GENERATE',
-            eventLabel: 'PASSWORD'
+            eventLabel: 'PASSWORD_8',
+			eventValue: 1
         });
 	});
 
@@ -99,9 +101,10 @@ $(document).ready(function() {
 
         ga('send', {
             hitType: 'event',
-            eventCategory: 'PASSWORD CUSTOM',
+            eventCategory: 'click',
             eventAction: 'GENERATE',
-            eventLabel: 'PASSWORD'
+            eventLabel: 'PASSWORD_CUSTOM',
+			eventValue: 1
         });
 	});
 
@@ -127,9 +130,10 @@ $(document).ready(function() {
 
             ga('send', {
                 hitType: 'event',
-                eventCategory: 'PASSWORD CALCULATE',
+                eventCategory: 'click',
                 eventAction: 'CALCULATE',
-                eventLabel: 'PASSWORD'
+                eventLabel: 'PASSWORD',
+			    eventValue: 1
             });
             var score = checkPassword(password);
             $password_result.html(

@@ -1356,9 +1356,10 @@ $(document).ready(function() {
         nuevo_perfil();
 		ga('send', {
             hitType: 'event',
-            eventCategory: 'PROFILE',
+            eventCategory: 'click',
             eventAction: 'GENERATE',
-            eventLabel: 'PROFILE'
+            eventLabel: 'PROFILE',
+			eventValue: 1
         });
     });
 

@@ -151,9 +151,10 @@ function render_qr() {
     });
     ga('send', {
         hitType: 'event',
-        eventCategory: 'QR' + '_SIZE_' + size.toString(),
+        eventCategory: 'click',
         eventAction: 'GENERATE',
-        eventLabel: 'QR'
+        eventLabel: 'QR' + '_SIZE_' + size.toString(),
+        eventValue: 1
     });
 }
 
@@ -238,6 +239,13 @@ var render_barcode_multiple = function () {
         });
         canvas.appendTo(col);
     });
+    ga('send', {
+        hitType: 'event',
+        eventCategory: 'click',
+        eventAction: 'GENERATE',
+        eventLabel: 'BARCODE_MULTIPLE',
+        eventValue: 1
+    });
 };
 
 var render_barcode_simple = function() {
@@ -273,4 +281,12 @@ var render_barcode_simple = function() {
         });
 
     canvas.appendTo("#barcode_container");
+
+    ga('send', {
+        hitType: 'event',
+        eventCategory: 'click',
+        eventAction: 'GENERATE',
+        eventLabel: 'BARCODE_SIMPLE',
+        eventValue: 1
+    });
 };

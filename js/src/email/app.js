@@ -45,9 +45,10 @@ $(document).ready(function() {
 		draw_historic('#historial_email', email_historic);
         ga('send', {
             hitType: 'event',
-            eventCategory: 'EMAIL SHORT',
+            eventCategory: 'click',
             eventAction: 'GENERATE',
-            eventLabel: 'EMAIL'
+            eventLabel: 'EMAIL SHORT',
+			eventValue: 1
         });
 	});
 
@@ -58,9 +59,10 @@ $(document).ready(function() {
 		draw_historic('#historial_email', email_historic);
         ga('send', {
             hitType: 'event',
-            eventCategory: 'EMAIL LONG',
+            eventCategory: 'click',
             eventAction: 'GENERATE',
-            eventLabel: 'EMAIL'
+            eventLabel: 'EMAIL LONG',
+			eventValue: 1
         });
 	});
 

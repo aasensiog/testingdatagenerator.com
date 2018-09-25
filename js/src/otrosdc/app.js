@@ -34,9 +34,10 @@ $(document).ready(function() {
 		draw_historic('#historial_ssn', ssn_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'SSN',
-			eventAction: 'generate',
-			eventLabel: 'SSN'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'SSN',
+			eventValue: 1
 		});
 
 	});
@@ -65,9 +66,10 @@ $(document).ready(function() {
 		draw_historic('#historial_pasaporte', pasaporte_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'SSN',
-			eventAction: 'generate',
-			eventLabel: 'SSN'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'PASAPORTE',
+			eventValue: 1
 		});
 
 	});
@@ -183,8 +185,9 @@ var download = function(filename, text) {
 	document.body.removeChild(element);
     ga('send', {
         hitType: 'event',
-        eventCategory: 'DOWNLOAD_FILE',
+        eventCategory: 'click',
         eventAction: 'DOWNLOAD',
-        eventLabel: 'DOWNLOAD_FILE'
+        eventLabel: 'DOWNLOAD_FILE',
+		eventValue: 1
     });
 };

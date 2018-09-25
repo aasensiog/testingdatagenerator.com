@@ -62,9 +62,10 @@ $(document).ready(function() {
 		draw_historic('#historial_nif', nif_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'NIF',
-			eventAction: 'generate',
-			eventLabel: 'NIF'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'NIF',
+			eventValue: 1
 		});
 
 	});
@@ -77,9 +78,10 @@ $(document).ready(function() {
 		draw_historic('#historial_nie', nie_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'NIE',
-			eventAction: 'generate',
-			eventLabel: 'NIE'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'NIE',
+			eventValue: 1
 		});
 	});
 	$('#cif').click(function() {
@@ -91,9 +93,10 @@ $(document).ready(function() {
 		draw_historic('#historial_cif', cif_historic);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'CIF',
-			eventAction: 'generate',
-			eventLabel: 'CIF'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'CIF',
+			eventValue: 1
 		});
 	});
 	$('#custom_cif').click(function() {
@@ -102,9 +105,10 @@ $(document).ready(function() {
 		$('#result_custom_cif').val(custom_cif);
 		ga('send', {
 			hitType: 'event',
-			eventCategory: 'CUSTOM CIF',
-			eventAction: 'generate',
-			eventLabel: 'CUSTOM CIF'
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'CUSTOM CIF',
+			eventValue: 1
 		});
 	});
 
@@ -285,7 +289,7 @@ var download = function(filename, text) {
 	document.body.removeChild(element);
     ga('send', {
         hitType: 'event',
-        eventCategory: 'DOWNLOAD_FILE',
+        eventCategory: 'click',
         eventAction: 'DOWNLOAD',
         eventLabel: 'DOWNLOAD_FILE'
     });

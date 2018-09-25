@@ -37,9 +37,10 @@ $(document).ready(function () {
         draw_historic('#historial_ccc', ccc_historic);
         ga('send', {
             hitType: 'event',
-            eventCategory: 'CCC',
-            eventAction: 'generate',
-            eventLabel: 'CCC'
+            eventCategory: 'click',
+            eventAction: 'GENERATE',
+            eventLabel: 'CCC',
+			eventValue: 1
         });
     });
 
@@ -53,9 +54,10 @@ $(document).ready(function () {
         draw_historic('#historial_iban', iban_historic);
         ga('send', {
             hitType: 'event',
-            eventCategory: 'IBAN',
-            eventAction: 'generate',
-            eventLabel: 'IBAN'
+            eventCategory: 'click',
+            eventAction: 'GENERATE',
+            eventLabel: 'IBAN',
+			eventValue: 1
         });
     });
 
@@ -69,9 +71,10 @@ $(document).ready(function () {
         draw_historic('#historial_tarjeta', tarjeta_historic);
         ga('send', {
             hitType: 'event',
-            eventCategory: 'Tarjeta',
-            eventAction: 'generate',
-            eventLabel: 'Tarjeta'
+            eventCategory: 'click',
+            eventAction: 'GENERATE',
+            eventLabel: 'TARJETA',
+			eventValue: 1
         });
     });
 
