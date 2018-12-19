@@ -105,7 +105,7 @@ $(document).ready(function() {
 });
 
 var genera_email = function(minimo, maximo, caracteres_raros) {
-	var test = (rand_code(todos_caracteres, numeroAleatorio(minimo, maximo)) + '@' + caracteres.dominio.comunes[Math.floor(Math.random()*caracteres.dominio.comunes.length)]).toLowerCase();
+	var test = (rand_code(todos_caracteres, numeroAleatorio(minimo, maximo)) + '@' + random_value_from_array(caracteres.dominio.comunes)).toLowerCase();
 	if (!valida_test(test)) {
 		genera_email();
 	}

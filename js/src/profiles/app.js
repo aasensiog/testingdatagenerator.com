@@ -1372,24 +1372,24 @@ $(document).ready(function() {
 
 function genera_nombre(chico) {
 	var nombres = (chico) ? nombres_chico : nombres_chica;
-	return nombres[Math.floor(Math.random() * nombres.length)]
+	return random_value_from_array(nombres);
 }
 
 function genera_apellido() {
-	return apellidos[Math.floor(Math.random() * apellidos.length)]
+	return random_value_from_array(apellidos)
 }
 
 function genera_avatar_url(chico) {
 	var avatar = (chico) ? avatar_chico : avatar_chica;
-	return  'img/profiles/avatar/' + avatar[Math.floor(Math.random() * avatar.length)] + '.png';
+	return  'img/profiles/avatar/' + random_value_from_array(avatar) + '.png';
 }
 
 function genera_logo_empresa_url() {
-	return  'img/profiles/logo_empresa/' + logo_empresa[Math.floor(Math.random() * logo_empresa.length)] + '.' + 'svg';
+	return  'img/profiles/logo_empresa/' + random_value_from_array(logo_empresa) + '.' + 'svg';
 }
 
 function genera_fecha_nacimiento() {
-	return '' + dias[Math.floor(Math.random() * dias.length)] + '/' + meses[Math.floor(Math.random() * meses.length)] + '/' + anyos[Math.floor(Math.random() * anyos.length)]
+	return '' + random_value_from_array(dias) + '/' + random_value_from_array(meses) + '/' + random_value_from_array(anyos)
 }
 
 function genera_telefono(mobile) {
@@ -1406,7 +1406,7 @@ function genera_username(nombre, fecha_nacimiento) {
 }
 
 function genera_municipio() {
-	var municipio = municipios[Math.floor(Math.random() * municipios.length)];
+	var municipio = random_value_from_array(municipios);
 	return [municipio.id.substring(0,2), municipio.nm];
 }
 
@@ -1415,7 +1415,7 @@ function genera_provincia(ine_municipio) {
 }
 
 function genera_direccion() {
-	return tipos_via[Math.floor(Math.random() * tipos_via.length)] + ' ' + calles[Math.floor(Math.random() * calles.length)];
+	return random_value_from_array(tipos_via) + ' ' + random_value_from_array(calles);
 }
 
 function genera_codigo_postal(ine_municipio) {
@@ -1431,7 +1431,7 @@ function genera_numero_via() {
 }
 
 function genera_tarjeta_fecha() {
-	return '' + meses[Math.floor(Math.random() * meses.length)] + '/' + anyos_tarjeta[Math.floor(Math.random() * anyos_tarjeta.length)]
+	return '' + random_value_from_array(meses) + '/' + random_value_from_array(anyos_tarjeta)
 }
 
 function genera_tarjeta_cvc() {
@@ -1440,12 +1440,12 @@ function genera_tarjeta_cvc() {
 
 function genera_razon_social() {
     var sufix = (Math.floor((Math.random() * 100)) % 2 == 0)? 'SA' : 'SL';
-	return nombres_empresa[Math.floor(Math.random() * nombres_empresa.length)] + ' ' + sufix;
+	return random_value_from_array(nombres_empresa) + ' ' + sufix;
 }
 
 function genera_cnae() {
     var cnae_keys = Object.keys(CNAE);
-    var cnae = cnae_keys[Math.floor(Math.random() * cnae_keys.length)];
+    var cnae = random_value_from_array(cnae_keys);
     return cnae;
 }
 

@@ -136,3 +136,7 @@ var change_theme = function() {
         }
     });
 };
+
+var random_value_from_array = function(array) {
+    return array[Math.floor(Math.random() * array.length)];
+};

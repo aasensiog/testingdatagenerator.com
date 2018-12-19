@@ -10,6 +10,8 @@ var _titles = {
     'password': 'Contraseñas',
     'otrosdc': 'Pasaporte y Seguridad social',
     'crono': 'Cronómetro online',
+    'europeo': 'DNI europeos',
+    'vehicle': 'Vehículos',
     'allin1': 'Todo en 1! (para los más rápidos)'
 };
 
@@ -72,6 +74,14 @@ var dependencies = {
     europeo: {
         deps: null,
         run: ['js/build/europeo/app.min.js']
+    },
+    vehicle: {
+        deps: [
+            'js/build/vehicle/prefixes.min.js',
+            'js/build/vehicle/vin-generator.min.js'
+             // 'js/src/vehicle/vin-generator.js'
+        ],
+        run: ['js/build/vehicle/app.min.js']
     },
     allin1: {
         deps: [
