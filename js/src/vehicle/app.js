@@ -2,7 +2,7 @@
  * Created by aasensio on 17/8/18.
  */
 var letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-var letras = 'ABCDEFGHIJK';
+var letras = 'BCDFGHJK';
 
 $(document).ready(function() {
 
@@ -119,7 +119,7 @@ function genera_matricula() {
 	var l2 = random_value_from_array(letras);
 	var l3 = random_value_from_array(letras);
 	var numero = Math.floor((Math.random() * 10000));
-	return l1 + l2 + l3 + pad(numero.toString());
+	return pad(numero.toString(), 4) + l1 + l2 + l3;
 
 }
 
