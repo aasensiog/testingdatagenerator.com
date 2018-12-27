@@ -52,7 +52,8 @@ var dependencies = {
             'js/build/email/app.min.js',
             'js/build/password/app.min.js',
             'js/build/profiles/cnae.min.js',
-            'js/build/profiles/nombres_empresa.min.js'
+            'js/build/profiles/nombres_empresa.min.js',
+            'js/build/otrosdc/otrosdc.min.js'
         ],
         run: ['js/build/profiles/app.min.js']
     },
@@ -61,7 +62,10 @@ var dependencies = {
         run: ['js/build/password/app.min.js']
     },
     otrosdc: {
-        deps: ['js/build/profiles/provincias.min.js'],
+        deps: [
+            'js/build/profiles/provincias.min.js',
+            'js/build/otrosdc/otrosdc.min.js'
+        ],
         run: ['js/build/otrosdc/app.min.js']
     },
     crono: {

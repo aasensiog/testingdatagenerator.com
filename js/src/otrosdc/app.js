@@ -87,7 +87,28 @@ $(document).ready(function() {
 		var texto = pasaporte_historic.join("\r\n");
 		download('lista_pasaportes.txt', texto);
 	});
-    
+
+	$('#cifra_control_ssn_btn').click(function() {
+		$('#cifra_control_ssn_error').text('');
+		var escape = function(msg) {
+			$('#cifra_control_ssn_error').text(msg||'* Formato inválido');
+		};
+		var string = $('#cifra_control_ssn').val(),
+			numero = parseInt(string, 10);
+		if (isNaN(numero)) {
+			return escape('Valor no numérico');
+		}
+		if (string.length != 10) {
+			return escape('Longitud incorrecta');
+		} else {
+			try {
+				$('#cifra_control_ssn').val(string + calcula_dc_seguridad_social(string));
+			} catch(e) {
+				return escape();
+			}
+		}
+	});
+
     // #################### COMMON ########################
 
 	new Clipboard('.copy', {
@@ -113,49 +134,6 @@ $(document).ready(function() {
 	reload_tooltips();
     
 });
-
-var calcula_dc_seguridad_social = function(numero) {
-
-    if ((numero.length == 9) || (numero.length == 10)) {
-        if (numero.substr(2, 1) == 0) {
-            numero = numero.substr(0, 2) + numero.substr(3, numero.length - 3)
-        }
-        var dc = parseInt(numero) % 97;
-        if (dc <= 9) {
-            return "0" + dc;
-        }
-        if (dc > 9) {
-            return dc;
-        }
-    }
-    else {
-        return None;
-    }
-};
-
-var genera_numero_seguridad_social = function() {
-    //2 (provincia) + 8(secuencial) + 2(dc)
-	var pkeys = Object.keys(provincias),
-		P = pkeys[Math.floor(Math.random() * pkeys.length)],
-		N = Math.floor((Math.random() * 100000000));
-
-	return P + pad(N.toString(), 8) + calcula_dc_seguridad_social(P + pad(N.toString(), 8));
-};
-
-var genera_numero_pasaporte = function () {
-    // letras + 6 digitos + 1 dígito control autoridades
-    var abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-        L = '';
-
-    L += abc.charAt(Math.floor(Math.random() * 26));
-    L += abc.charAt(Math.floor(Math.random() * 26));
-    L += abc.charAt(Math.floor(Math.random() * 26));
-
-    var N = Math.floor((Math.random() * 1000000));
-
-    var pasaporte = L + pad(N.toString(), 6) + abc.charAt(Math.floor(Math.random() * 26));
-    return pasaporte;
-};
 
 // #################### COMMON ########################
 

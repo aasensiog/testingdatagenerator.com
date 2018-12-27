@@ -246,7 +246,7 @@ function countContain(strPassword, strCheck)
     // Declare variables
     var nCount = 0;
 
-    for (i = 0; i < strPassword.length; i++) {
+    for (var i = 0; i < strPassword.length; i++) {
         if (strCheck.indexOf(strPassword.charAt(i)) > -1) {
                 nCount++;
         }
@@ -296,7 +296,7 @@ function checkPassword(strPassword)
     // Numbers
     var nNumberCount = countContain(strPassword, m_strNumber);
     // -- 1 number
-    if (1 >= nNumberCount < 3) {
+    if (nNumberCount > 0 && nNumberCount < 3) {
         nScore += 10;
         password_scores.push('+10: Contiene 1 número');
     }

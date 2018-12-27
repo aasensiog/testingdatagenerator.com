@@ -1283,6 +1283,7 @@ $(document).ready(function() {
 			tarjeta = genera_tarjeta(),
 			tarjeta_fecha = genera_tarjeta_fecha(),
 			tarjeta_cvc = genera_tarjeta_cvc(),
+			ssn = genera_numero_seguridad_social(),
 
 			cif = genera_cif(),
 			razon_social = genera_razon_social(),
@@ -1320,6 +1321,7 @@ $(document).ready(function() {
 		$('#result_profile_tarjeta').html(tarjeta);
 		$('#result_profile_tarjeta_fecha').html(tarjeta_fecha);
 		$('#result_profile_tarjeta_cvc').html(tarjeta_cvc);
+		$('#result_profile_ssn').html(ssn);
 
 		$('#result_profile_cif').html(cif);
 		$('#result_profile_razon_social').html(razon_social);
