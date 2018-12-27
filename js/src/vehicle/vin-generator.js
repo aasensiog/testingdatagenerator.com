@@ -30,7 +30,7 @@ function getCheckSum(vin) {
 
 function generateVin() {
     var prefixKeys = Object.keys(vehicle_prefixes);
-    var vinDigitValueKeys = Object.keys(vinDigitValues);
+    var vinDigitValueKeys = Object.values(vinDigitValues);
 
     var prefix = random_value_from_array(prefixKeys);
     var code = vehicle_prefixes[prefix],
