@@ -76,4 +76,7 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload', ['uglify', 'cssmin', 'ftp-deploy']);
 
+    grunt.loadNpmTasks('grunt-ftp-deploy');
+    grunt.registerTask('upload_light', ['ftp-deploy']);
+
 };
