@@ -1309,6 +1309,7 @@ $(document).ready(function() {
         $('#result_profile_avatar').attr('data-toggle', 'tooltip');
         $('#result_profile_avatar').attr('title', nombre + ' ' + apellido1 + ' ' + apellido2);
 		$('#result_profile_nombre_completo').html(nombre + ' ' + apellido1 + ' ' + apellido2);
+		$('#result_profile_apellidos_completos').html(apellido1 + ' ' + apellido2);
 		$('#result_profile_fecha_nacimiento').html(fecha_nacimiento);
 		$('#result_profile_telefono').html(telefono);
 		$('#result_profile_email').html(email);
