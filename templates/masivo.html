@@ -1,0 +1,48 @@
+<div class="card-deck">
+    <div class="card border-info">
+        <div class="card-header text-info">
+             <b>Genera documentos masivamente</b>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="masivo_doc">Tipo de documento</label>
+                    <select class="form-control" id="masivo_doc">
+                        <option value="nif">NIF</option>
+                        <option value="nie">NIE</option>
+                        <option value="cif">CIF</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="masivo_quantity">Cantidad (máximo: 25)</label>
+                    <input type="number" class="form-control" max="25" id="masivo_quantity" value="10"/>
+                </div>
+                <div class="col-md-3">
+                    <label class="label" for="masivo_format">Formato:</label>
+                    <select class="form-control" id="masivo_format">
+                        <option value="txt">.txt</option>
+                        <option value="csv">.csv</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="genera_masivo">&nbsp;</label>
+                    <button class="btn btn-outline-info btn-block" id="genera_masivo"><i class="fa fa-redo"></i> Generar</button>
+                </div>
+            </div>
+            <br>
+            <div class="row" id="result_div">
+                <div class="col-md-9">
+                    <textarea id="masivo_result" class="form-control" rows="5"></textarea>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-outline-info btn-block btn-lg copy_html" title="Copiar" data-clipboard-target="#masivo_result" data-toggle="tooltip"><i class="fa fa-copy"></i> Copiar</button>
+                    <button class="btn btn-outline-info btn-block btn-lg" id="masivo_download"><i class="fa fa-download"></i> Descargar</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+

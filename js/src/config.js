@@ -12,7 +12,8 @@ var _titles = {
     'crono': 'Cronómetro online',
     'europeo': 'DNI europeos',
     'vehicle': 'Vehículos',
-    'allin1': 'Todo en 1! (para los más rápidos)'
+    'allin1': 'Todo en 1! (para los más rápidos)',
+    'masivo': 'Generador en masa'
 };
 
 var dependencies = {
@@ -95,5 +96,14 @@ var dependencies = {
             'js/build/iban/bancos.min.js'
         ],
         run: ['js/build/allin1/app.min.js']
+    },
+    masivo: {
+        deps: [
+            'js/build/dni/dni.min.js'
+        ],
+        run: [
+            'js/build/masivo/app.min.js'
+            // 'js/src/masivo/app.js'
+        ]
     }
 };
