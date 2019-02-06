@@ -137,6 +137,45 @@ var change_theme = function() {
     });
 };
 
+// #################### COMMON ########################
+
+var pad = function(str, max) {
+	str = str.toString();
+  	return str.length < max ? pad("0" + str, max) : str;
+};
+
+var reload_tooltips = function() {
+	$('[data-toggle="tooltip"]').tooltip();
+};
+
+var alerta_copiado = function () {
+	$(".snackbar").addClass("show");
+    setTimeout(function(){
+		$(".snackbar").removeClass("show");
+	}, 1000);
+};
+
+var download = function(filename, text) {
+	var element = document.createElement('a');
+	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+	element.setAttribute('download', filename);
+	element.style.display = 'none';
+	document.body.appendChild(element);
+	element.click();
+	document.body.removeChild(element);
+    ga('send', {
+        hitType: 'event',
+        eventCategory: 'click',
+        eventAction: 'DOWNLOAD',
+        eventLabel: 'DOWNLOAD_FILE',
+		eventValue: 1
+    });
+};
+
+var numeroAleatorio = function(min, max) {
+    return Math.round(Math.random() * (max - min) + min);
+};
+
 var random_value_from_array = function(array) {
     return array[Math.floor(Math.random() * array.length)];
 };

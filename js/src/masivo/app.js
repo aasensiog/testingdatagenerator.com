@@ -2,30 +2,29 @@
 var messages=["COPIADO!"];
 var result = [];
 
+var mapa = {
+	'nif': genera_nif,
+	'nie': genera_nie,
+	'cif': genera_cif,
+	'matricula': genera_matricula,
+	'bastidor': genera_bastidor
+};
+
 $(document).ready(function() {
 
 	$('#result_div').hide();
 	$('#genera_masivo').click(function() {
 		var doc = $('#masivo_doc').val(),
 			quantity = $('#masivo_quantity').val(),
-			format = $('#masivo_format').val(),
 			i = 0;
 		result = [];
 
 		draw_result(null);
 
-		if (doc && quantity && format) {
-			if (doc == 'nif') {
+		if (doc && quantity) {
+			if (mapa[doc]) {
 				for (i = 0; i < Math.min(quantity, 25); i++) {
-					result.push(genera_nif());
-				}
-			} else if (doc == 'nie') {
-				for (i = 0; i < Math.min(quantity, 25); i++) {
-					result.push(genera_nie());
-				}
-			} else if (doc == 'cif') {
-				for (i = 0; i < Math.min(quantity, 25); i++) {
-					result.push(genera_cif());
+					result.push(mapa[doc]());
 				}
 			} else {
 				return null;
@@ -42,12 +41,14 @@ $(document).ready(function() {
 	});
 
 	$('#masivo_download').click(function() {
-		var format = $('#masivo_format').val();
+		var format = $('#masivo_format').val(),
+			nombre = $('#masivo_filename').val()||$('#masivo_doc').val()||'mifichero';
 		var extension = (format == 'txt' ? 'text/plain' : 'text/csv');
 
 		var finalVal = '';
 		var content = [];
 
+		// Preparar el array a la forma correcta para la la transformación a csv en la descarga
 		for (var i = 0; i < result.length; i++) {
 			content.push([result[i]]);
 		}
@@ -68,7 +69,7 @@ $(document).ready(function() {
 			finalVal += '\n';
 		}
 
-		download('generacion.' + $('#masivo_format').val(), finalVal, extension);
+		download_complex(nombre + '.' + format, finalVal, extension);
 	});
 
 
@@ -112,25 +113,7 @@ var draw_result = function(res) {
 	}
 };
 
-// #################### COMMON ########################
-
-function pad (str, max) {
-	str = str.toString();
-  	return str.length < max ? pad("0" + str, max) : str;
-}
-
-function reload_tooltips() {
-	$('[data-toggle="tooltip"]').tooltip();
-}
-
-var alerta_copiado = function () {
-	$(".snackbar").addClass("show");
-    setTimeout(function(){
-		$(".snackbar").removeClass("show");
-	}, 1000);
-};
-
-var download = function(filename, text, extension) {
+var download_complex = function(filename, text, extension) {
 	var element = document.createElement('a');
 	element.setAttribute('href', 'data:' + extension + ';charset=utf-8,' + encodeURIComponent(text));
 	element.setAttribute('download', filename);

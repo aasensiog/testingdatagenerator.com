@@ -73,14 +73,3 @@ var generate_sentences = function(sentences) {
     Lorem.settings.paragraph.max = sentences;
     return Lorem.getParagraph(false);
 };
-
-function reload_tooltips() {
-	$('[data-toggle="tooltip"]').tooltip();
-}
-
-var alerta_copiado = function () {
-	$(".snackbar").addClass("show");
-    setTimeout(function(){
-		$(".snackbar").removeClass("show");
-	}, 1000);
-};

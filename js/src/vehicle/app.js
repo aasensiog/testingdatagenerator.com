@@ -1,8 +1,6 @@
 /**
  * Created by aasensio on 17/8/18.
  */
-var letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-var letras = 'BCDFGHJK';
 
 $(document).ready(function() {
 
@@ -113,52 +111,5 @@ $(document).ready(function() {
 	$('[data-toggle="tooltip"]').tooltip();
 });
 
-function genera_matricula() {
-
-	var l1 = random_value_from_array(letras);
-	var l2 = random_value_from_array(letras);
-	var l3 = random_value_from_array(letras);
-	var numero = Math.floor((Math.random() * 10000));
-	return pad(numero.toString(), 4) + l1 + l2 + l3;
-
-}
-
-function genera_bastidor() {
-    return generateVin();
-}
 
 
-// #################### COMMON ########################
-
-function pad (str, max) {
-	str = str.toString();
-  	return str.length < max ? pad("0" + str, max) : str;
-}
-
-function reload_tooltips() {
-	$('[data-toggle="tooltip"]').tooltip();
-}
-
-var alerta_copiado = function () {
-	$(".snackbar").addClass("show");
-    setTimeout(function(){
-		$(".snackbar").removeClass("show");
-	}, 1000);
-};
-
-var download = function(filename, text) {
-	var element = document.createElement('a');
-	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
-	element.setAttribute('download', filename);
-	element.style.display = 'none';
-	document.body.appendChild(element);
-	element.click();
-	document.body.removeChild(element);
-    ga('send', {
-        hitType: 'event',
-        eventCategory: 'click',
-        eventAction: 'DOWNLOAD',
-        eventLabel: 'DOWNLOAD_FILE',
-		eventValue: 1
-    });
-};

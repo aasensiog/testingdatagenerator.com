@@ -219,27 +219,3 @@ $(document).ready(function () {
     });
 
 });
-
-// #################### COMMON ########################
-
-function pad(str, max) {
-    str = str.toString();
-    return str.length < max ? pad("0" + str, max) : str;
-}
-
-function reload_tooltips() {
-    $('[data-toggle="tooltip"]').tooltip();
-}
-
-var alerta_copiado = function () {
-    $(".snackbar").addClass("show");
-    setTimeout(function () {
-        $(".snackbar").removeClass("show");
-    }, 1000);
-
-
-    // $(".snackbar").css({opacity:1,"pointer-events":"inherit"}).find("div").addClass("animateIn").html(messages[Math.floor(Math.random()*messages.length)]);
-    // setTimeout('$(".copied div").removeClass("animateIn").addClass("animateOut")',700);
-    // setTimeout('$(".copied").css({"opacity":0,"pointer-events":"none"});',700);
-    // setTimeout('$(".copied div").removeClass("animateOut")',1400);
-};

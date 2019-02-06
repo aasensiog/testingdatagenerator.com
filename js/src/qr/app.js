@@ -158,18 +158,6 @@ function render_qr() {
     });
 }
 
-
-function reload_tooltips() {
-    $('[data-toggle="tooltip"]').tooltip();
-}
-
-var alerta_copiado = function () {
-    $(".snackbar").addClass("show");
-    setTimeout(function(){
-        $(".snackbar").removeClass("show");
-    }, 1000);
-};
-
 function downloadCanvas(canvas_selector) {
     var element = $(canvas_selector)[0].firstElementChild;
     html2canvas(element).then(function(canvas) {

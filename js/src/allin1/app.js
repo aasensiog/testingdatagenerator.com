@@ -170,22 +170,3 @@ $(document).ready(function() {
 
 
 });
-
-
-// #################### COMMON ########################
-
-function pad (str, max) {
-	str = str.toString();
-  	return str.length < max ? pad("0" + str, max) : str;
-}
-
-function reload_tooltips() {
-	$('[data-toggle="tooltip"]').tooltip();
-}
-
-var alerta_copiado = function () {
-	$(".snackbar").addClass("show");
-    setTimeout(function(){
-		$(".snackbar").removeClass("show");
-	}, 1000);
-};

@@ -83,8 +83,8 @@ var dependencies = {
     vehicle: {
         deps: [
             'js/build/vehicle/prefixes.min.js',
-            'js/build/vehicle/vin-generator.min.js'
-             // 'js/src/vehicle/vin-generator.js'
+            'js/build/vehicle/vin-generator.min.js',
+            'js/build/vehicle/vehicle.min.js'
         ],
         run: ['js/build/vehicle/app.min.js']
     },
@@ -99,7 +99,11 @@ var dependencies = {
     },
     masivo: {
         deps: [
-            'js/build/dni/dni.min.js'
+            'js/build/dni/dni.min.js',
+            
+            'js/build/vehicle/prefixes.min.js',
+            'js/build/vehicle/vin-generator.min.js',
+            'js/build/vehicle/vehicle.min.js'
         ],
         run: [
             'js/build/masivo/app.min.js'

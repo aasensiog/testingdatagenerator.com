@@ -374,20 +374,20 @@ section {
 .albert:after {background: #17a2b8;}
 
 
-.modal {
-  text-align: center;
-    background-color: #3498db;
+/*.modal {*/
+  /*text-align: center;*/
+    /*background-color: #3498db;*/
 
-}
+/*}*/
 
-@media screen and (min-width: 768px) {
-    .modal:before {
-        display: inline-block;
-        vertical-align: middle;
-        content: " ";
-        height: 100%;
-    }
-}
+/*@media screen and (min-width: 768px) {*/
+    /*.modal:before {*/
+        /*display: inline-block;*/
+        /*vertical-align: middle;*/
+        /*content: " ";*/
+        /*height: 100%;*/
+    /*}*/
+/*}*/
 
 /* Formato de los comentarios */
 .yotpo-main .content-review {
