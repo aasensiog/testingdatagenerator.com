@@ -50,6 +50,19 @@ module.exports = function (grunt) {
                 }
             }
         },
+        cacheBust: {
+            taskName: {
+                options: {
+                    assets: [
+                        'css/build/css.min.css',
+                        'js/build/lib.min.js',
+                        'js/build/config.min.js',
+                        'js/build/menu.min.js'
+                    ]
+                },
+                src: ['index.html']
+            }
+        },
         'ftp-deploy': {
             build: {
                 auth: {
@@ -71,12 +84,15 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-contrib-cssmin');
     grunt.registerTask('cssmin', ['cssmin']);
 
+    grunt.loadNpmTasks('grunt-cache-bust');
+    grunt.registerTask('cachebust', ['cacheBust']);
+
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-contrib-cssmin');
+    grunt.loadNpmTasks('grunt-cache-bust');
     grunt.loadNpmTasks('grunt-ftp-deploy');
-    grunt.registerTask('upload', ['uglify', 'cssmin', 'ftp-deploy']);
+    grunt.registerTask('upload', ['uglify', 'cssmin', 'cacheBust', 'ftp-deploy']);
 
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload_light', ['ftp-deploy']);
-
 };
