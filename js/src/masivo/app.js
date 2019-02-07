@@ -72,6 +72,11 @@ $(document).ready(function() {
 		download_complex(nombre + '.' + format, finalVal, extension);
 	});
 
+	$('#modal_masivo').on('shown.bs.modal', function (e) {
+	  	(adsbygoogle = window.adsbygoogle || []).push({});
+	});
+
+
 
 // #################### COMMON ########################
 
