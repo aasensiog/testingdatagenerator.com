@@ -7,7 +7,10 @@ var mapa = {
 	'nie': genera_nie,
 	'cif': genera_cif,
 	'matricula': genera_matricula,
-	'bastidor': genera_bastidor
+	'bastidor': genera_bastidor,
+	'ccc': genera_ccc,
+	'iban': genera_iban,
+	'tarjeta': genera_tarjeta
 };
 
 $(document).ready(function() {

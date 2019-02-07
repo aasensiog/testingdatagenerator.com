@@ -103,7 +103,11 @@ var dependencies = {
             
             'js/build/vehicle/prefixes.min.js',
             'js/build/vehicle/vin-generator.min.js',
-            'js/build/vehicle/vehicle.min.js'
+            'js/build/vehicle/vehicle.min.js',
+            
+            'js/build/iban/iban.min.js',
+            'js/build/iban/gen_iban.min.js',
+            'js/build/iban/bancos.min.js'
         ],
         run: [
             'js/build/masivo/app.min.js'
