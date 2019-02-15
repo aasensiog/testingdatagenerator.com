@@ -1,6 +1,8 @@
 http://www.jsobfuscate.com/index.php
 http://cssobfuscator.com/
 
+http://sima.cat/nif.php?lang=spa
+
 python -m SimpleHTTPServer 8000
 
 https://es.surveymonkey.com

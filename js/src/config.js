@@ -77,7 +77,7 @@ var dependencies = {
         run: ['js/build/crono/app.min.js']
     },
     europeo: {
-        deps: null,
+        deps: ['js/build/europeo/europeo.min.js'],
         run: ['js/build/europeo/app.min.js']
     },
     vehicle: {
@@ -109,9 +109,6 @@ var dependencies = {
             'js/build/iban/gen_iban.min.js',
             'js/build/iban/bancos.min.js'
         ],
-        run: [
-            'js/build/masivo/app.min.js'
-            // 'js/src/masivo/app.js'
-        ]
+        run: ['js/build/masivo/app.min.js']
     }
 };

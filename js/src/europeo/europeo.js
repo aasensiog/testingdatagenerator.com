@@ -1,0 +1,124 @@
+// Italia
+function calcula_cifra_control_it(nif) {
+	var valueNIF = nif;
+    var parte_iz = parseInt(valueNIF.substr(0,6)),
+        parte_de = parseInt(valueNIF.substr(7));
+
+	if (parte_iz <= 0) {
+	    return false;
+	}
+
+    if (parte_de < 1 || parte_de > 100 && parte_de != 120 && parte_de  != 121) {
+        return false;
+    }
+
+	var suma = 0,
+		i;
+	for (i = 0; i < valueNIF.length; i = i + 2) {
+		suma = suma + parseInt(valueNIF.substr(i, 1));
+	}
+	var suma2 = 0;
+	for (i = 1; i < valueNIF.length; i = i + 2) {
+		result = parseInt(valueNIF.substr(i, 1)) * 2;
+		if (String(result).length == 1) {
+			suma2 = suma2 + parseInt(result);
+		} else {
+			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1));
+		}
+	}
+	suma = suma + suma2;
+	var unidad;
+	if (suma > 10 ) {
+		unidad = String(suma).substr(1, 1);
+	} else {
+		unidad = suma;
+	}
+
+	unidad = 10 - parseInt(unidad);
+    if (unidad == 10) {
+        unidad = 0;
+    }
+    return unidad.toString();
+}
+
+function genera_nif_it() {
+	var numero = Math.floor((Math.random() * 10000000));
+	var seconda_arte = Math.floor((Math.random() * 100));
+	var preparado = pad(numero.toString(), 7) + pad(seconda_arte.toString(), 3);
+	var control = calcula_cifra_control_it(preparado);
+	if (control) {
+		return preparado + control
+	} else {
+		return genera_nif_it();
+	}
+}
+
+// Belgica
+function calcula_cifra_control_be(nif) {
+	//C(1-2)=97-N(1-7)%97
+	var numero = pad(nif, 8);
+	if (parseInt(numero.substr(1,1)) < 2) {
+		return false;
+	}
+	var N = 97 - parseInt(numero) % 97;
+	return pad(N.toString(),2);
+}
+
+function genera_nif_be() {
+    var numero = Math.floor((Math.random() * 100000000));
+	var preparado = pad(numero.toString(),8);
+    var control = calcula_cifra_control_be(preparado);
+	if (control) {
+		return preparado + control
+	} else {
+		return genera_nif_be();
+	}
+}
+
+// Austria
+function calcula_cifra_control_at(nif) {
+    // S=N(1)+2#N(2)+N(3)+2#N(4)+N(5)+2#N(6)+N(7)
+    // C(1)=10-(S+4)%10; si C(1)=10, C(1)=0
+
+    var suma = 0,
+		i = 0,
+        suma2 = 0,
+        result = 0;
+
+    for (i = 0; i < nif.length; i = i + 2) {
+		suma = suma + parseInt(nif.substr(i, 1));
+	}
+	for (i = 1; i < nif.length; i = i + 2) {
+		result = parseInt(nif.substr(i, 1)) * 2;
+		if (String(result).length == 1) {
+			suma2 = suma2 + parseInt(result);
+		} else {
+			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1));
+		}
+	}
+	var S = suma + suma2,
+        C;
+
+	console.info('S:' + S);
+    C = 10 - (S + 4) % 10;
+	console.info('C:' + C);
+    if (C==10) {
+		C=0;
+	}
+	console.info('C:' + C);
+    return C.toString();
+}
+
+function genera_nif_at() {
+    //A(1)+N(1-7)+C(1)
+    //A(1)={U}
+    var numero = Math.floor((Math.random() * 10000000));
+	var preparado = pad(numero.toString(),7);
+    var control = calcula_cifra_control_at(preparado);
+	if (control) {
+		return 'U' + preparado + control
+	} else {
+		return genera_nif_at();
+	}
+}
+
