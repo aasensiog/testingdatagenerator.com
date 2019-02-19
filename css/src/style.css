@@ -488,12 +488,12 @@ However, delay the fade out process for 2.5 seconds */
 }
 
 
-.nav-item {
+.nav-item-nav {
     font-family: Century Gothic;
     margin: 0 auto;
     text-align: center;
 }
-.nav-item a {
+.nav-item-nav a {
     color: #FFF;
     text-decoration: none;
     margin: 0px 10px;

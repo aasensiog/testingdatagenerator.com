@@ -84,3 +84,12 @@ function genera_ccc_banco(entidad) {
 		numeroCuenta = entidad + oficina + "--" + cuenta;
 	return entidad + oficina + calcula_dc(numeroCuenta) + cuenta;
 }
+
+
+function genera_tarjeta_fecha() {
+	return '' + random_value_from_array(meses) + '/' + random_value_from_array(anyos_tarjeta)
+}
+
+function genera_tarjeta_cvc() {
+	return pad(Math.floor((Math.random() * 1000)).toString(), 3);
+}

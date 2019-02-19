@@ -90,22 +90,25 @@
     <!--</div>-->
 
 <nav class="navbar navbar-expand-lg navbar-light ">
-  <a class="navbar-brand" href="#">Navbar</a>
+  <a class="navbar-brand" href="#"><img src="favicon/favicon-32x32.png"/></a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
 
   <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
     <ul class="navbar-nav mr-auto mt-2 mt-lg-0 topBotomBordersOut">
-      <li class="nav-item active">
-        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">Link</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
-      </li>
+      <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-dni" data-role="menu" data-menu-id="dni" data-toggle="tooltip" title="Generador de DNI (NIF, NIE, CIF) y Calculador de la cifra de control">NIF, NIE, CIF</a>
+      <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-iban" data-role="menu" data-menu-id="iban" data-toggle="tooltip" title="Generador de IBAN, Cuenta corriente y Tarjeta de crédito">IBAN, CCC, Tarjetas</a>
+      <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-qr" data-role="menu" data-menu-id="qr" data-toggle="tooltip" title="Generador de códigos QR y descárgalos como imagen">QR y barras</a>
+      <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-lorem" data-role="menu" data-menu-id="lorem" data-toggle="tooltip" title="Generador de textos aleatorios. Control por caracteres, palabras o frases">Lorem Ipsum</a>
+      <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-profiles" data-role="menu" data-menu-id="profiles" data-toggle="tooltip" title="Generador de perfiles para formularios. Personas y empresas">Perfiles</a>
+      <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de contraseñas. Validador de seguridad de contraseña">Contraseñas</a>
+      <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-otrosdc" data-role="menu" data-menu-id="otrosdc" data-toggle="tooltip" title="Generador Pasaporte, Seguridad social">Pasaporte y SS</a>
+        <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-crono" data-role="menu" data-menu-id="crono" data-toggle="tooltip" title="Cronómetro online">Cronómetro <i id="stopwatch" class="fa fa-stopwatch"></i></a>
+        <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-europeo" data-role="menu" data-menu-id="europeo" data-toggle="tooltip" title="Generador DNI Europeos">NIF europeos</a>
+        <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-vehicle" data-role="menu" data-menu-id="vehicle" data-toggle="tooltip" title="Generador Vehículos">Vehículos</a>
+        <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-allin1" data-role="menu" data-menu-id="allin1" data-toggle="tooltip" title="Generador Todo en 1">Todo en 1</a>
+        <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-masivo" data-role="menu" data-menu-id="masivo" data-toggle="tooltip" title="Generador masivo">En masa</a>
     </ul>
   </div>
 </nav>
@@ -146,7 +149,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-2" id="menu">
+        <!--<div class="col-md-2" id="menu">
             <ul class="list-group">
                 <li data-role="theme" class="list-group-item list-group-item-dark coloranimation text-center"><b>Herramientas</b></li>
                 <li class="list-group-item hand" id="menu-dni" data-role="menu" data-menu-id="dni" data-toggle="tooltip" title="Generador de DNI (NIF, NIE, CIF) y Calculador de la cifra de control" data-placement="right"><i class="fa fa-angle-right"></i> <span>NIF, NIE, CIF</span></li>
@@ -154,7 +157,7 @@
                 <li class="list-group-item hand" id="menu-qr" data-role="menu" data-menu-id="qr" data-toggle="tooltip" title="Generador de códigos QR y descárgalos como imagen" data-placement="right"><i class="fa fa-angle-right"></i> <span>Códigos de barras y QR</span></li>
                 <li class="list-group-item hand" id="menu-lorem" data-role="menu" data-menu-id="lorem" data-toggle="tooltip" title="Generador de textos aleatorios. Control por caracteres, palabras o frases" data-placement="right"><i class="fa fa-angle-right"></i> <span>Textos Lorem Ipsum</span></li>
                 <li class="list-group-item hand" id="menu-profiles" data-role="menu" data-menu-id="profiles" data-toggle="tooltip" title="Generador de perfiles para formularios. Personas y empresas" data-placement="right"><i class="fa fa-angle-right"></i> <span>Perfiles usuario y empresas</span></li>
-                <li class="list-group-item hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de cotraseñas. Validador de seguridad de contraseña" data-placement="right"><i class="fa fa-angle-right"></i> <span>Generador de contraseñas</span></li>
+                <li class="list-group-item hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de contraseñas. Validador de seguridad de contraseña" data-placement="right"><i class="fa fa-angle-right"></i> <span>Generador de contraseñas</span></li>
                 <li class="list-group-item hand" id="menu-otrosdc" data-role="menu" data-menu-id="otrosdc" data-toggle="tooltip" title="Generador Pasaporte, Seguridad social" data-placement="right"><i class="fa fa-angle-right"></i> <span>Pasaporte y Seguridad social</span></li>
                 <li class="list-group-item hand" id="menu-crono" data-role="menu" data-menu-id="crono" data-toggle="tooltip" title="Cronómetro online" data-placement="right"><i class="fa fa-angle-right"></i> <span>Cronómetro online</span> <i id="stopwatch" class="fa fa-stopwatch"></i></li>
                 <li class="list-group-item hand" id="menu-europeo" data-role="menu" data-menu-id="europeo" data-toggle="tooltip" title="Generador DNI Europeos" data-placement="right"><i class="fa fa-angle-right"></i> <span>NIF Europeos</span></li>
@@ -185,8 +188,8 @@
                     </form>
                 </div>
             </div>
-        </div>
-        <div class="col-md-10">
+        </div>-->
+        <div class="col-md-12">
             <div id="spinner" class="text-center">
                 <span style="color:#17a2b8">
                     <i class="fa fa-spinner fa-spin fa-10x"></i>
@@ -217,6 +220,13 @@
     <button href="#rating" data-toggle="collapse" class="btn btn-light">
         <span>Mostrar/Esconder Valoraciones y encuesta <i class="fa fa-arrows-alt-v"></i></span>
     </button>
+    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                        <input type="hidden" name="cmd" value="_donations" />
+                        <input type="hidden" name="business" value="HEK5NLG3UDNV6" />
+                        <input type="hidden" name="currency_code" value="EUR" />
+                        <input type="image" src="https://www.paypalobjects.com/es_ES/ES/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+                        <img alt="" border="0" src="https://www.paypal.com/es_ES/i/scr/pixel.gif" width="1" height="1" />
+                    </form>
     <br>
     <br>
     <!--<div class="collapse show" id="faq">-->
@@ -336,12 +346,12 @@
 </footer>
 
 <!-- LIB -->
-<script src="js/build/lib.min.01242d62fee7627a.js"></script>
+<script src="js/build/lib.min.js"></script>
 <script src="js/lib/bootstrap/4/js/bootstrap.min.js"></script>
 
 <!--MENU JS-->
-<script src="js/build/config.min.1cd611887b3af1ef.js"></script>
-<script src="js/build/menu.min.98555cd1c79f69c9.js"></script>
+<script src="js/build/config.min.js"></script>
+<script src="js/build/menu.min.js"></script>
 
 <!-- YOTPO REVIEWS -->
 <script type="text/javascript">
