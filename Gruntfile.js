@@ -8,7 +8,7 @@ module.exports = function (grunt) {
             options: {
                 compress: true,
                 mangle: true,
-                banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - ' + '<%= grunt.template.today("yyyy-mm-dd") %> */'
+                banner: ''
 
             },
             own: {
