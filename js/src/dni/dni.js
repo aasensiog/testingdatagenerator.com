@@ -35,6 +35,36 @@ function calcula_letra(dni_int) {
     return lockup.charAt(dni_int % 23);
 }
 
+function calcula_control_nifnie(string) {
+	numero = null;
+	try {
+		var primer_digito = string.substr(0, 1);
+		if ("XYZ".indexOf(primer_digito) !== -1) {
+			//NIE
+			var index = "XYZ".indexOf(primer_digito);
+			numero = pad(parseInt(index.toString() + string.substr(1, string.length - 1), 10), 8);
+			if (!isNaN(numero)) {
+				return calcula_letra(numero);
+			} else {
+				return null;
+			}
+		} else if("KLM".indexOf(primer_digito) !== -1) {
+			var numero = pad(parseInt(0 + string.substr(1, string.length - 1), 10), 8);
+			return calcula_letra(numero);
+		} else {
+			//NIF
+			numero = parseInt(string, 10);
+			if (!isNaN(numero)) {
+				return calcula_letra(numero);
+			} else {
+				return null;
+			}
+		}
+	} catch (e) {
+		return null;
+	}
+}
+
 function calcula_control_cif(cif) {
 	var valueCif = cif.substr(1, cif.length - 1);
 	var suma = 0,

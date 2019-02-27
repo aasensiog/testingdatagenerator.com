@@ -50,11 +50,14 @@
     </script>
     <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <script>
-        (adsbygoogle = window.adsbygoogle || []).push({
-            google_ad_client: "ca-pub-7556109134559449",
-            enable_page_level_ads: true
-        });
+        window.onload = function() {
+            (adsbygoogle = window.adsbygoogle || []).push({
+                google_ad_client: "ca-pub-7556109134559449",
+                enable_page_level_ads: true
+            });
+        }
     </script>
+
     <script>
         (function (i, s, o, g, r, a, m) {
             i['GoogleAnalyticsObject'] = r;
@@ -121,9 +124,12 @@
                  style="display:block"
                  data-ad-client="ca-pub-7556109134559449"
                  data-ad-slot="5403511011"
-                 data-ad-format="auto"></ins>
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
             <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
+                window.onload = function() {
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                }
             </script>
         </div>
         <div class="col text-center">
@@ -133,12 +139,16 @@
                  style="display:block"
                  data-ad-client="ca-pub-7556109134559449"
                  data-ad-slot="2468850168"
-                 data-ad-format="auto"></ins>
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
             <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
+                window.onload = function() {
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                }
             </script>
         </div>
     </div>
+
     <br>
 
     <div id="container-alert"></div>
@@ -148,46 +158,6 @@
     </div>
 
     <div class="row">
-        <!--<div class="col-md-2" id="menu">
-            <ul class="list-group">
-                <li data-role="theme" class="list-group-item list-group-item-dark coloranimation text-center"><b>Herramientas</b></li>
-                <li class="list-group-item hand" id="menu-dni" data-role="menu" data-menu-id="dni" data-toggle="tooltip" title="Generador de DNI (NIF, NIE, CIF) y Calculador de la cifra de control" data-placement="right"><i class="fa fa-angle-right"></i> <span>NIF, NIE, CIF</span></li>
-                <li class="list-group-item hand" id="menu-iban" data-role="menu" data-menu-id="iban" data-toggle="tooltip" title="Generador de IBAN, Cuenta corriente y Tarjeta de crédito" data-placement="right"><i class="fa fa-angle-right"></i> <span>IBAN, CCC, Tarjeta de crédito</span></li>
-                <li class="list-group-item hand" id="menu-qr" data-role="menu" data-menu-id="qr" data-toggle="tooltip" title="Generador de códigos QR y descárgalos como imagen" data-placement="right"><i class="fa fa-angle-right"></i> <span>Códigos de barras y QR</span></li>
-                <li class="list-group-item hand" id="menu-lorem" data-role="menu" data-menu-id="lorem" data-toggle="tooltip" title="Generador de textos aleatorios. Control por caracteres, palabras o frases" data-placement="right"><i class="fa fa-angle-right"></i> <span>Textos Lorem Ipsum</span></li>
-                <li class="list-group-item hand" id="menu-profiles" data-role="menu" data-menu-id="profiles" data-toggle="tooltip" title="Generador de perfiles para formularios. Personas y empresas" data-placement="right"><i class="fa fa-angle-right"></i> <span>Perfiles usuario y empresas</span></li>
-                <li class="list-group-item hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de contraseñas. Validador de seguridad de contraseña" data-placement="right"><i class="fa fa-angle-right"></i> <span>Generador de contraseñas</span></li>
-                <li class="list-group-item hand" id="menu-otrosdc" data-role="menu" data-menu-id="otrosdc" data-toggle="tooltip" title="Generador Pasaporte, Seguridad social" data-placement="right"><i class="fa fa-angle-right"></i> <span>Pasaporte y Seguridad social</span></li>
-                <li class="list-group-item hand" id="menu-crono" data-role="menu" data-menu-id="crono" data-toggle="tooltip" title="Cronómetro online" data-placement="right"><i class="fa fa-angle-right"></i> <span>Cronómetro online</span> <i id="stopwatch" class="fa fa-stopwatch"></i></li>
-                <li class="list-group-item hand" id="menu-europeo" data-role="menu" data-menu-id="europeo" data-toggle="tooltip" title="Generador DNI Europeos" data-placement="right"><i class="fa fa-angle-right"></i> <span>NIF Europeos</span></li>
-                <li class="list-group-item hand" id="menu-vehicle" data-role="menu" data-menu-id="vehicle" data-toggle="tooltip" title="Generador Vehículos" data-placement="right"><i class="fa fa-angle-right"></i> <span>Vehículos</span> <span class="badge badge-warning">Nuevo</span></li>
-                <li class="list-group-item hand" id="menu-allin1" data-role="menu" data-menu-id="allin1" data-toggle="tooltip" title="Generador Todo en 1" data-placement="right"><i class="fa fa-angle-right"></i> <span>Todo en 1</span></li>
-                <li class="list-group-item hand" id="menu-masivo" data-role="menu" data-menu-id="masivo" data-toggle="tooltip" title="Generador masivo" data-placement="right"><i class="fa fa-angle-right"></i> <span>En masa</span> <span class="badge badge-warning">Nuevo</span></li>
-            </ul>
-            <hr>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="input-group">
-                      <div class="input-group-prepend">
-                        <span data-role="theme" class="input-group-text bg-info coloranimation">&nbsp;&nbsp;</span>
-                      </div>
-                      <button class="btn btn-dark" id="theme_btn" title="Activar/Desactivar colores" data-toggle="tooltip">Colores activados</button>
-                    </div>
-                </div>
-            </div>
-            <br>
-            <div class="row">
-                <div class="col-md-12">
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                        <input type="hidden" name="cmd" value="_donations" />
-                        <input type="hidden" name="business" value="HEK5NLG3UDNV6" />
-                        <input type="hidden" name="currency_code" value="EUR" />
-                        <input type="image" src="https://www.paypalobjects.com/es_ES/ES/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-                        <img alt="" border="0" src="https://www.paypal.com/es_ES/i/scr/pixel.gif" width="1" height="1" />
-                    </form>
-                </div>
-            </div>
-        </div>-->
         <div class="col-md-12">
             <div id="spinner" class="text-center">
                 <span style="color:#17a2b8">
@@ -335,9 +305,12 @@
                      style="display:block"
                      data-ad-client="ca-pub-7556109134559449"
                      data-ad-slot="6876374788"
-                     data-ad-format="auto"></ins>
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
                 <script>
-                    (adsbygoogle = window.adsbygoogle || []).push({});
+                    window.onload = function() {
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                    }
                 </script>
             </div>
         </div>
@@ -345,12 +318,12 @@
 </footer>
 
 <!-- LIB -->
-<script src="js/build/lib.min.js"></script>
+<script src="js/build/lib.min.8c35b510d4957f0d.js"></script>
 <script src="js/lib/bootstrap/4/js/bootstrap.min.js"></script>
 
 <!--MENU JS-->
-<script src="js/build/config.min.js"></script>
-<script src="js/build/menu.min.js"></script>
+<script src="js/build/config.min.072204fefac7ddcb.js"></script>
+<script src="js/build/menu.min.7a756ce24479b06f.js"></script>
 
 <!-- YOTPO REVIEWS -->
 <script type="text/javascript">
