@@ -25,7 +25,16 @@ var messages=["COPIADO!"];
 //     'W': 'Establecimientos permanentes de entidades no residentes en España'
 // };
 
+
+
 $(document).ready(function() {
+
+	var clean = function() {
+		$('#valida_error').text('');
+		$('#valida_res').text('');
+		$('#valida_res').removeClass('text-success');
+		$('#valida_res').removeClass('text-danger');
+	};
 
 	var nif_historic = [],
 		nie_historic = [],
@@ -213,12 +222,7 @@ $(document).ready(function() {
 		var escape = function(msg) {
 			$('#valida_error').text(msg || '* Formato inválido');
 		};
-		var clean = function() {
-			$('#valida_error').text('');
-			$('#valida_res').text('');
-			$('#valida_res').removeClass('text-success');
-			$('#valida_res').removeClass('text-danger');
-		};
+
 		clean();
 		var string = $('#valida').val();
 		if (string.length == 9) {
@@ -242,7 +246,9 @@ $(document).ready(function() {
 		}
 	});
 
-
+	$('#valida').change(function () {
+		clean();
+	});
 
 	$('#valida').keypress(function(e) {
 		if (e.which === 13) { // 13 is enter
