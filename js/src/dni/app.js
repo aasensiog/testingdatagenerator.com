@@ -231,7 +231,7 @@ $(document).ready(function() {
 			var control_cif = calcula_control_cif(string.substr(0, string.length - 1));
 			var control = control_nifnie || control_cif;
 				if (control) {
-					if (control.toString() === control_previo.toString()) {
+					if (control.toString().toUpperCase() === control_previo.toString().toUpperCase()) {
 						$('#valida_res').text('Válido!');
 						$('#valida_res').addClass('text-success');
 					} else {

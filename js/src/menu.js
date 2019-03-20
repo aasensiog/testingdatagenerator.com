@@ -114,10 +114,6 @@ var run = function(item) {
     ga('send', 'pageview', item);
 
     $('#spinner').hide();
-
-    $('.upper').keyup(function() {
-        $(this).val($(this).val().toUpperCase());
-    });
 };
 
 var change_theme = function() {
