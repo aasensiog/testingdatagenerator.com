@@ -15,3 +15,11 @@ grunt upload
 
 // UGLIFY
 grunt uglify
+
+// CSSSMIN
+grunt cssmin
+
+// TEST PRE
+grunt pre
+
+https://thispersondoesnotexist.com/image

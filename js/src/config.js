@@ -10,7 +10,7 @@ var _titles = {
     'password': 'Contraseñas',
     'otrosdc': 'Pasaporte y Seguridad social',
     'crono': 'Cronómetro online',
-    'europeo': 'DNI europeos',
+    'europeo': 'NIFs europeo',
     'vehicle': 'Vehículos',
     'allin1': 'Todo en 1! (para los más rápidos)',
     'masivo': 'Generador en masa'

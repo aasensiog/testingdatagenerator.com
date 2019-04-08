@@ -25,7 +25,16 @@ var messages=["COPIADO!"];
 //     'W': 'Establecimientos permanentes de entidades no residentes en España'
 // };
 
+
+
 $(document).ready(function() {
+
+	var clean = function() {
+		$('#valida_error').text('');
+		$('#valida_res').text('');
+		$('#valida_res').removeClass('text-success');
+		$('#valida_res').removeClass('text-danger');
+	};
 
 	var nif_historic = [],
 		nie_historic = [],
@@ -161,45 +170,21 @@ $(document).ready(function() {
 		var escape = function() {
 			$('#cifra_control_error').text('* Formato inválido');
 		};
-		var string = $('#cifra_control').val(),
-			numero = null;
+		var string = $('#cifra_control').val();
 		if (string.length == 8) {
 			try {
-				var primer_digito = string.substr(0, 1);
-				if ("XYZ".indexOf(primer_digito) !== -1) {
-					//NIE
-					var index = "XYZ".indexOf(primer_digito);
-					numero = pad(parseInt(index.toString() + string.substr(1, string.length - 1), 10), 8);
-					if (!isNaN(numero)) {
-						$('#cifra_control').val(string + calcula_letra(numero));
-					} else {
-						escape();
-					}
-				} else if("KLM".indexOf(primer_digito) !== -1) {
-					//Otros NIF
-					// $('#cifra_control').val(string + calcula_control_otros_nif(string));
-
-					//Otros NIF
-					var numero = pad(parseInt(0 + string.substr(1, string.length - 1), 10), 8);
-					$('#cifra_control').val(string + calcula_letra(numero));
+				var control = calcula_control_nifnie(string);
+				if (!control) {
+					escape()
 				} else {
-					//NIF
-					numero = parseInt(string, 10);
-					if (!isNaN(numero)) {
-						$('#cifra_control').val(string + calcula_letra(numero));
-					} else {
-						escape();
-					}
+					$('#cifra_control').val(string + control);
 				}
-
 			} catch (e) {
 				escape();
 			}
-
 		} else {
 			escape();
 		}
-
 	});
 
 	$('#cifra_control_cif_btn').click(function() {
@@ -230,6 +215,44 @@ $(document).ready(function() {
 	$('#cifra_control_cif').keypress(function(e) {
 		if (e.which === 13) { // 13 is enter
 		  $('#cifra_control_cif_btn').click();
+		}
+	});
+
+	$('#valida_btn').click(function() {
+		var escape = function(msg) {
+			$('#valida_error').text(msg || '* Formato inválido');
+		};
+
+		clean();
+		var string = $('#valida').val();
+		if (string.length == 9) {
+			var control_previo = string.substr(string.length - 1, string.length);
+			var control_nifnie = calcula_control_nifnie(string);
+			var control_cif = calcula_control_cif(string.substr(0, string.length - 1));
+			var control = control_nifnie || control_cif;
+				if (control) {
+					if (control.toString().toUpperCase() === control_previo.toString().toUpperCase()) {
+						$('#valida_res').text('Válido!');
+						$('#valida_res').addClass('text-success');
+					} else {
+						$('#valida_res').text('No válido');
+						$('#valida_res').addClass('text-danger');
+					}
+				} else {
+					escape('No se ha podido calcular');
+				}
+		} else {
+			escape(null);
+		}
+	});
+
+	$('#valida').change(function () {
+		clean();
+	});
+
+	$('#valida').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#valida_btn').click();
 		}
 	});
 

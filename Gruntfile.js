@@ -7,8 +7,7 @@ module.exports = function (grunt) {
         uglify: {
             options: {
                 compress: true,
-                mangle: true,
-                banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - ' + '<%= grunt.template.today("yyyy-mm-dd") %> */'
+                mangle: true
 
             },
             own: {
@@ -92,6 +91,11 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-cache-bust');
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload', ['uglify', 'cssmin', 'cacheBust', 'ftp-deploy']);
+
+    grunt.loadNpmTasks('grunt-contrib-uglify');
+    grunt.loadNpmTasks('grunt-contrib-cssmin');
+    grunt.loadNpmTasks('grunt-cache-bust');
+    grunt.registerTask('pre', ['uglify', 'cssmin', 'cacheBust']);
 
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload_light', ['ftp-deploy']);

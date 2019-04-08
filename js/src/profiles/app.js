@@ -1433,14 +1433,6 @@ function genera_numero_via() {
 	return numero;
 }
 
-function genera_tarjeta_fecha() {
-	return '' + random_value_from_array(meses) + '/' + random_value_from_array(anyos_tarjeta)
-}
-
-function genera_tarjeta_cvc() {
-	return pad(Math.floor((Math.random() * 1000)).toString(), 3);
-}
-
 function genera_razon_social() {
     var sufix = (Math.floor((Math.random() * 100)) % 2 == 0)? 'SA' : 'SL';
 	return random_value_from_array(nombres_empresa) + ' ' + sufix;
