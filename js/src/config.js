@@ -2,6 +2,7 @@
  * Created by aasensio on 16/8/18.
  */
 var _titles = {
+    'home': 'Generador de DNI',
     'dni': 'NIF, NIE, CIF',
     'iban': 'IBAN, CCC, Tarjetas de crédito',
     'qr': 'Códigos de barras y QR',
@@ -17,6 +18,10 @@ var _titles = {
 };
 
 var dependencies = {
+    home: {
+        deps: null,
+        run: ['js/build/home/app.min.js']
+    },
     dni: {
         deps: ['js/build/dni/dni.min.js'],
         run: ['js/build/dni/app.min.js']

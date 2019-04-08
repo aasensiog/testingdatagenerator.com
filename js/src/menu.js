@@ -2,11 +2,11 @@
  * Created by aasensio on 19/4/18.
  */
 
-var default_item = '#dni';
+var default_item = '#home';
 
 var loaded = {};
 
-var storage_available = (typeof(Storage) !== "undefined");
+// var storage_available = (typeof(Storage) !== "undefined");
 
 var v = function() {
     return '?' + (Math.random() * 100000).toString();
@@ -21,36 +21,38 @@ $(document).ready(function() {
         run($(this).data('menu-id'));
     });
 
-    $('#theme_btn').click(function() {
-        change_theme();
-    });
+    // $('#theme_btn').click(function() {
+    //     change_theme();
+    // });
 
-    if (storage_available) {
-        var theme = sessionStorage.getItem("THEME");
-        if (theme) {
-            if (theme == 'ON') { //colors activated
-                //pass
-            } else { //colors desactivated
-                change_theme();
-            }
-        }
-
-        // var alert_dismissed = sessionStorage.getItem("ALERT");
-        // if (alert_dismissed != 'DISMISSED') {
-        //     $("#container-alert").load("templates/alert.html", function () {
-        //         $('#alert-text').html(
-        //             'Hemos detectado un problema con la carga dinámica en Chrome que obligaba a refrescar la página. ' +
-        //             'Creemos que el problema está resuelto. Perdonad las molestias y muchas gracias a los que nos habéis avisado');
-        //         $('#alert').alert();
-        //     });
-        // }
-    }
+    // if (storage_available) {
+    //     var theme = sessionStorage.getItem("THEME");
+    //     if (theme) {
+    //         if (theme == 'ON') { //colors activated
+    //             //pass
+    //         } else { //colors desactivated
+    //             change_theme();
+    //         }
+    //     }
+    //
+    //     // var alert_dismissed = sessionStorage.getItem("ALERT");
+    //     // if (alert_dismissed != 'DISMISSED') {
+    //     //     $("#container-alert").load("templates/alert.html", function () {
+    //     //         $('#alert-text').html(
+    //     //             'Hemos detectado un problema con la carga dinámica en Chrome que obligaba a refrescar la página. ' +
+    //     //             'Creemos que el problema está resuelto. Perdonad las molestias y muchas gracias a los que nos habéis avisado');
+    //     //         $('#alert').alert();
+    //     //     });
+    //     // }
+    // }
 
     setTimeout(function() {
         if (!loaded[hash]) {
             run(hash);
         }
     }, 500);
+
+    reload_tooltips();
 
     // $('#alert').on('closed.bs.alert', function () {
     //     if (storage_available) {
@@ -81,15 +83,14 @@ var run = function(item) {
     $('[data-role=menu]').each(function() {
         menu_items.push($(this).data('menu-id'));
     });
-
+    
     if (!loaded[item]) {
 
         $("#container-" + item).load("templates/" + item + ".html", function () {
 
             if (dependencies[item].deps) {
                 getScripts(dependencies[item].deps, function () {
-                    getScripts(dependencies[item].run, function () {
-                    });
+                    getScripts(dependencies[item].run, function () {});
                 });
             } else {
                 getScripts(dependencies[item].run, function () {});
@@ -116,26 +117,26 @@ var run = function(item) {
     $('#spinner').hide();
 };
 
-var change_theme = function() {
-    var classname = 'coloranimation',
-        $theme_btn = $('#theme_btn');
-
-    $("[data-role=theme]").each(function() {
-        if ($(this).hasClass(classname)) {
-            $(this).removeClass(classname);
-            $theme_btn.html('Colores desactivados');
-            if (storage_available) {
-                sessionStorage.setItem("THEME", 'OFF')
-            }
-        } else {
-            $(this).addClass(classname);
-            $theme_btn.html('Colores activados');
-            if (storage_available) {
-                sessionStorage.setItem("THEME", 'ON')
-            }
-        }
-    });
-};
+// var change_theme = function() {
+//     var classname = 'coloranimation',
+//         $theme_btn = $('#theme_btn');
+//
+//     $("[data-role=theme]").each(function() {
+//         if ($(this).hasClass(classname)) {
+//             $(this).removeClass(classname);
+//             $theme_btn.html('Colores desactivados');
+//             if (storage_available) {
+//                 sessionStorage.setItem("THEME", 'OFF')
+//             }
+//         } else {
+//             $(this).addClass(classname);
+//             $theme_btn.html('Colores activados');
+//             if (storage_available) {
+//                 sessionStorage.setItem("THEME", 'ON')
+//             }
+//         }
+//     });
+// };
 
 // #################### COMMON ########################
 
