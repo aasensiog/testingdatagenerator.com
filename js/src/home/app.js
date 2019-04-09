@@ -1,4 +1,4 @@
-var random_classes = ['bg-primary', 'bg-secondary', 'bg-info', 'bg-warning', 'bg-danger', 'bg-success', 'bg-dark'];
+var random_classes = ['border-info'/*, 'border-primary', 'border-secondary', 'border-warning', 'border-danger', 'border-success', 'border-dark'*/];
 
 $(document).ready(function() {
 
@@ -13,4 +13,11 @@ $(document).ready(function() {
 		});
 		$(this).addClass(random_value_from_array(random_classes));
 	});
+
+	$('.card_home').hover(
+		function() {
+			$(this).addClass('bg-info').addClass('text-white').removeClass('text-black-50');
+		}, function() {
+			$(this).removeClass('bg-info').removeClass('text-white').addClass('text-black-50');
+		});
 });

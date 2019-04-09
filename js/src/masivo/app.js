@@ -13,6 +13,8 @@ var mapa = {
 	'tarjeta': genera_tarjeta
 };
 
+var max_quantity = 50;
+
 $(document).ready(function() {
 
 	$('#result_div').hide();
@@ -26,7 +28,7 @@ $(document).ready(function() {
 
 		if (doc && quantity) {
 			if (mapa[doc]) {
-				for (i = 0; i < Math.min(quantity, 25); i++) {
+				for (i = 0; i < Math.min(quantity, max_quantity); i++) {
 					result.push(mapa[doc]());
 				}
 			} else {
