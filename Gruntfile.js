@@ -71,7 +71,7 @@ module.exports = function (grunt) {
                 },
                 src: '.',
                 dest: 'www/dni/',
-                exclusions: ['./js/src', './css/src', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
+                exclusions: ['./js/src', './css/src', '.img/profiles', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
                 forceVerbose: true
             }
         }

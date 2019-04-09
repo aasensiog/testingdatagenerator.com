@@ -2,7 +2,7 @@
  * Created by aasensio on 19/4/18.
  */
 
-var default_item = '#home';
+var default_item = '#dni';
 
 var loaded = {};
 
