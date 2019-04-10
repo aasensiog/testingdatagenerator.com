@@ -2,7 +2,7 @@
 
 body {
     /*font-family: 'Anonymous Pro', monospace;*/
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Quicksand', monospace, sans-serif;
     /*background: #f4f4f8 url(../../img/99.jpg) no-repeat fixed center center;*/
     /*-webkit-background-size: cover;*/
     /*-moz-background-size: cover;*/
@@ -422,7 +422,8 @@ section {
     opacity: 0;
     background: #e6e6ea;
     pointer-events: none;
-    transition: opacity .4s
+    transition: opacity .4s;
+    z-index: 9999999;
 }
 
 .copied div {
@@ -442,7 +443,8 @@ section {
     -khtml-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
-    user-select: none
+    user-select: none;
+    z-index: 9999999;
 }
 
  /* The snackbar - position it at the bottom and in the middle of the screen */
@@ -459,6 +461,7 @@ section {
     z-index: 2000 !important; /* Add a z-index if needed */
     left: 50%; /* Center the snackbar */
     bottom: 30px; /* 30px from the bottom */
+    z-index: 9999999;
 }
 
 /* Show the snackbar when clicking on a button (class added with JavaScript) */

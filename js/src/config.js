@@ -14,7 +14,8 @@ var _titles = {
     'europeo': 'NIFs europeo',
     'vehicle': 'Vehículos',
     'allin1': 'Todo en 1! (para los más rápidos)',
-    'masivo': 'Generador en masa'
+    'masivo': 'Generador en masa',
+    'count': 'Contar caracteres'
 };
 
 var dependencies = {
@@ -115,5 +116,9 @@ var dependencies = {
             'js/build/iban/bancos.min.js'
         ],
         run: ['js/build/masivo/app.min.js']
+    },
+    count: {
+        deps: null,
+        run: ['js/build/count/app.min.js']
     }
 };
