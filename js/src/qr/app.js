@@ -24,11 +24,11 @@ $(document).ready(function() {
     });
 
     $('#download_qr').click(function() {
-        downloadCanvas('qrcode')
+        downloadCanvas('#qrcode')
     });
 
     $('#qr_container').click(function() {
-        downloadCanvas('qrcode');
+        downloadCanvas('#qrcode');
     });
 
     render_qr();
@@ -99,7 +99,7 @@ $(document).ready(function() {
         render_barcode();
     });
 
-    $('#barcode_output').click(function() {
+    $('#barcode_container').click(function() {
         downloadCanvas('#barcode_container');
     });
 
@@ -158,16 +158,39 @@ function render_qr() {
     });
 }
 
+
+function download(canvas, filename) {
+  /// create an "off-screen" anchor tag
+  var lnk = document.createElement('a'), e;
+
+  /// the key here is to set the download attribute of the a tag
+  lnk.download = filename;
+
+  /// convert canvas content to data-uri for link. When download
+  /// attribute is set the content pointed to by link will be
+  /// pushed as "download" in HTML5 capable browsers
+  lnk.href = canvas.toDataURL("image/png;base64");
+
+  /// create a "fake" click-event to trigger the download
+  if (document.createEvent) {
+    e = document.createEvent("MouseEvents");
+    e.initMouseEvent("click", true, true, window,
+                     0, 0, 0, 0, 0, false, false, false,
+                     false, 0, null);
+
+    lnk.dispatchEvent(e);
+  } else if (lnk.fireEvent) {
+    lnk.fireEvent("onclick");
+  }
+}
+
 function downloadCanvas(canvas_selector) {
     var element = $(canvas_selector)[0].firstElementChild;
-    html2canvas(element).then(function(canvas) {
-        // Export the canvas to its data URI representation
-        var base64image = canvas.toDataURL("image/png");
-
-        // Open the image in a new window
-        window.open(base64image , "_blank");
-    });
+    download(element, 'myimage.png');
 }
+
+
+
 
 var render_barcode = function() {
     var modo = $('[name=gridRadios]:checked').val();

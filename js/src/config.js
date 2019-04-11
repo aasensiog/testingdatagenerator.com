@@ -43,6 +43,7 @@ var dependencies = {
             'js/lib/JsBarcode.all.min.js'
         ],
         run: ['js/build/qr/app.min.js']
+        // run: ['js/src/qr/app.js']
     },
     lorem: {
         deps: ['js/build/lorem/lorem.min.js'],
