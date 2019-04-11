@@ -13,7 +13,7 @@ var mapa = {
 	'tarjeta': genera_tarjeta
 };
 
-var max_quantity = 50;
+var max_quantity = 100;
 
 $(document).ready(function() {
 
