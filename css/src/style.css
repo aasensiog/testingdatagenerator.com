@@ -48,7 +48,7 @@ section {
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 0px 0px 0 rgba(0, 0, 0, 0.19);
 }
 .advertisement {
-    background-color: rgba(230,230,234,0.6);
+    background-color: #f1f2f6;
     padding: 1rem;
 }
 

@@ -388,40 +388,52 @@ var bancos = [
 '8835',
 '9000'
 ];
+
 var principales_espanya = [
     {
         codigo: '2100',
-        nombre: 'Caixabank'
+        nombre: 'Caixabank',
+        bic: 'CAIX'
     },{
         codigo: '0182',
-        nombre: 'BBVA'
+        nombre: 'BBVA',
+        bic: 'BBVA'
     },{
         codigo: '0081',
-        nombre: 'Banc Sabadell'
+        nombre: 'Banc Sabadell',
+        bic: 'BSAB'
     },{
         codigo: '0049',
-        nombre: 'Banco Santander'
+        nombre: 'Banco Santander',
+        bic: 'BSAB'
     },{
         codigo: '2038',
-        nombre: 'Bankia'
+        nombre: 'Bankia',
+        bic: 'CAHM'
     },{
         codigo: '0128',
-        nombre: 'Bankinter'
+        nombre: 'Bankinter',
+        bic: 'BKBK'
     },{
         codigo: '2103',
-        nombre: 'Unicaja'
+        nombre: 'Unicaja',
+        bic: 'UCJA'
     },{
         codigo: '2085',
-        nombre: 'Ibercaja'
+        nombre: 'Ibercaja',
+        bic: 'CAZR'
     },{
         codigo: '2095',
-        nombre: 'Kutxabank'
+        nombre: 'Kutxabank',
+        bic: 'BASK'
     },{
         codigo: '2080',
-        nombre: 'Abanca'
+        nombre: 'Abanca',
+        bic: 'CAGL'
     },{
         codigo: '2048',
-        nombre: 'Liberbank'
+        nombre: 'Liberbank',
+        bic: 'CECA'
     }
 ];
 principales_espanya.sort(function(a, b){
@@ -431,4 +443,9 @@ principales_espanya.sort(function(a, b){
     if (nameA > nameB)
         return 1;
     return 0; //default return value (no sorting)
+});
+
+var principales_espanya_dict = {};
+$.each(principales_espanya, function (i, item) {
+   principales_espanya_dict[item.codigo] = item;
 });

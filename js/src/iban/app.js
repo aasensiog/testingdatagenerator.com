@@ -82,14 +82,15 @@ $(document).ready(function () {
         var list_id = '#codigos_bancarios_espanya';
         $(list_id).html('');
         $(list_id).append(
-            '<tr>' + '<th>Entidad</th>' + '<th>CCC</th>' + '<th>CCC separador</th>' + '<th>IBAN</th>' + '<th>IBAN separador</th></tr>'
+            '<tr><th>Entidad</th><th>CCC</th><th>CCC separador</th><th>IBAN</th><th>IBAN separador</th><th>SWIFT/BIC <i class="fas fa-certificate text-warning"></i></th></tr>'
         );
         $.each(principales_espanya.sort(), function (i, elem) {
             var val = elem.codigo,
                 ccc = genera_ccc_banco(elem.codigo),
                 ccc_sep = IBAN.formatear(ccc, '-'),
                 iban = IBAN.convertir(ccc).split(' ').join(''),
-                iban_sep = IBAN.convertir(ccc);
+                iban_sep = IBAN.convertir(ccc),
+                bic = principales_espanya_dict[ccc.substr(0,4)].bic + 'ES' + random_value_from_array(['BB', 'MM', 'M1', '2M', '2B']) + numero_aleatorio_digitos(3);
             $(list_id).append(
                 '<tr>' +
                 '<td>' + elem.nombre + '</td>' +
@@ -113,6 +114,11 @@ $(document).ready(function () {
                 '<span id="li_' + val + '_iban_con">' + iban_sep + '</span>' +
                 '</span>' +
                 '</td>' +
+                '<td>' +
+                '<span class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_' + val + '_bic" data-toggle="tooltip">' +
+                '<span id="li_' + val + '_bic">' + bic + '</span>' +
+                '</span>' +
+                '</td>' +
                 '</tr>'
             );
             reload_tooltips();
@@ -130,6 +136,7 @@ $(document).ready(function () {
     $('#ccc').click();
     $('#iban').click();
     $('#tarjeta').click();
+    $('#mix_ccc').click();
     $('#mas_bancos').click();
 
 

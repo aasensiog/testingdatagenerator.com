@@ -111,7 +111,7 @@ var run = function(item) {
     $('#menu-' + item).addClass('nav-item-nav-active');
     $('[data-role=titulo]').html(_titles[item]);
     $('#title').html(_titles[item]);
-
+    $(document).scrollTop(0);
     ga('send', 'pageview', item);
 
     $('#spinner').hide();
@@ -179,4 +179,8 @@ var numeroAleatorio = function(min, max) {
 
 var random_value_from_array = function(array) {
     return array[Math.floor(Math.random() * array.length)];
+};
+
+var numero_aleatorio_digitos = function(digitos) {
+    return pad(Math.floor((Math.random() * Math.pow(10, digitos))).toString(), digitos)
 };

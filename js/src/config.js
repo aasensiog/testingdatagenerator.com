@@ -33,7 +33,7 @@ var dependencies = {
             'js/build/iban/gen_iban.min.js',
             'js/build/iban/bancos.min.js'
         ],
-        run: ['js/build/iban/app.min.js']
+        run: ['js/src/iban/app.js']
     },
     qr: {
         deps: [
