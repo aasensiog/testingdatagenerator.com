@@ -1,7 +1,17 @@
+var ALPHABET_PERMITTED = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
 $(document).ready(function() {
     
     var ssn_historic = [],
-        pasaporte_historic = [];
+        pasaporte_historic = [],
+		lei_historic = [];
+
+	var clean_lei = function() {
+		$('#valida_lei_error').text('');
+		$('#valida_lei_res').text('');
+		$('#valida_lei_res').removeClass('text-success');
+		$('#valida_lei_res').removeClass('text-danger');
+	};
 
 	var draw_historic = function(list_id, array) {
 		$(list_id).html('');
@@ -88,24 +98,70 @@ $(document).ready(function() {
 		download('lista_pasaportes.txt', texto);
 	});
 
-	$('#cifra_control_ssn_btn').click(function() {
-		$('#cifra_control_ssn_error').text('');
-		var escape = function(msg) {
-			$('#cifra_control_ssn_error').text(msg||'* Formato inválido');
-		};
-		var string = $('#cifra_control_ssn').val(),
-			numero = parseInt(string, 10);
-		if (isNaN(numero)) {
-			return escape('Valor no numérico');
+    $('#lei').click(function() {
+		$('#clean_historic_lei').show();
+		$('#download_lei').show();
+		var generado_aleatorio = '';
+		for (i=0; i<12; i++) {
+			generado_aleatorio+=random_value_from_array(ALPHABET_PERMITTED);
 		}
-		if (string.length != 10) {
-			return escape('Longitud incorrecta');
-		} else {
-			try {
-				$('#cifra_control_ssn').val(string + calcula_dc_seguridad_social(string));
-			} catch(e) {
-				return escape();
+		var lei = generate_lei('959800'+generado_aleatorio);
+		$('#result_lei').html(lei);
+		lei_historic.push(lei);
+		draw_historic('#historial_lei', lei_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'lei',
+			eventValue: 1
+		});
+
+	});
+
+    $('#lei').click();
+
+    $('#clean_historic_lei').click(function() {
+		lei_historic = [];
+		draw_historic('#historial_lei', lei_historic);
+		$(this).hide();
+		$('#download_lei').hide();
+	});
+
+	$('#download_lei').click(function() {
+		var texto = lei_historic.join("\r\n");
+		download('lista_leis.txt', texto);
+	});
+
+	
+	$('#valida_lei_btn').click(function() {
+		var escape = function(msg) {
+			$('#valida_lei_error').text(msg || '* Formato inválido');
+		};
+
+		clean_lei();
+		var string = $('#valida_lei').val();
+		if (string.length == 20) {
+			var res = validate_lei(string);
+			if (res) {
+					$('#valida_lei_res').text('Válido!');
+					$('#valida_lei_res').addClass('text-success');
+			} else {
+					$('#valida_lei_res').text('No válido');
+					$('#valida_lei_res').addClass('text-danger');
 			}
+		} else {
+			escape(null);
+		}
+	});
+
+	$('#valida_lei').change(function () {
+		clean_lei();
+	});
+
+	$('#valida_lei').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#valida_lei_btn').click();
 		}
 	});
 

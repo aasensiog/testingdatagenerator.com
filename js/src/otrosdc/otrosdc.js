@@ -43,3 +43,4 @@ var genera_numero_pasaporte = function () {
     var pasaporte = L + pad(N.toString(), 6) + abc.charAt(Math.floor(Math.random() * 26));
     return pasaporte;
 };
+

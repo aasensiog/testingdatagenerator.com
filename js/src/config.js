@@ -9,7 +9,7 @@ var _titles = {
     'lorem': 'Textos Lorem Ipsum',
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas',
-    'otrosdc': 'Pasaporte y Seguridad social',
+    'otrosdc': 'Pasaporte, Código LEI y Seguridad social',
     'crono': 'Cronómetro online',
     'europeo': 'NIFs europeo',
     'vehicle': 'Vehículos',
@@ -33,7 +33,7 @@ var dependencies = {
             'js/build/iban/gen_iban.min.js',
             'js/build/iban/bancos.min.js'
         ],
-        run: ['js/src/iban/app.js']
+        run: ['js/build/iban/app.min.js']
     },
     qr: {
         deps: [
@@ -43,7 +43,6 @@ var dependencies = {
             'js/lib/JsBarcode.all.min.js'
         ],
         run: ['js/build/qr/app.min.js']
-        // run: ['js/src/qr/app.js']
     },
     lorem: {
         deps: ['js/build/lorem/lorem.min.js'],
@@ -72,6 +71,8 @@ var dependencies = {
     otrosdc: {
         deps: [
             'js/build/profiles/provincias.min.js',
+            'js/lib/iso-7064.js',
+            'js/build/otrosdc/lei.min.js',
             'js/build/otrosdc/otrosdc.min.js'
         ],
         run: ['js/build/otrosdc/app.min.js']
