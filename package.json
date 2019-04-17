@@ -4,6 +4,7 @@
   "devDependencies": {
     "grunt": "^1.0.3",
     "grunt-cache-bust": "^1.7.0",
+    "grunt-contrib-clean": "^2.0.0",
     "grunt-contrib-cssmin": "^2.2.1",
     "grunt-contrib-jshint": "^1.1.0",
     "grunt-contrib-nodeunit": "^2.0.0",

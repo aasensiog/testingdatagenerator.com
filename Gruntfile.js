@@ -71,10 +71,11 @@ module.exports = function (grunt) {
                 },
                 src: '.',
                 dest: 'www/dni/',
-                exclusions: ['./js/src', '.favicon', './css/src', '.img/profiles', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
+                exclusions: ['./js/src', 'favicon', './css/src', 'img/profiles', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
                 forceVerbose: true
             }
-        }
+        },
+        clean: ['css/build', 'js/build']
     });
 
     grunt.loadNpmTasks('grunt-contrib-uglify');
@@ -95,8 +96,12 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-contrib-cssmin');
     grunt.loadNpmTasks('grunt-cache-bust');
-    grunt.registerTask('pre', ['uglify', 'cssmin', 'cacheBust']);
+    grunt.loadNpmTasks('grunt-contrib-clean');
+    grunt.registerTask('pre', ['clean', 'uglify', 'cssmin', 'cacheBust']);
 
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload_light', ['ftp-deploy']);
+
+    grunt.loadNpmTasks('grunt-contrib-clean');
+    grunt.registerTask('limpiar', ['clean']);
 };
