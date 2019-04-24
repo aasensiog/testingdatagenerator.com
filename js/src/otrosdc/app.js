@@ -66,6 +66,27 @@ $(document).ready(function() {
 		download('lista_ssns.txt', texto);
 	});
 
+	$('#cifra_control_ssn_btn').click(function() {
+		$('#cifra_control_ssn_error').text('');
+		var escape = function(msg) {
+			$('#cifra_control_ssn_error').text(msg||'* Formato inválido');
+		};
+		var string = $('#cifra_control_ssn').val(),
+			numero = parseInt(string, 10);
+		if (isNaN(numero)) {
+			return escape('Valor no numérico');
+		}
+		if (string.length != 10) {
+			return escape('Longitud incorrecta');
+		} else {
+			try {
+				$('#cifra_control_ssn').val(string + calcula_dc_seguridad_social(string));
+			} catch(e) {
+				return escape();
+			}
+		}
+	});
+
     // PASAPORTE
     $('#pasaporte').click(function() {
 		$('#clean_historic_pasaporte').show();
