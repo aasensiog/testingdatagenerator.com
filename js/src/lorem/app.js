@@ -42,7 +42,7 @@ $(document).ready(function() {
 
 	new Clipboard('.copy_html', {
 		text: function(trigger) {
-			return $(trigger.getAttribute('data-clipboard-target')).html();
+			return $(trigger.getAttribute('data-clipboard-target')).html().replace(/<p>/g, '').replace(/<\/p>/g, '\n\n');
 		}
 	});
 

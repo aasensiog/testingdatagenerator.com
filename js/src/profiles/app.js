@@ -1258,6 +1258,32 @@ var nombres_chico = [
 	],
 	logo_empresa = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
+function ucFirstAllWords( str )
+{
+    var pieces = str.split(" ");
+    for ( var i = 0; i < pieces.length; i++ )
+    {
+        var j = pieces[i].charAt(0).toUpperCase();
+        pieces[i] = j + pieces[i].substr(1).toLowerCase();
+    }
+    return pieces.join(" ");
+}
+var redraw_texts = function(style) {
+	if (style == 'upper') {
+		$('.text-style-res').each(function() {
+			$(this).html($(this).html().toUpperCase());
+		});
+	} else if (style == 'lower') {
+		$('.text-style-res').each(function() {
+			$(this).html($(this).html().toLowerCase());
+		});
+	} else {  //Camel Case
+		$('.text-style-res').each(function() {
+			$(this).html(ucFirstAllWords($(this).html().toLowerCase()));
+		});
+	}
+};
+
 $(document).ready(function() {
 
 	// ################### GENERADOR PERFIL ####################
@@ -1341,11 +1367,19 @@ $(document).ready(function() {
         $('#result_profile_actividad').html(actividad);
 
         reload_tooltips();
+		redraw_texts($(".text-style.btn-info").val());
 	};
 
     // #################### GO ########################
 
     nuevo_perfil();
+
+	$(".text-style").click(function(){
+        $(".text-style").removeClass("btn-info");
+        $(this).addClass("btn-info");
+
+        redraw_texts($(".text-style.btn-info").val());
+    });
 
     // #################### COMMON ########################
 

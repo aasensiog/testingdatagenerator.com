@@ -60,6 +60,7 @@ $(document).ready(function() {
 
     $("[data-role=redraw]").change(function() {
         render_barcode();
+        render_barcode();
     });
 
     $(".text-align").click(function(){

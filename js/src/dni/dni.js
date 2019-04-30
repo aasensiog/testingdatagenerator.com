@@ -82,28 +82,11 @@ function calcula_control_cif(cif) {
 		}
 	}
 	suma = suma + suma2;
-	var unidad;
-	if (suma > 10 ) {
-		unidad = String(suma).substr(1, 1);
-	} else {
-		unidad = suma;
-	}
-	unidad = 10 - parseInt(unidad);
+	var unidad = 10 - (suma % 10);
+
 	var primerCaracter = cif.substr(0, 1).toUpperCase();
 	if (primerCaracter.match(/^[FJKNPQRSUVW]$/)) {
 		return String.fromCharCode(64 + unidad).toUpperCase();
-	} else if (primerCaracter.match(/^[XYZ]$/)) {
-		var newcif;
-		if (primerCaracter == "X") {
-			newcif = cif.substr(1);
-		}
-		else if (primerCaracter == "Y") {
-			newcif = "1" + cif.substr(1);
-		}
-		else if (primerCaracter == "Z") {
-			newcif="2" + cif.substr(1);
-		}
-		return calcula_letra(newcif);
 	} else if (primerCaracter.match(/^[ABCDEFGHLM]$/)) {
 		if (unidad == 10) {
 			unidad=0;

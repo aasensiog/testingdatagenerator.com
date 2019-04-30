@@ -173,6 +173,13 @@ $(document).ready(function () {
                 var iban = IBAN.calcular(string);
                 $('#calcula_iban').val(IBAN.formatear(iban));
                 $('#calcula_iban_2').val(iban);
+                ga('send', {
+                    hitType: 'event',
+                    eventCategory: 'click',
+                    eventAction: 'CALCULATE',
+                    eventLabel: 'IBAN',
+                    eventValue: 1
+                });
             } catch (e) {
                 escape();
             }
@@ -192,6 +199,13 @@ $(document).ready(function () {
             $('#calcula_dc_con').val(IBAN.formatear(res));
             $('#calcula_dc_sin').val(res);
             $('#cod_banco').val(IBAN.formatear(res));
+            ga('send', {
+                hitType: 'event',
+                eventCategory: 'click',
+                eventAction: 'CALCULATE',
+                eventLabel: 'CCC',
+                eventValue: 1
+            });
         } else {
             escape();
         }
