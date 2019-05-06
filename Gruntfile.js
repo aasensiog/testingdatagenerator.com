@@ -15,7 +15,7 @@ module.exports = function (grunt) {
                     expand: true,
                     cwd: 'js/src',
                     src: ['**/*.js', '!**/*.min.js'],
-                    dest: 'js/build',
+                    dest: 'dist/js/build',
                     rename: function (dst, src) {
                         // To keep src js files and make new files as *.min.js :
                         return dst + '/' + src.replace('.js', '.min.js');
@@ -26,13 +26,20 @@ module.exports = function (grunt) {
             },
             commonlib: {
                 files: {
-                    'js/build/lib.min.js': [
+                    'dist/js/build/lib.min.js': [
                         'js/lib/clipboard.min.js',
                         'js/lib/cookieconsent.min.js',
                         'js/lib/fontawesome-all.min.js',
                         'js/lib/jquery-3.3.1.min.js',
                         'js/lib/jquery.formatter.min.js',
-                        'js/lib/popper.min.js'
+                        'js/lib/popper.min.js',
+                        'js/lib/bootstrap-slider.min.js',
+                        'js/lib/formatter.min.js',
+                        'js/lib/html2canvas.min.js',
+                        'js/lib/iso-7064.js',
+                        'js/lib/jquery.qrcode.min.js',
+                        'js/lib/JsBarcode.all.min.js',
+                        'js/lib/qrcode.min.js'
                     ]
                 }
             }
@@ -45,7 +52,7 @@ module.exports = function (grunt) {
             },
             target: {
                 files: {
-                    'css/build/css.min.css': ['css/src/*']
+                    'dist/css/build/css.min.css': ['css/src/*']
                 }
             }
         },
@@ -53,13 +60,34 @@ module.exports = function (grunt) {
             taskName: {
                 options: {
                     assets: [
-                        'css/build/css.min.css',
-                        'js/build/lib.min.js',
-                        'js/build/config.min.js',
-                        'js/build/menu.min.js'
+                        'dist/css/build/css.min.css',
+                        'dist/js/build/lib.min.js',
+                        'dist/js/build/config.min.js',
+                        'dist/js/build/menu.min.js'
                     ]
                 },
                 src: ['index.html']
+            }
+        },
+        copy: {
+            main: {
+                files: [
+                    // includes files within path
+                    // {expand: true, src: ['dist '], dest: 'build/js/lib', filter: 'isFile'},
+
+                    // includes files within path and its sub-directories
+                    
+                    {expand: true, cwd: 'css/fonts/', src: '**', dest: 'dist/css/fonts/'},
+                    {expand: true, cwd: 'css/lib/', src: '**', dest: 'dist/css/'},
+                    
+                    {expand: true, cwd: 'js/lib/bootstrap/', src: '**', dest: 'dist/js/bootstrap/'},
+
+                    {expand: true, src: ['favicon/**', 'templates/**'], dest: 'dist/'},
+
+                    // {expand: true, src: ['css/lib/*'], dest: 'dist/css/lib/'},
+                    // {expand: true, src: ['css/fonts/*'], dest: 'dist/css/fonts/'},
+                    {expand: true, src: ['index.html', '404.shtml', 'cookies.html', 'sitemap.xml', 'ads.txt', 'favicon.ico'], dest: 'dist/'}
+                ]
             }
         },
         'ftp-deploy': {
@@ -69,18 +97,19 @@ module.exports = function (grunt) {
                     port: 21,
                     authKey: 'key'
                 },
-                src: '.',
+                src: 'build',
                 dest: 'www/dni/',
-                exclusions: ['./js/src', 'favicon', './css/src', 'img/profiles', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
+                // exclusions: ['./js/src', 'favicon', './css/src', 'img/profiles', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
                 forceVerbose: true
             }
         },
-        clean: ['css/build', 'js/build']
+        clean: ['build', 'dist']
     });
+
 
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.registerTask('uglify', ['uglify']);
-    
+
     grunt.loadNpmTasks('grunt-contrib-cssmin');
     grunt.registerTask('cssmin', ['cssmin']);
 
@@ -93,11 +122,12 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload', ['clean', 'uglify', 'cssmin', 'cacheBust', 'ftp-deploy']);
 
+    grunt.loadNpmTasks('grunt-contrib-clean');
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-contrib-cssmin');
-    grunt.loadNpmTasks('grunt-cache-bust');
-    grunt.loadNpmTasks('grunt-contrib-clean');
-    grunt.registerTask('pre', ['clean', 'uglify', 'cssmin', 'cacheBust']);
+    // grunt.loadNpmTasks('grunt-cache-bust');
+    grunt.loadNpmTasks('grunt-contrib-copy');
+    grunt.registerTask('pre', ['clean', 'uglify', 'cssmin', 'cacheBust', 'copy']);
 
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload_light', ['ftp-deploy']);

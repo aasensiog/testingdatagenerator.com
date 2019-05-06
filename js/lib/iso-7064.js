@@ -10,13 +10,13 @@
  * @param {*} rawValue 
  */
 var iso7064compute = function(rawValue) {
-    const value = stringifyInput(rawValue);
+    val = stringifyInput(rawValue);
 
-    if (!value.match(FORMAT)) {
-        throw new Error('Invalid data format; expecting: \'' + FORMAT + '\', found: \'' + value + '\'');
+    if (!val.match(FORMAT)) {
+        throw new Error('Invalid data format; expecting: \'' + FORMAT + '\', found: \'' + val + '\'');
     }
 
-    return mod97(value);
+    return mod97(val);
 };
 
 /**
@@ -35,10 +35,10 @@ var iso7064computeWithoutCheck = function(rawValue) {
 };
 
 
-const CHARCODE_A = 'A'.charCodeAt(0);
-const CHARCODE_0 = '0'.charCodeAt(0);
+CHARCODE_A = 'A'.charCodeAt(0);
+CHARCODE_0 = '0'.charCodeAt(0);
 
-const FORMAT = /^[0-9A-Z]{1,}$/;
+FORMAT = /^[0-9A-Z]{1,}$/;
 
 function mod97(value) {
     var buffer = 0;

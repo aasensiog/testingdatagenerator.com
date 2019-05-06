@@ -36,12 +36,13 @@ var dependencies = {
         run: ['js/build/iban/app.min.js']
     },
     qr: {
-        deps: [
-            'js/lib/jquery.qrcode.min.js',
-            'js/lib/qrcode.min.js',
-            'js/lib/html2canvas.min.js',
-            'js/lib/JsBarcode.all.min.js'
-        ],
+        // deps: [
+        //     'js/build/lib/jquery.qrcode.min.js',
+        //     'js/build/lib/qrcode.min.js',
+        //     'js/build/lib/html2canvas.min.js',
+        //     'js/build/lib/JsBarcode.all.min.js'
+        // ],
+        deps: null,
         run: ['js/build/qr/app.min.js']
     },
     lorem: {
@@ -71,7 +72,7 @@ var dependencies = {
     otrosdc: {
         deps: [
             'js/build/profiles/provincias.min.js',
-            'js/lib/iso-7064.js',
+            // 'js/build/lib/iso-7064.js',
             'js/build/otrosdc/lei.min.js',
             'js/build/otrosdc/otrosdc.min.js'
         ],
@@ -108,11 +109,11 @@ var dependencies = {
     masivo: {
         deps: [
             'js/build/dni/dni.min.js',
-            
+
             'js/build/vehicle/prefixes.min.js',
             'js/build/vehicle/vin-generator.min.js',
             'js/build/vehicle/vehicle.min.js',
-            
+
             'js/build/iban/iban.min.js',
             'js/build/iban/gen_iban.min.js',
             'js/build/iban/bancos.min.js'
