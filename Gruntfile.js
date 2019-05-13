@@ -97,8 +97,8 @@ module.exports = function (grunt) {
                     port: 21,
                     authKey: 'key'
                 },
-                src: 'build',
-                dest: 'www/dni/',
+                src: 'dist',
+                dest: 'www/dni/dist/',
                 // exclusions: ['./js/src', 'favicon', './css/src', 'img/profiles', 'node_modules', '.ftppass', '.gitignore', '*.txt', '*.json', './ignore', '.git', '.idea', '.DS_Store'],
                 forceVerbose: true
             }
@@ -134,4 +134,14 @@ module.exports = function (grunt) {
 
     grunt.loadNpmTasks('grunt-contrib-clean');
     grunt.registerTask('limpiar', ['clean']);
+
+    grunt.loadNpmTasks('grunt-contrib-clean');
+    grunt.loadNpmTasks('grunt-contrib-uglify');
+    grunt.loadNpmTasks('grunt-contrib-cssmin');
+    // grunt.loadNpmTasks('grunt-cache-bust');
+    grunt.loadNpmTasks('grunt-contrib-copy');
+    grunt.loadNpmTasks('grunt-ftp-deploy');
+    grunt.registerTask('upload', ['clean', 'uglify', 'cssmin', 'copy', 'ftp-deploy']);
+
+
 };
