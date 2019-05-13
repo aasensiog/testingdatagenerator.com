@@ -113,6 +113,35 @@ $(document).ready(function() {
 		download('lista_nifs.txt', texto);
 	});
 
+	// AUSTRIA
+	$('#nif_al').click(function () {
+		$('#clean_historic_nif_al').show();
+		$('#download_nif_al').show();
+		var nif_al = genera_nif_al();
+		$('#result_nif_al').html(nif_al);
+		nif_al_historic.push(nif_al);
+		draw_historic('#historial_nif_al', nif_al_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'NIF_AL',
+			eventValue: 1
+		});
+	});
+	var nif_al_historic = [];
+	$('#nif_al').click();
+	$('#clean_historic_nif_al').click(function() {
+		nif_al_historic = [];
+		draw_historic('#historial_nif_al', nif_al_historic);
+		$(this).hide();
+		$('#download_nif_al').hide();
+	});
+	$('#download_nif_al').click(function() {
+		var texto = nif_al_historic.join("\r\n");
+		download('lista_nifs.txt', texto);
+	});
+
 
 	// #################### COMMON ########################
 

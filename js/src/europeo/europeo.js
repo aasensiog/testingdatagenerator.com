@@ -99,13 +99,10 @@ function calcula_cifra_control_at(nif) {
 	var S = suma + suma2,
         C;
 
-	console.info('S:' + S);
     C = 10 - (S + 4) % 10;
-	console.info('C:' + C);
     if (C==10) {
 		C=0;
 	}
-	console.info('C:' + C);
     return C.toString();
 }
 
@@ -122,3 +119,37 @@ function genera_nif_at() {
 	}
 }
 
+
+function calcula_cifra_control_al(nif) {
+/*
+	S=0
+	FOR I=1 TO 8
+		S=2*((N(I)+S+9)%10+1)%11
+		NEXT I
+
+    C(1)=11-S; si C(1)=10, C(1)=0
+*/
+
+	var s = 0;
+	for (var i=0; i<8; i++) {
+		var a = (parseInt(nif.charAt(i)) + s + 9);
+		var b = (a % 10 + 1);
+		s = 2 * b % 11;
+	}
+	var c = 11 - s;
+	if (c == 10) {
+		c = 0;
+	}
+	return c;
+
+}
+
+function genera_nif_al() {
+	/*
+	N(1-8)+C(1)
+	N(1-8)>0
+	 */
+	var numero = numero_aleatorio_digitos(8);
+	if (numero == 0) return genera_nif_al();
+	return numero + calcula_cifra_control_al(numero)
+}
