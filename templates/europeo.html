@@ -1,4 +1,48 @@
 <div class="card-deck">
+
+    <!-- ALEMANIA -->
+    <div class="card border-info">
+        <div class="card-header">
+            <i class="fa fa-flag"></i> <span class="text-info"><b>ALEMANIA</b></span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-11 col-sm-12">
+                    <span class="albert copy_html hand" data-clipboard-target="#result_nif_de" data-toggle="tooltip" title="Click para copiar">
+                        <span id='result_nif_de'></span>
+                    </span>
+                </div>
+                <a href="#historial_nif_de_collapsible" data-toggle="collapse" class="historial hand">
+                    <span data-toggle="tooltip" title="Mostrar/Esconder historial">
+                        <i class="fas fa-history"></i>
+                    </span>
+                </a>
+            </div>
+
+            <div class="collapse" id="historial_nif_de_collapsible">
+                <br>
+                <p>Historial:</p>
+                <ul id="historial_nif_de" class="col_historic">
+                </ul>
+                <div class="row justify-content-md-center">
+                    <button id="clean_historic_nif_de" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                    <button id="download_nif_de" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                </div>
+            </div>
+            <hr>
+            <button class="btn btn-lg btn-outline-info btn-block pull-right" id='nif_de' data-toggle="tooltip" title="Genera otro">
+                DNI Alemania <i class="fa fa-redo"></i>
+            </button>
+        </div>
+        <div class="card-footer">
+            Formato: <b>NNNNNNNNC</b><i class="fa fa-info collapsador hand float-right"></i>
+            <ul class="list-group">
+                <li class="list-group-item"><b>NNNNNNNN</b>: 8 dígitos</li>
+                <li class="list-group-item"><b>C</b>: 1 dígito de control</li>
+            </ul>
+        </div>
+    </div>
+
      <!-- AUSTRIA -->
     <div class="card border-info">
         <div class="card-header">
@@ -34,14 +78,14 @@
             </button>
         </div>
         <div class="card-footer">
-            <i class="fa fa-info"></i> Formato: <b>UNNNNNNNC</b>
+            Formato: <b>UNNNNNNNC</b><i class="fa fa-info collapsador hand float-right"></i>
             <ul class="list-group">
                 <li class="list-group-item"><b>'U'</b></li>
                 <li class="list-group-item"><b>NNNNNNN</b>: 7 dígitos</li>
                 <li class="list-group-item"><b>C</b>: 1 dígito de control</li>
             </ul>
         </div>
-    </div> <!-- AUSTRIA -->
+    </div>
 
     <!-- BELGICA -->
     <div class="card border-info">
@@ -78,13 +122,58 @@
             </button>
         </div>
         <div class="card-footer">
-            <i class="fa fa-info"></i> Formato: <b>NNNNNNNNDC</b>
+            Formato: <b>NNNNNNNNCC</b><i class="fa fa-info collapsador hand float-right"></i>
             <ul class="list-group">
                 <li class="list-group-item"><b>NNNNNNNN</b>: 8 dígitos</li>
-                <li class="list-group-item"><b>DC</b>: 2 dígitos de control</li>
+                <li class="list-group-item"><b>CC</b>: 2 dígitos de control</li>
             </ul>
         </div>
-    </div> <!-- BELGICA -->
+    </div>
+
+    <!-- DINAMARCA -->
+    <div class="card border-info">
+        <div class="card-header">
+            <i class="fa fa-flag"></i> <span class="text-info"><b>DINAMARCA</b></span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-11 col-sm-12">
+                    <span class="albert copy_html hand" data-clipboard-target="#result_nif_dk" data-toggle="tooltip" title="Click para copiar">
+                        <span id='result_nif_dk'></span>
+                    </span>
+                </div>
+                <a href="#historial_nif_dk_collapsible" data-toggle="collapse" class="historial hand">
+                    <span data-toggle="tooltip" title="Mostrar/Esconder historial">
+                        <i class="fas fa-history"></i>
+                    </span>
+                </a>
+            </div>
+
+            <div class="collapse" id="historial_nif_dk_collapsible">
+                <br>
+                <p>Historial:</p>
+                <ul id="historial_nif_dk" class="col_historic">
+                </ul>
+                <div class="row justify-content-md-center">
+                    <button id="clean_historic_nif_dk" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                    <button id="download_nif_dk" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                </div>
+            </div>
+            <hr>
+            <button class="btn btn-lg btn-outline-info btn-block pull-right" id='nif_dk' data-toggle="tooltip" title="Genera otro">
+                DNI Dinamarca <i class="fa fa-redo"></i>
+            </button>
+        </div>
+        <div class="card-footer">
+            Formato: <b>NNNNNNNN</b><i class="fa fa-info collapsador hand float-right"></i>
+            <ul class="list-group">
+                <li class="list-group-item"><b>NNNNNNNNN</b>: 8 dígitos</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<br>
+<div class="card-deck">
 
     <!-- ITALIA -->
     <div class="card border-info">
@@ -121,7 +210,7 @@
             </button>
         </div>
         <div class="card-footer">
-            <i class="fa fa-info"></i> Formato: <b>NNNNNNNNNNC</b>
+            Formato: <b>NNNNNNNNNNC</b><i class="fa fa-info collapsador hand float-right"></i>
             <ul class="list-group">
                 <li class="list-group-item"><b>NNNNNNNNNN</b>: 10 dígitos</li>
                 <li class="list-group-item"><b>C</b>: 1 dígito de control</li>
@@ -129,57 +218,74 @@
         </div>
     </div>
 
-    <!-- ALEMANIA -->
+    <!-- SUECIA -->
     <div class="card border-info">
         <div class="card-header">
-            <i class="fa fa-flag"></i> <span class="text-info"><b>ALEMANIA</b></span>
+            <i class="fa fa-flag"></i> <span class="text-info"><b>SUECIA</b></span>
         </div>
         <div class="card-body">
             <div class="row">
                 <div class="col-md-11 col-sm-12">
-                    <span class="albert copy_html hand" data-clipboard-target="#result_nif_al" data-toggle="tooltip" title="Click para copiar">
-                        <span id='result_nif_al'></span>
+                    <span class="albert copy_html hand" data-clipboard-target="#result_nif_se" data-toggle="tooltip" title="Click para copiar">
+                        <span id='result_nif_se'></span>
                     </span>
                 </div>
-                <a href="#historial_nif_al_collapsible" data-toggle="collapse" class="historial hand">
+                <a href="#historial_nif_se_collapsible" data-toggle="collapse" class="historial hand">
                     <span data-toggle="tooltip" title="Mostrar/Esconder historial">
                         <i class="fas fa-history"></i>
                     </span>
                 </a>
             </div>
 
-            <div class="collapse" id="historial_nif_al_collapsible">
+            <div class="collapse" id="historial_nif_se_collapsible">
                 <br>
                 <p>Historial:</p>
-                <ul id="historial_nif_al" class="col_historic">
+                <ul id="historial_nif_se" class="col_historic">
                 </ul>
                 <div class="row justify-content-md-center">
-                    <button id="clean_historic_nif_al" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
-                    <button id="download_nif_al" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
+                    <button id="clean_historic_nif_se" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Limpiar</button>
+                    <button id="download_nif_se" class="btn btn-outline-info"><i class="fa fa-download"></i> Descargar</button>
                 </div>
             </div>
             <hr>
-            <button class="btn btn-lg btn-outline-info btn-block pull-right" id='nif_al' data-toggle="tooltip" title="Genera otro">
-                DNI Alemania <i class="fa fa-redo"></i>
+            <button class="btn btn-lg btn-outline-info btn-block pull-right" id='nif_se' data-toggle="tooltip" title="Genera otro">
+                DNI Suecia <i class="fa fa-redo"></i>
             </button>
         </div>
         <div class="card-footer">
-            <i class="fa fa-info"></i> Formato: <b>NNNNNNNNC</b>
+            Formato: <b>NNNNNNNNNCNN</b><i class="fa fa-info collapsador hand float-right"></i>
             <ul class="list-group">
-                <li class="list-group-item"><b>NNNNNNNN</b>: 8 dígitos</li>
+                <li class="list-group-item"><b>NNNNNNNNN</b>: 9 dígitos</li>
                 <li class="list-group-item"><b>C</b>: 1 dígito de control</li>
+                <li class="list-group-item"><b>NN</b>: 2 dígitos</li>
             </ul>
         </div>
     </div>
-    <!--<div class="card border-info">-->
-        <!--<div class="card-header">-->
-            <!--<i class="fa fa-flag"></i> <span class="text-info"><i>En construcción...</i></span>-->
-        <!--</div>-->
-        <!--<div class="card-body text-center">-->
-            <!--Seguimos trabajando para añadir más documentos-->
-            <!--<br>-->
-            <!--<br>-->
-            <!--<i class="fa fa-cog fa-spin"></i>-->
-        <!--</div>-->
-    <!--</div> &lt;!&ndash; En construccion &ndash;&gt;-->
+
+    <!-- En construccion -->
+    <div class="card border-info">
+        <div class="card-header">
+            <i class="fa fa-flag"></i> <span class="text-info"><i>En construcción...</i></span>
+        </div>
+        <div class="card-body text-center">
+            Seguimos trabajando para añadir más documentos
+            <br>
+            <br>
+            <i class="fa fa-cog fa-spin"></i>
+        </div>
+    </div>
+
+    <!-- En construccion -->
+    <div class="card border-info">
+        <div class="card-header">
+            <i class="fa fa-flag"></i> <span class="text-info"><i>En construcción...</i></span>
+        </div>
+        <div class="card-body text-center">
+            Seguimos trabajando para añadir más documentos
+            <br>
+            <br>
+            <i class="fa fa-cog fa-spin"></i>
+        </div>
+    </div>
+
 </div>
