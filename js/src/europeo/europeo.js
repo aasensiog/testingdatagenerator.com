@@ -245,5 +245,88 @@ function genera_nif_dk() {
 }
 
 
+function calcula_cifra_control_bg(nif) {
+/*
+	S=4*N(1)+3*N(2)+2*N(3)+7*N(4)+6*N(5)+5*N(6)+4*N(7)+3*N(8)+2*N(9)
+	C(1)=11-S%11; si C(1)=11, C(1)=0; si C(1)=10, incorrecto
+*/
+
+	var s = 4 * parseInt(nif.charAt(0)) +
+		3 * parseInt(nif.charAt(1)) +
+		2 * parseInt(nif.charAt(2)) +
+		7 * parseInt(nif.charAt(3)) +
+		6 * parseInt(nif.charAt(4)) +
+		5 * parseInt(nif.charAt(5)) +
+		4 * parseInt(nif.charAt(6)) +
+		3 * parseInt(nif.charAt(7)) +
+		2 * parseInt(nif.charAt(8));
+
+	var c = 11 - s%11;
+	if (c == 11) {
+		c = 0;
+	}
+	else if (c == 10) {
+		return null;
+	}
+	return c;
+
+}
+
+function genera_nif_bg() {
+	/*
+	Ex: 1234567892
+
+	N(1-9)+C(1)
+	si N(1)={2,3}, N(2-3)={22}
+	 */
+
+	var numero = numero_aleatorio_digitos(9);
+	if (numero.charAt(0) == '2' || numero.charAt(0) == '3') {
+		numero = numero.charAt(0) + '22' + numero.slice(3, 9);
+	}
+	var c = calcula_cifra_control_bg(numero);
+	if (c == null) {
+		return genera_nif_bg();
+	}
+	return numero + c;
+}
 
 
+function calcula_cifra_control_fi(nif) {
+/*
+	S=7*N(1)+9*N(2)+10*N(3)+5*N(4)+8*N(5)+4*N(6)+2*N(7)
+	C(1)=11-S%11; si C(1)=11, C(1)=0; si C(1)=10, incorrecto
+*/
+	var s =
+		7 * parseInt(nif.charAt(0)) +
+		9 * parseInt(nif.charAt(1)) +
+		10 * parseInt(nif.charAt(2)) +
+		5 * parseInt(nif.charAt(3)) +
+		8 * parseInt(nif.charAt(4)) +
+		4 * parseInt(nif.charAt(5)) +
+		2 * parseInt(nif.charAt(6));
+
+	var c = 11 - s%11;
+	if (c == 11) {
+		c = 0;
+	}
+	else if (c == 10) {
+		return null;
+	}
+	return c;
+}
+
+function genera_nif_fi() {
+	/*
+	Ex: 12345671
+
+	N(1-7)+C(1)
+	 */
+
+	var numero = numero_aleatorio_digitos(7);
+	var c = calcula_cifra_control_fi(numero);
+	if (c == null) {
+		return genera_nif_fi();
+	}
+	return numero + c;
+}

@@ -100,32 +100,32 @@
 <div class="d-none d-md-block">
     <!-- Position it -->
     <div style="position: fixed; top: 90px; right: 30px; z-index: 3000;">
-        <div role="alert" aria-live="assertive" aria-atomic="true" class="toast">
-            <div class="toast-header bg-warning">
-                <strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Códigos LEI</strong>
-                <small class="text-muted">justo ahora</small>
-                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="toast-body">
-                Se han incorporado los nuevos códigos LEI. Tanto generación como validación
-                <a href="#otrosdc" data-role="menu" data-menu-id="otrosdc"><b>Ir a códigos LEI</b></a>
-            </div>
-        </div>
-        <div role="alert" aria-live="assertive" aria-atomic="true" class="toast">
-            <div class="toast-header bg-warning">
-                <strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Códigos SWIFT/BIC</strong>
-                <small class="text-muted">Hace 1 día</small>
-                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="toast-body">
-                Se ha incoroporado la generación de códigos SWIFT/BIC
-                <a href="#iban" data-role="menu" data-menu-id="iban"><b>Ver códigos SWIFT/BIC</b></a>
-            </div>
-        </div>
+        <!--<div role="alert" aria-live="assertive" aria-atomic="true" class="toast">-->
+            <!--<div class="toast-header bg-warning">-->
+                <!--<strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Códigos LEI</strong>-->
+                <!--<small class="text-muted">justo ahora</small>-->
+                <!--<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">-->
+                    <!--<span aria-hidden="true">&times;</span>-->
+                <!--</button>-->
+            <!--</div>-->
+            <!--<div class="toast-body">-->
+                <!--Se han incorporado los nuevos códigos LEI. Tanto generación como validación-->
+                <!--<a href="#otrosdc" data-role="menu" data-menu-id="otrosdc"><b>Ir a códigos LEI</b></a>-->
+            <!--</div>-->
+        <!--</div>-->
+        <!--<div role="alert" aria-live="assertive" aria-atomic="true" class="toast">-->
+            <!--<div class="toast-header bg-warning">-->
+                <!--<strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Códigos SWIFT/BIC</strong>-->
+                <!--<small class="text-muted">Hace 1 día</small>-->
+                <!--<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">-->
+                    <!--<span aria-hidden="true">&times;</span>-->
+                <!--</button>-->
+            <!--</div>-->
+            <!--<div class="toast-body">-->
+                <!--Se ha incoroporado la generación de códigos SWIFT/BIC-->
+                <!--<a href="#iban" data-role="menu" data-menu-id="iban"><b>Ver códigos SWIFT/BIC</b></a>-->
+            <!--</div>-->
+        <!--</div>-->
     </div>
 </div>
 <!-- END TOAST -->
@@ -138,18 +138,18 @@
     <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
         <ul class="navbar-nav mr-auto mt-2 mt-lg-0 topBotomBordersOut">
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-dni" data-role="menu" data-menu-id="dni" data-toggle="tooltip" title="Generador de DNI (NIF, NIE, CIF) y Calculador de la cifra de control">NIF, NIE, CIF</a></li>
-            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-iban" data-role="menu" data-menu-id="iban" data-toggle="tooltip" title="Generador de IBAN, Cuenta corriente y Tarjeta de crédito"><i class="fas fa-certificate text-warning"></i> IBAN, CCC, Tarjetas</a></li>
+            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-iban" data-role="menu" data-menu-id="iban" data-toggle="tooltip" title="Generador de IBAN, Cuenta corriente y Tarjeta de crédito">IBAN, CCC, Tarjetas</a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-qr" data-role="menu" data-menu-id="qr" data-toggle="tooltip" title="Generador de códigos QR y descárgalos como imagen">QR y barras</a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-lorem" data-role="menu" data-menu-id="lorem" data-toggle="tooltip" title="Generador de textos aleatorios. Control por caracteres, palabras o frases">Lorem Ipsum</a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-profiles" data-role="menu" data-menu-id="profiles" data-toggle="tooltip" title="Generador de perfiles para formularios. Personas y empresas">Perfiles</a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de contraseñas. Validador de seguridad de contraseña">Contraseñas</a></li>
-            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-otrosdc" data-role="menu" data-menu-id="otrosdc" data-toggle="tooltip" title="Generador Pasaporte, Seguridad social"><i class="fas fa-certificate text-warning"></i> Pasaporte, LEI y SS</a></li>
-            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-europeo" data-role="menu" data-menu-id="europeo" data-toggle="tooltip" title="Generador DNI Europeos">NIFs europeo</a></li>
+            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-otrosdc" data-role="menu" data-menu-id="otrosdc" data-toggle="tooltip" title="Generador Pasaporte, Seguridad social"> Pasaporte, LEI y SS</a></li>
+            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-europeo" data-role="menu" data-menu-id="europeo" data-toggle="tooltip" title="Generador DNI Europeos"><i class="fas fa-certificate text-warning"></i> NIFs europeos</a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-vehicle" data-role="menu" data-menu-id="vehicle" data-toggle="tooltip" title="Generador Vehículos">Vehículos</a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-crono" data-role="menu" data-menu-id="crono" data-toggle="tooltip" title="Cronómetro online">Cronómetro <i id="stopwatch" class="fa fa-stopwatch"></i></a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-allin1" data-role="menu" data-menu-id="allin1" data-toggle="tooltip" title="Generador Todo en 1">Todo en 1</a></li>
             <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-masivo" data-role="menu" data-menu-id="masivo" data-toggle="tooltip" title="Generador masivo">Masivo</a></li>
-            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-count" data-role="menu" data-menu-id="count" data-toggle="tooltip" title="Contar caracteres"><i class="fas fa-certificate text-warning"></i> Contador caracteres</a></li>
+            <li class="nav-item nav-item-nav"><a class="nav-link hand" id="menu-count" data-role="menu" data-menu-id="count" data-toggle="tooltip" title="Contar caracteres">Contador caracteres</a></li>
         </ul>
     </div>
 </nav>

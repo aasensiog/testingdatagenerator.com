@@ -26,7 +26,7 @@ $(document).ready(function() {
 	};
 	// #################### GENERADOR DNI ########################
 	var nif_historic = {};
-	var list_countries = ['it', 'be', 'at', 'de', 'se', 'dk'];
+	var list_countries = ['it', 'be', 'at', 'de', 'se', 'dk', 'bg', 'fi'];
 	$(list_countries).each(function(i, item) {
 
 		var id = item;
