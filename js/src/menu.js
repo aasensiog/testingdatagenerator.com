@@ -88,7 +88,16 @@ var run = function(item) {
 
         $("#container-" + item).load("templates/" + item + ".html", function () {
 
-            if (dependencies[item].deps) {
+            if ('styles' in  dependencies[item]) {
+                for(var i=0;i<dependencies[item].styles.length;i++){
+                    var linkElem = document.createElement('link');
+                    document.getElementsByTagName('head')[0].appendChild(linkElem);
+                    linkElem.rel = 'stylesheet';
+                    linkElem.type = 'text/css';
+                    linkElem.href = dependencies[item].styles[i];
+                }
+            }
+            if ('deps' in dependencies[item]) {
                 getScripts(dependencies[item].deps, function () {
                     getScripts(dependencies[item].run, function () {});
                 });

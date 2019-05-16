@@ -330,3 +330,172 @@ function genera_nif_fi() {
 	}
 	return numero + c;
 }
+
+
+function calcula_cifra_control_gr(nif) {
+/*
+	S=128*N(1)+64*N(2)+32*N(3)+16*N(4)+8*N(5)+4*N(6)+2*N(7)
+	C(1)=S%11; si C(1)=10, C(1)=0
+
+	o
+
+	S=256*N(1)+128*N(2)+64*N(3)+32*N(4)+16*N(5)+8*N(6)+4*N(7)+2*N(8)
+	C(1)=S%11; si C(1)=10, C(1)=0
+*/
+
+	var s = 0;
+	if (nif.length == 7) {
+		s = 128 * parseInt(nif.charAt(0)) +
+			64 * parseInt(nif.charAt(1)) +
+			32 * parseInt(nif.charAt(2)) +
+			16 * parseInt(nif.charAt(3)) +
+			8 * parseInt(nif.charAt(4)) +
+			4 * parseInt(nif.charAt(5)) +
+			2 * parseInt(nif.charAt(6));
+	} else if (nif.length == 8) {
+		s = 256 * parseInt(nif.charAt(0)) +
+			128 * parseInt(nif.charAt(1)) +
+			64 * parseInt(nif.charAt(2)) +
+			32 * parseInt(nif.charAt(3)) +
+			16 * parseInt(nif.charAt(4)) +
+			8 * parseInt(nif.charAt(5)) +
+			4 * parseInt(nif.charAt(6)) +
+			2 * parseInt(nif.charAt(7));
+	}
+
+	var c = s % 11;
+	if (c == 10) {
+		c = 0;
+	}
+	return c;
+}
+
+function genera_nif_gr() {
+	/*
+	Ex: 12345670 o 123456783
+
+	N(1-7)+C(1)
+	o
+	N(1-8)+C(1)
+	 */
+
+	var numero = numero_aleatorio_digitos(2) % 2 == 0 ? numero_aleatorio_digitos(7) : numero_aleatorio_digitos(8);
+	var c = calcula_cifra_control_gr(numero);
+	return numero + c;
+}
+
+
+function calcula_cifra_control_ie(nif) {
+/*
+	S=8*N(1)+7*N(2)+6*N(3)+5*N(4)+4*N(5)+3*N(6)+2*N(7)
+	C(1)=S%23
+	C{0-22} → C{W,A-V}
+*/
+
+	var s =
+		8 * parseInt(nif.charAt(0)) +
+		7 * parseInt(nif.charAt(1)) +
+		6 * parseInt(nif.charAt(2)) +
+		5 * parseInt(nif.charAt(3)) +
+		4 * parseInt(nif.charAt(4)) +
+		3 * parseInt(nif.charAt(5)) +
+		2 * parseInt(nif.charAt(6));
+
+	var c = s % 23;
+	var letras = ['w', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v'];
+	return letras[c].toUpperCase();
+}
+
+function genera_nif_ie() {
+	/*
+	Ex: 1234567T
+
+	N(1-7)+C(1)
+	N(1-7)>0
+	 */
+
+	var numero = numero_aleatorio_digitos(7);
+	if (parseInt(numero) == 0) {
+		return genera_nif_ie();
+	}
+	var c = calcula_cifra_control_ie(numero);
+	return numero + c;
+}
+
+
+function calcula_cifra_control_it(nif) {
+/*
+	S=
+	N(1)+
+	2#N(2)+
+	N(3)+
+	2#N(4)+
+	N(5)+
+	2#N(6)
+	+N(7)+
+	2#N(8)+
+	N(9)+
+	2#N(10)
+	C(1)=10-S%10; si C(1)=10, C(1)=0
+*/
+
+	var suma = 0,
+		i = 0,
+        suma2 = 0,
+        result = 0;
+
+    for (i = 0; i < nif.length; i = i + 2) {
+		suma = suma + parseInt(nif.substr(i, 1));
+	}
+	for (i = 1; i < nif.length; i = i + 2) {
+		result = parseInt(nif.substr(i, 1)) * 2;
+		if (String(result).length == 1) {
+			suma2 = suma2 + parseInt(result);
+		} else {
+			suma2 = suma2 + parseInt(String(result).substr(0, 1)) + parseInt(String(result).substr(1, 1));
+		}
+	}
+	var s = suma + suma2;
+
+	var c = 10 - s % 10;
+	if (c == 10) {
+		c = 0;
+	}
+	return c;
+}
+
+function genera_nif_it() {
+	/*
+	Ex: 12345670017
+	N(1-10)+C(1)
+	N(1-7)>0
+	N(8-10)={1-100,120,121}
+	 */
+
+	var numero = numero_aleatorio_digitos(7);
+	if (parseInt(numero) == 0) {
+		return genera_nif_it();
+	}
+	var quetoca = numero_aleatorio_digitos(2),
+		sufix = '';
+	switch (quetoca % 4) {
+		case 0:
+			sufix = '0' + numero_aleatorio_digitos(2);
+			break;
+		case 1:
+			sufix = '120';
+			break;
+		case 2:
+			sufix = '121';
+			break;
+		case 3:
+			sufix = '100';
+			break;
+		default:
+			return null;
+	}
+	numero = numero + sufix;
+	var c = calcula_cifra_control_it(numero);
+	return numero + c;
+}
+

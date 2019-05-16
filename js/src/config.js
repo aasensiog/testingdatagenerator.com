@@ -20,7 +20,6 @@ var _titles = {
 
 var dependencies = {
     home: {
-        deps: null,
         run: ['js/build/home/app.min.js']
     },
     dni: {
@@ -36,13 +35,6 @@ var dependencies = {
         run: ['js/build/iban/app.min.js']
     },
     qr: {
-        // deps: [
-        //     'js/build/lib/jquery.qrcode.min.js',
-        //     'js/build/lib/qrcode.min.js',
-        //     'js/build/lib/html2canvas.min.js',
-        //     'js/build/lib/JsBarcode.all.min.js'
-        // ],
-        deps: null,
         run: ['js/build/qr/app.min.js']
     },
     lorem: {
@@ -66,7 +58,6 @@ var dependencies = {
         run: ['js/build/profiles/app.min.js']
     },
     password: {
-        deps: null,
         run: ['js/build/password/app.min.js']
     },
     otrosdc: {
@@ -87,6 +78,7 @@ var dependencies = {
     },
     europeo: {
         deps: ['js/build/europeo/europeo.min.js'],
+        styles: ['https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.3.0/css/flag-icon.css'],
         run: ['js/build/europeo/app.min.js']
     },
     vehicle: {
@@ -121,7 +113,6 @@ var dependencies = {
         run: ['js/build/masivo/app.min.js']
     },
     count: {
-        deps: null,
         run: ['js/build/count/app.min.js']
     }
 };
