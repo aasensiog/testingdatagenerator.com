@@ -499,3 +499,146 @@ function genera_nif_it() {
 	return numero + c;
 }
 
+
+function calcula_cifra_control_lu(nif) {
+/*
+	C(1-2)=N(1-6)%89
+*/
+	return (parseInt(nif) % 89).toString();
+}
+
+function genera_nif_lu() {
+	/*
+	Ex: 12345613
+	N(1-6)+C(1-2)
+	N(1-6)>0
+	 */
+
+	var numero = numero_aleatorio_digitos(6);
+
+	var c = calcula_cifra_control_lu(numero);
+	return numero + c;
+}
+
+
+function calcula_cifra_control_mt(nif) {
+/*
+	S=3*N(1)+4*N(2)+6*N(3)+7*N(4)+8*N(5)+9*N(6)
+	C(1-2)=37-S%37
+*/
+	var s =
+		3 * parseInt(nif.charAt(0)) +
+		4 * parseInt(nif.charAt(1)) +
+		6 * parseInt(nif.charAt(2)) +
+		7 * parseInt(nif.charAt(3)) +
+		8 * parseInt(nif.charAt(4)) +
+		9 * parseInt(nif.charAt(5));
+
+	return (37 - s % 37).toString();
+}
+
+function genera_nif_mt() {
+	/*
+	Ex: 12345634
+	N(1-6)+C(1-2)
+	N(1-6)>100000
+	 */
+
+	var numero = numero_aleatorio_digitos(6);
+	if (parseInt(numero) < 100000) {
+		return genera_nif_mt();
+	}
+	var c = calcula_cifra_control_mt(numero);
+	return numero + c;
+}
+
+
+function calcula_cifra_control_nl(nif) {
+/*
+	S=9*N(1)+8*N(2)+7*N(3)+6*N(4)+5*N(5)+4*N(6)+3*N(7)+2*N(8)
+	C(1)=S%11; si C(1)=10, incorrecto
+*/
+	var s =
+		9 * parseInt(nif.charAt(0)) +
+		8 * parseInt(nif.charAt(1)) +
+		7 * parseInt(nif.charAt(2)) +
+		6 * parseInt(nif.charAt(3)) +
+		5 * parseInt(nif.charAt(4)) +
+		4 * parseInt(nif.charAt(5)) +
+		3 * parseInt(nif.charAt(6)) +
+		2 * parseInt(nif.charAt(7));
+
+	var c = s % 11;
+	if (c == 10) {
+		return null;
+	}
+	return c.toString();
+}
+
+function genera_nif_nl() {
+	/*
+	Ex: 123456782B90
+	N(1-8)+C(1)+A(1)+N(9-10)
+	N(1-8)>0
+	A(1)={B}
+	 */
+
+	var numero = numero_aleatorio_digitos(8);
+	var sufix = numero_aleatorio_digitos(2);
+	var c = calcula_cifra_control_nl(numero);
+	if (c == null) {
+		return genera_nif_nl();
+	}
+	return numero + c + 'B' + sufix;
+}
+
+
+function calcula_cifra_control_pl(nif) {
+/*
+	S=
+	6*N(1)+
+	5*N(2)+
+	7*N(3)+
+	2*N(4)+
+	3*N(5)+
+	4*N(6)+
+	5*N(7)+
+	6*N(8)+
+	7*N(9)
+	C(1)=S%11; si C(1)=10, incorrecto
+*/
+	var s =
+		6 * parseInt(nif.charAt(0)) +
+		5 * parseInt(nif.charAt(1)) +
+		7 * parseInt(nif.charAt(2)) +
+		2 * parseInt(nif.charAt(3)) +
+		3 * parseInt(nif.charAt(4)) +
+		4 * parseInt(nif.charAt(5)) +
+		5 * parseInt(nif.charAt(6)) +
+		6 * parseInt(nif.charAt(7)) +
+		7 * parseInt(nif.charAt(8));
+
+	var c = s % 11;
+	if (c == 10) {
+		return null;
+	}
+	return c.toString();
+}
+
+function genera_nif_pl() {
+	/*
+	Ex: 1234567883
+	N(1-9)+C(1)
+	 */
+
+	var numero = numero_aleatorio_digitos(9);
+	var c = calcula_cifra_control_nl(numero);
+	if (c == null) {
+		return genera_nif_pl();
+	}
+	return numero + c;
+}
+
+
+
+
