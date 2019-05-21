@@ -26,41 +26,71 @@ $(document).ready(function() {
 	};
 	// #################### GENERADOR DNI ########################
 	var nif_historic = {};
-	var list_countries = ['it', 'be', 'at', 'de', 'se', 'dk', 'bg', 'fi', 'gr', 'ie', 'it', 'lu', 'mt', 'nl', 'pl'];
-	$(list_countries).each(function(i, item) {
+	var list_countries = {
+		be: 'Bélgica',
+		at: 'Austria',
+		de: 'Alemania',
+		se: 'Suecia',
+		dk: 'Dinamarca',
+		bg: 'Bulgaria',
+		fi: 'Finlandia',
+		gr: 'Grecia',
+		ie: 'Irlanda',
+		it: 'Italia',
+		lu: 'Luxemburgo',
+		mt: 'Malta',
+		nl: 'Holanda',
+		pl: 'Polonia'
+	};
+	$.get('templates/europeo_country.mst', function(template) {
+		var node = null;
+		var i = 0;
+		$.each(list_countries, function (key, item) {
+			if (i % 5 == 0) {
+				node = $('<div class="card-deck">');
+				$('#res').append(node);
+				$('#res').append($('<br>'));
+			}
 
-		var id = item;
+			var id = key;
+			console.info(id);
+			if (!nif_historic[id]) {
+				nif_historic[id] = [];
+			}
 
-		if (!nif_historic[id]) {
-			nif_historic[id] = [];
-		}
+			var rendered = Mustache.render(template, {prefix: id, name: item});
+			node.append(rendered);
 
-		$('#nif_' + id).click(function () {
-			$('#clean_historic_nif_' + id).show();
-			$('#download_nif_' + id).show();
-			var nif_id = eval('genera_nif_' + id + '()');
-			$('#result_nif_' + id).html(nif_id);
-			nif_historic[id].push(nif_id);
-			draw_historic('#historial_nif_' + id, nif_historic[id]);
-			ga('send', {
-				hitType: 'event',
-				eventCategory: 'click',
-				eventAction: 'GENERATE',
-				eventLabel: 'NIF_' + id.toUpperCase(),
-				eventValue: 1
+			$('#nif_' + id).click(function () {
+				$('#clean_historic_nif_' + id).show();
+				$('#download_nif_' + id).show();
+				var nif_id = eval('genera_nif_' + id + '()');
+				console.info(nif_id);
+				console.info('#result_nif_' + id);
+				$('#result_nif_' + id).html(nif_id);
+				nif_historic[id].push(nif_id);
+				draw_historic('#historial_nif_' + id, nif_historic[id]);
+				ga('send', {
+					hitType: 'event',
+					eventCategory: 'click',
+					eventAction: 'GENERATE',
+					eventLabel: 'NIF_' + id.toUpperCase(),
+					eventValue: 1
+				});
 			});
-		});
 
-		$('#nif_' + id).click();
-		$('#clean_historic_nif_' + id).click(function() {
-			nif_historic[id] = [];
-			draw_historic('#historial_nif_' + id, nif_historic[id]);
-			$(this).hide();
-			$('#download_nif_' + id).hide();
-		});
-		$('#download_nif_' + id).click(function() {
-			var texto = nif_historic[id].join("\r\n");
-			download('lista_nifs.txt', texto);
+			$('#nif_' + id).click();
+			$('#clean_historic_nif_' + id).click(function () {
+				nif_historic[id] = [];
+				draw_historic('#historial_nif_' + id, nif_historic[id]);
+				$(this).hide();
+				$('#download_nif_' + id).hide();
+			});
+			$('#download_nif_' + id).click(function () {
+				var texto = nif_historic[id].join("\r\n");
+				download('lista_nifs.txt', texto);
+			});
+			i++;
 		});
 	});
 

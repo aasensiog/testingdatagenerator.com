@@ -39,7 +39,8 @@ module.exports = function (grunt) {
                         'js/lib/iso-7064.js',
                         'js/lib/jquery.qrcode.min.js',
                         'js/lib/JsBarcode.all.min.js',
-                        'js/lib/qrcode.min.js'
+                        'js/lib/qrcode.min.js',
+                        'js/lib/mustache.min.js'
                     ]
                 }
             }
