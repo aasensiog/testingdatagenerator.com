@@ -40,7 +40,10 @@ $(document).ready(function() {
 		lu: 'Luxemburgo',
 		mt: 'Malta',
 		nl: 'Holanda',
-		pl: 'Polonia'
+		pl: 'Polonia',
+		pt: 'Portugal',
+		si: 'Eslovenia'
+		//sk: 'Eslovaquia'
 	};
 	$.get('templates/europeo_country.mst', function(template) {
 		var node = null;
