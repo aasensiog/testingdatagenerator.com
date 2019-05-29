@@ -1,4 +1,4 @@
-<div class="card border-info">
+<div class="card my-3 border-info europeo">
     <div class="card-header">
         <span class="flag-icon flag-icon-{{prefix}}"></span> <span class="text-info"><b>{{name}}</b></span>
     </div>

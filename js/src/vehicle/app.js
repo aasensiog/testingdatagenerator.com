@@ -56,6 +56,35 @@ $(document).ready(function() {
 		download('lista_matriculas.txt', texto);
 	});
 
+	// matricula_ciclo
+	$('#matricula_ciclo').click(function () {
+		$('#clean_historic_matricula_ciclo').show();
+		$('#download_matricula_ciclo').show();
+		var matricula_ciclo = genera_matricula_ciclo();
+		$('#result_matricula_ciclo').html(matricula_ciclo);
+		matricula_ciclo_historic.push(matricula_ciclo);
+		draw_historic('#historial_matricula_ciclo', matricula_ciclo_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'matricula_ciclo',
+			eventValue: 1
+		});
+	});
+	var matricula_ciclo_historic = [];
+	$('#matricula_ciclo').click();
+	$('#clean_historic_matricula_ciclo').click(function() {
+		matricula_ciclo_historic = [];
+		draw_historic('#historial_matricula_ciclo', matricula_ciclo_historic);
+		$(this).hide();
+		$('#download_matricula_ciclo').hide();
+	});
+	$('#download_matricula_ciclo').click(function() {
+		var texto = matricula_ciclo_historic.join("\r\n");
+		download('lista_matricula_ciclos.txt', texto);
+	});
+
 	//BASTIDOR
 	$('#bastidor').click(function () {
 		$('#clean_historic_bastidor').show();

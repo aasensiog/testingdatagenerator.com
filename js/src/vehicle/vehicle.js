@@ -15,6 +15,10 @@ function genera_matricula() {
 
 }
 
+function genera_matricula_ciclo() {
+	return 'C' + genera_matricula();
+}
+
 function genera_bastidor() {
     return generateVin();
 }

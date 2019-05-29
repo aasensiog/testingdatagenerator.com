@@ -49,12 +49,12 @@ $(document).ready(function() {
 		var node = null;
 		var i = 0;
 		$.each(list_countries, function (key, item) {
-			if (i % 5 == 0) {
-				node = $('<div class="card-deck">');
-				$('#res').append(node);
-				$('#res').append($('<br>'));
-			}
-
+			// if (i % 5 == 0) {
+			// 	node = $('<div class="card-deck">');
+			// 	$('#res').append(node);
+			// 	$('#res').append($('<br>'));
+			// }
+			var node = $('#res');
 			var id = key;
 			console.info(id);
 			if (!nif_historic[id]) {
