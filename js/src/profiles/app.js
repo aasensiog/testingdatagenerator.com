@@ -1256,7 +1256,11 @@ var nombres_chico = [
 		'Horno',
 		'de España'
 	],
-	logo_empresa = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+	logo_empresa = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+
+
+
+	max_quantity = 100;
 
 function ucFirstAllWords( str )
 {
@@ -1284,94 +1288,94 @@ var redraw_texts = function(style) {
 	}
 };
 
+// ################### GENERADOR PERFIL ####################
+var nuevo_perfil = function () {
+
+	var chico = (Math.floor((Math.random() * 100)) % 2 == 0);
+	var nif = genera_nif(),
+		nombre = genera_nombre(chico),
+		apellido1 = genera_apellido(),
+		apellido2 = genera_apellido(),
+		avatar_url = genera_avatar_url(chico),
+		fecha_nacimiento = genera_fecha_nacimiento(),
+		telefono = genera_telefono(true),
+		email = genera_email(8, 10, false),
+		username = genera_username(nombre, fecha_nacimiento),
+		password = genera_password(8, true, true, true, false),
+		municipio = genera_municipio(),
+		provincia = genera_provincia(municipio[0]),
+		direccion = genera_direccion(),
+		numero_via = genera_numero_via(),
+		codigo_postal = genera_codigo_postal(municipio[0]),
+		iban = genera_iban(),
+		tarjeta = genera_tarjeta(),
+		tarjeta_fecha = genera_tarjeta_fecha(),
+		tarjeta_cvc = genera_tarjeta_cvc(),
+		ssn = genera_numero_seguridad_social(),
+		pasaporte = genera_numero_pasaporte(),
+
+		cif = genera_cif(),
+		razon_social = genera_razon_social(),
+		logo_empresa_url = genera_logo_empresa_url(),
+		fecha_constitucion= genera_fecha_nacimiento(),
+		telefono_empresa = genera_telefono(false),
+		fax_empresa = (parseInt(telefono_empresa) + 1).toString(),
+		email_empresa = genera_email(8, 10, false),
+		municipio_empresa = genera_municipio(),
+		provincia_empresa = genera_provincia(municipio_empresa[0]),
+		direccion_empresa = genera_direccion(),
+		numero_via_empresa = genera_numero_via(),
+		codigo_postal_empresa = genera_codigo_postal(municipio_empresa[0]),
+		cnae = genera_cnae(),
+		actividad = genera_actividad(cnae);
+
+	$('#result_profile_nif').html(nif);
+	$('#result_profile_nombre').html(nombre);
+	$('#result_profile_apellido1').html(apellido1);
+	$('#result_profile_apellido2').html(apellido2);
+	$('#result_profile_iban').html(iban);
+	$('#result_profile_avatar').attr('src', avatar_url);
+	$('#result_profile_avatar').attr('data-toggle', 'tooltip');
+	$('#result_profile_avatar').attr('title', nombre + ' ' + apellido1 + ' ' + apellido2);
+	$('#result_profile_nombre_completo').html(nombre + ' ' + apellido1 + ' ' + apellido2);
+	$('#result_profile_apellidos_completos').html(apellido1 + ' ' + apellido2);
+	$('#result_profile_fecha_nacimiento').html(fecha_nacimiento);
+	$('#result_profile_telefono').html(telefono);
+	$('#result_profile_email').html(email);
+	$('#result_profile_username').html(username);
+	$('#result_profile_password').html(password);
+	$('#result_profile_municipio').html(municipio[1]);
+	$('#result_profile_provincia').html(provincia);
+	$('#result_profile_direccion').html(direccion + ', ' + numero_via);
+	$('#result_profile_codigo_postal').html(codigo_postal);
+	$('#result_profile_tarjeta').html(tarjeta);
+	$('#result_profile_tarjeta_fecha').html(tarjeta_fecha);
+	$('#result_profile_tarjeta_cvc').html(tarjeta_cvc);
+	$('#result_profile_ssn').html(ssn);
+	$('#result_profile_pasaporte').html(pasaporte);
+
+	$('#result_profile_cif').html(cif);
+	$('#result_profile_razon_social').html(razon_social);
+	$('#result_profile_logo_empresa').attr('src', logo_empresa_url);
+	$('#result_profile_logo_empresa').attr('data-toggle', 'tooltip');
+	$('#result_profile_logo_empresa').attr('title', razon_social);
+	$('#result_profile_fecha_constitucion').html(fecha_constitucion);
+	$('#result_profile_telefono_empresa').html(telefono_empresa);
+	$('#result_profile_fax_empresa').html(fax_empresa);
+	$('#result_profile_email_empresa').html(email_empresa);
+	$('#result_profile_municipio_empresa').html(municipio_empresa[1]);
+	$('#result_profile_provincia_empresa').html(provincia_empresa);
+	$('#result_profile_direccion_empresa').html(direccion_empresa + ', ' + numero_via_empresa);
+	$('#result_profile_codigo_postal_empresa').html(codigo_postal_empresa);
+	$('#result_profile_cnae').html(cnae);
+	$('#result_profile_actividad').html(actividad);
+
+	reload_tooltips();
+	redraw_texts($(".text-style.btn-info").val());
+};
+
 $(document).ready(function() {
-
-	// ################### GENERADOR PERFIL ####################
-	var nuevo_perfil = function () {
-
-		var chico = (Math.floor((Math.random() * 100)) % 2 == 0);
-		var nif = genera_nif(),
-			nombre = genera_nombre(chico),
-			apellido1 = genera_apellido(),
-			apellido2 = genera_apellido(),
-			avatar_url = genera_avatar_url(chico),
-			fecha_nacimiento = genera_fecha_nacimiento(),
-			telefono = genera_telefono(true),
-			email = genera_email(8, 10, false),
-			username = genera_username(nombre, fecha_nacimiento),
-			password = genera_password(8, true, true, true, false),
-			municipio = genera_municipio(),
-			provincia = genera_provincia(municipio[0]),
-			direccion = genera_direccion(),
-			numero_via = genera_numero_via(),
-			codigo_postal = genera_codigo_postal(municipio[0]),
-			iban = genera_iban(),
-			tarjeta = genera_tarjeta(),
-			tarjeta_fecha = genera_tarjeta_fecha(),
-			tarjeta_cvc = genera_tarjeta_cvc(),
-			ssn = genera_numero_seguridad_social(),
-			pasaporte = genera_numero_pasaporte(),
-
-			cif = genera_cif(),
-			razon_social = genera_razon_social(),
-			logo_empresa_url = genera_logo_empresa_url(),
-			fecha_constitucion= genera_fecha_nacimiento(),
-			telefono_empresa = genera_telefono(false),
-			fax_empresa = (parseInt(telefono_empresa) + 1).toString(),
-			email_empresa = genera_email(8, 10, false),
-			municipio_empresa = genera_municipio(),
-			provincia_empresa = genera_provincia(municipio_empresa[0]),
-			direccion_empresa = genera_direccion(),
-			numero_via_empresa = genera_numero_via(),
-			codigo_postal_empresa = genera_codigo_postal(municipio_empresa[0]),
-            cnae = genera_cnae(),
-            actividad = genera_actividad(cnae);
-
-		$('#result_profile_nif').html(nif);
-		$('#result_profile_nombre').html(nombre);
-		$('#result_profile_apellido1').html(apellido1);
-		$('#result_profile_apellido2').html(apellido2);
-		$('#result_profile_iban').html(iban);
-		$('#result_profile_avatar').attr('src', avatar_url);
-        $('#result_profile_avatar').attr('data-toggle', 'tooltip');
-        $('#result_profile_avatar').attr('title', nombre + ' ' + apellido1 + ' ' + apellido2);
-		$('#result_profile_nombre_completo').html(nombre + ' ' + apellido1 + ' ' + apellido2);
-		$('#result_profile_apellidos_completos').html(apellido1 + ' ' + apellido2);
-		$('#result_profile_fecha_nacimiento').html(fecha_nacimiento);
-		$('#result_profile_telefono').html(telefono);
-		$('#result_profile_email').html(email);
-		$('#result_profile_username').html(username);
-		$('#result_profile_password').html(password);
-		$('#result_profile_municipio').html(municipio[1]);
-		$('#result_profile_provincia').html(provincia);
-		$('#result_profile_direccion').html(direccion + ', ' + numero_via);
-		$('#result_profile_codigo_postal').html(codigo_postal);
-		$('#result_profile_tarjeta').html(tarjeta);
-		$('#result_profile_tarjeta_fecha').html(tarjeta_fecha);
-		$('#result_profile_tarjeta_cvc').html(tarjeta_cvc);
-		$('#result_profile_ssn').html(ssn);
-		$('#result_profile_pasaporte').html(pasaporte);
-
-		$('#result_profile_cif').html(cif);
-		$('#result_profile_razon_social').html(razon_social);
-		$('#result_profile_logo_empresa').attr('src', logo_empresa_url);
-        $('#result_profile_logo_empresa').attr('data-toggle', 'tooltip');
-        $('#result_profile_logo_empresa').attr('title', razon_social);
-		$('#result_profile_fecha_constitucion').html(fecha_constitucion);
-		$('#result_profile_telefono_empresa').html(telefono_empresa);
-		$('#result_profile_fax_empresa').html(fax_empresa);
-		$('#result_profile_email_empresa').html(email_empresa);
-		$('#result_profile_municipio_empresa').html(municipio_empresa[1]);
-		$('#result_profile_provincia_empresa').html(provincia_empresa);
-		$('#result_profile_direccion_empresa').html(direccion_empresa + ', ' + numero_via_empresa);
-		$('#result_profile_codigo_postal_empresa').html(codigo_postal_empresa);
-        $('#result_profile_cnae').html(cnae);
-        $('#result_profile_actividad').html(actividad);
-
-        reload_tooltips();
-		redraw_texts($(".text-style.btn-info").val());
-	};
-
+	
     // #################### GO ########################
 
     nuevo_perfil();
@@ -1401,6 +1405,64 @@ $(document).ready(function() {
 			eventValue: 1
         });
     });
+	
+	$('#perfil_exportar_exportar').click(function() {
+		alert('hello');
+		var doc = $('#perfil_exportar_doc').val(),
+			quantity = $('#perfil_exportar_quantity').val(),
+			i = 0;
+		result = [];
+
+		if (doc && quantity) {
+			alert(quantity);
+			$('#modal_perfil_exportar').modal('show');
+			if (doc in mapa) {
+				alert('hello');
+				for (i = 0; i < Math.min(quantity, max_quantity); i++) {
+					result.push(mapa[doc]());
+				}
+			} else {
+				alert('error type doc');
+				return null;
+			}
+			ga('send', {
+				hitType: 'event',
+				eventCategory: 'click',
+				eventAction: 'GENERATE',
+				eventLabel: 'PEFIL_EXPORTAR_'+doc.toUpperCase(),
+				eventValue: quantity
+			});
+			// Pintar popup de formato
+			$('#modal_perfil_exportar').modal('show');
+		} else {
+			alert('moc');
+		}
+	});
+
+	$('#perfil_exportar_download').click(function() {
+		var format = $('#perfil_exportar_format').val(),
+			nombre = $('#perfil_exportar_filename').val()||$('#perfil_exportar_doc').val()||'mifichero';
+		var extension = (format == 'json' ? 'text/json' : 'text/xml');
+
+		if (format == 'json') {
+
+			// var finalVal = '[';
+            //
+			// // Preparar el array a la forma correcta para la la transformación a csv en la descarga
+			// for (var i = 0; i < result.length; i++) {
+			// 	finalVal += JSON.stringify(result[i]);
+			// 	finalVal += '\n';
+			// }
+			// finalVal += ']'
+			var finalVal = JSON.stringify(result);
+		} else if (format == 'xml') {
+
+		} else {
+			return null;
+		}
+
+		download_complex(nombre + '.' + format, finalVal, extension);
+	});
 
 	reload_tooltips();
 
@@ -1483,3 +1545,41 @@ function genera_cnae() {
 function genera_actividad(cnae) {
     return CNAE[cnae];
 }
+
+var download_complex = function(filename, text, extension) {
+	var element = document.createElement('a');
+	element.setAttribute('href', 'data:' + extension + ';charset=utf-8,' + encodeURIComponent(text));
+	element.setAttribute('download', filename);
+	element.style.display = 'none';
+	document.body.appendChild(element);
+	element.click();
+	document.body.removeChild(element);
+    ga('send', {
+        hitType: 'event',
+        eventCategory: 'click',
+        eventAction: 'DOWNLOAD',
+        eventLabel: 'DOWNLOAD_FILE'
+    });
+};
+
+var genera_perfil_usuario = function() {
+	var perfil = {};
+	var chico = (Math.floor((Math.random() * 100)) % 2 == 0);
+
+	perfil['nif'] = genera_nif();
+	perfil['nombre'] = genera_nombre(chico);
+	perfil['apellido1'] = genera_apellido();
+	perfil['apellido2'] = genera_apellido();
+
+	return perfil;
+};
+
+var genera_perfil_empresa = function() {
+	var perfil = {};
+	return perfil;
+};
+
+mapa = {
+	'perfil_usuario': genera_perfil_usuario,
+	'perfil_empresa': genera_perfil_empresa
+};
