@@ -74,7 +74,7 @@ function calcula_control_cif(cif) {
 	}
 	var suma2 = 0;
 	for (i = 0; i < valueCif.length; i = i + 2) {
-		result = parseInt(valueCif.substr(i, 1)) * 2;
+		var result = parseInt(valueCif.substr(i, 1)) * 2;
 		if (String(result).length == 1) {
 			suma2 = suma2 + parseInt(result);
 		} else {
@@ -106,7 +106,7 @@ function calcula_control_otros_nif(nif) {
 	}
 	var suma2 = 0;
 	for (i = 0; i < valueNIF.length; i = i + 2) {
-		result = parseInt(valueNIF.substr(i, 1)) * 2;
+		var result = parseInt(valueNIF.substr(i, 1)) * 2;
 		if (String(result).length == 1) {
 			suma2 = suma2 + parseInt(result);
 		} else {

@@ -1,6 +1,3 @@
-// var messages=["COPIADO!","LO TIENES!","PÉGAME!","LO PETARÉ","LO LLEVAS!", "A POR ELLO!", "ME VOY CONTIGO!", "DONDE VAMOS?"];
-var messages=["COPIADO!"];
-
 var nombres_chico = [
 	'ANTONIO',
 	'JOSE',
@@ -1258,9 +1255,8 @@ var nombres_chico = [
 	],
 	logo_empresa = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
 
-
-
-	max_quantity = 100;
+	max_quantity = 100,
+    result = [];
 
 function ucFirstAllWords( str )
 {
@@ -1407,35 +1403,31 @@ $(document).ready(function() {
     });
 	
 	$('#perfil_exportar_exportar').click(function() {
-		alert('hello');
 		var doc = $('#perfil_exportar_doc').val(),
 			quantity = $('#perfil_exportar_quantity').val(),
-			i = 0;
+			i;
 		result = [];
 
 		if (doc && quantity) {
-			alert(quantity);
 			$('#modal_perfil_exportar').modal('show');
 			if (doc in mapa) {
-				alert('hello');
 				for (i = 0; i < Math.min(quantity, max_quantity); i++) {
 					result.push(mapa[doc]());
 				}
 			} else {
-				alert('error type doc');
 				return null;
 			}
 			ga('send', {
 				hitType: 'event',
 				eventCategory: 'click',
 				eventAction: 'GENERATE',
-				eventLabel: 'PEFIL_EXPORTAR_'+doc.toUpperCase(),
+				eventLabel: 'PEFIL_EXPORTAR_' + doc.toUpperCase(),
 				eventValue: quantity
 			});
 			// Pintar popup de formato
 			$('#modal_perfil_exportar').modal('show');
 		} else {
-			alert('moc');
+			return null;
 		}
 	});
 
@@ -1456,7 +1448,8 @@ $(document).ready(function() {
 			// finalVal += ']'
 			var finalVal = JSON.stringify(result);
 		} else if (format == 'xml') {
-
+            //TODO
+			return null;
 		} else {
 			return null;
 		}
@@ -1538,8 +1531,7 @@ function genera_razon_social() {
 
 function genera_cnae() {
     var cnae_keys = Object.keys(CNAE);
-    var cnae = random_value_from_array(cnae_keys);
-    return cnae;
+    return random_value_from_array(cnae_keys);
 }
 
 function genera_actividad(cnae) {
@@ -1570,16 +1562,50 @@ var genera_perfil_usuario = function() {
 	perfil['nombre'] = genera_nombre(chico);
 	perfil['apellido1'] = genera_apellido();
 	perfil['apellido2'] = genera_apellido();
+	perfil['nombre_completo'] = perfil['nombre'] + ' ' + perfil['apellido1'] + ' ' + perfil['apellido2'];
+	perfil['fecha_nacimiento'] = genera_fecha_nacimiento();
+	perfil['telefono'] = genera_telefono(true);
+	perfil['email'] = genera_email(8, 10, false);
+	perfil['username'] = genera_username(perfil['nombre'], perfil['fecha_nacimiento']);
+	perfil['password'] = genera_password(8, true, true, true, false);
+	var municipio = genera_municipio();
+	perfil['municipio'] = municipio[1];
+	perfil['provincia'] = genera_provincia(municipio[0]);
+	perfil['direccion'] = genera_direccion();
+	perfil['numero_via'] = genera_numero_via();
+	perfil['codigo_postal'] = genera_codigo_postal(municipio[0]);
+	perfil['iban'] = genera_iban();
+	perfil['tarjeta'] = genera_tarjeta();
+	perfil['tarjeta_fecha'] = genera_tarjeta_fecha();
+	perfil['tarjeta_cvc'] = genera_tarjeta_cvc();
+	perfil['ssn'] = genera_numero_seguridad_social();
+	perfil['pasaporte'] = genera_numero_pasaporte();
 
 	return perfil;
 };
 
 var genera_perfil_empresa = function() {
 	var perfil = {};
+	
+	perfil['cif'] = genera_cif();
+	perfil['razon_social'] = genera_razon_social();
+	perfil['fecha_constitucion']= genera_fecha_nacimiento();
+	perfil['telefono'] = genera_telefono(false);
+	perfil['fax'] = (parseInt(perfil['telefono_empresa']) + 1).toString();
+	perfil['email'] = genera_email(8, 10, false);
+	var municipio = genera_municipio();
+	perfil['municipio'] = municipio[1];
+	perfil['provincia'] = genera_provincia(municipio[0]);
+	perfil['direccion'] = genera_direccion();
+	perfil['numero_via'] = genera_numero_via();
+	perfil['codigo_postal'] = genera_codigo_postal(municipio[0]);
+	perfil['cnae'] = genera_cnae();
+	perfil['actividad'] = genera_actividad(perfil['cnae']);
+
 	return perfil;
 };
 
-mapa = {
+var mapa = {
 	'perfil_usuario': genera_perfil_usuario,
 	'perfil_empresa': genera_perfil_empresa
 };
