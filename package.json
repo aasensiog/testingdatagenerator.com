@@ -12,5 +12,7 @@
     "grunt-contrib-uglify": "^3.4.0",
     "grunt-ftp-deploy": "^0.2.0"
   },
-  "dependencies": {}
+  "dependencies": {
+    "jxon": "^2.0.0-beta.5"
+  }
 }

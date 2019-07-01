@@ -1438,18 +1438,18 @@ $(document).ready(function() {
 
 		if (format == 'json') {
 
-			// var finalVal = '[';
-            //
-			// // Preparar el array a la forma correcta para la la transformación a csv en la descarga
-			// for (var i = 0; i < result.length; i++) {
-			// 	finalVal += JSON.stringify(result[i]);
-			// 	finalVal += '\n';
-			// }
-			// finalVal += ']'
 			var finalVal = JSON.stringify(result);
 		} else if (format == 'xml') {
-            //TODO
-			return null;
+			var finalVal = '<?xml version="1.0" encoding="UTF-8"?><perfiles>';
+
+			for (var i = 0; i < result.length; i++) {
+				finalVal += '<perfil>';
+				for (var key in result[i]) {
+					finalVal+= '<' + key + '>' + result[i][key] + '</' + key + '>';
+				}
+				finalVal += '</perfil>';
+			}
+			finalVal += '</perfiles>';
 		} else {
 			return null;
 		}
