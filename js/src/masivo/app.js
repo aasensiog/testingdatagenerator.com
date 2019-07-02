@@ -47,31 +47,49 @@ $(document).ready(function() {
 
 	$('#masivo_download').click(function() {
 		var format = $('#masivo_format').val(),
-			nombre = $('#masivo_filename').val()||$('#masivo_doc').val()||'mifichero';
-		var extension = (format == 'txt' ? 'text/plain' : 'text/csv');
+			nombre = $('#masivo_filename').val()||$('#masivo_doc').val()||'mifichero',
+			extension = '';
 
+		switch (format) {
+			case 'txt':
+				extension = 'text/plain';
+				break;
+			case 'csv':
+				extension = 'text/csv';
+				break;
+			case 'json':
+				extension = 'text/json';
+				break;
+			default:
+				extension = 'text';
+				break;
+		}
 		var finalVal = '';
 		var content = [];
 
-		// Preparar el array a la forma correcta para la la transformación a csv en la descarga
-		for (var i = 0; i < result.length; i++) {
-			content.push([result[i]]);
-		}
-
-		for (var i = 0; i < content.length; i++) {
-			var value = content[i];
-
-			for (var j = 0; j < value.length; j++) {
-				var innerValue =  value[j]===null?'':value[j].toString();
-				var result2 = innerValue.replace(/"/g, '""');
-				if (result2.search(/("|,|\n)/g) >= 0)
-					result2 = '"' + result2 + '"';
-				if (j > 0)
-					finalVal += ',';
-				finalVal += result2;
+		if (format == 'txt' || format == 'csv') {
+			// Preparar el array a la forma correcta para la la transformación a csv en la descarga
+			for (var i = 0; i < result.length; i++) {
+				content.push([result[i]]);
 			}
 
-			finalVal += '\n';
+			for (var i = 0; i < content.length; i++) {
+				var value = content[i];
+
+				for (var j = 0; j < value.length; j++) {
+					var innerValue =  value[j]===null?'':value[j].toString();
+					var result2 = innerValue.replace(/"/g, '""');
+					if (result2.search(/("|,|\n)/g) >= 0)
+						result2 = '"' + result2 + '"';
+					if (j > 0)
+						finalVal += ',';
+					finalVal += result2;
+				}
+
+				finalVal += '\n';
+			}
+		} else if (format == 'json') {
+			finalVal = JSON.stringify(result);
 		}
 
 		download_complex(nombre + '.' + format, finalVal, extension);
