@@ -145,5 +145,7 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload', ['clean', 'uglify', 'cssmin', 'copy', 'ftp-deploy']);
 
-
+    // NEW DEPLOY
+    //grunt pre; cp -rf dist/* ../aasensiog.github.io/;
+    //cd $HOME/Desktop/github/aasensiog.github.io/; git add .; git ci -am 'new version'; git push;
 };
