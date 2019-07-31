@@ -84,11 +84,11 @@ module.exports = function (grunt) {
                     
                     {expand: true, cwd: 'js/lib/bootstrap/', src: '**', dest: 'dist/js/bootstrap/'},
 
-                    {expand: true, src: ['favicon/**', 'templates/**'], dest: 'dist/'},
+                    {expand: true, src: ['favicon/**', 'templates/**', 'img/**'], dest: 'dist/'},
 
                     // {expand: true, src: ['css/lib/*'], dest: 'dist/css/lib/'},
                     // {expand: true, src: ['css/fonts/*'], dest: 'dist/css/fonts/'},
-                    {expand: true, src: ['index.html', '404.shtml', 'cookies.html', 'sitemap.xml', 'ads.txt', 'favicon.ico'], dest: 'dist/'}
+                    {expand: true, src: ['index.html', 'boxing.html', '404.shtml', 'cookies.html', 'sitemap.xml', 'ads.txt', 'favicon.ico'], dest: 'dist/'}
                 ]
             }
         },

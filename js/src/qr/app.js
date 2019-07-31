@@ -210,6 +210,7 @@ var render_barcode = function() {
 var render_barcode_multiple = function () {
     $("#barcode_container").html('');
     var splitted = $('#barcode_textarea').val().split("\n");
+    var canvas = $('<canvas></canvas>')
     var row = $('<div class="row"></div>').appendTo("#barcode_container");
     $.each(splitted, function(i, item) {
         var lg_size;

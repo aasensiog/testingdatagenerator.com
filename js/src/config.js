@@ -15,8 +15,7 @@ var _titles = {
     'vehicle': 'Vehículos',
     'allin1': 'Todo en 1! (para los más rápidos)',
     'masivo': 'Generador en masa',
-    'count': 'Contar caracteres',
-    'boxing': 'Boxing time'
+    'count': 'Contar caracteres'
 };
 
 var dependencies = {
@@ -115,8 +114,5 @@ var dependencies = {
     },
     count: {
         run: ['js/build/count/app.min.js']
-    },
-    boxing: {
-        run: ['js/build/boxing/app.min.js']
     }
 };
