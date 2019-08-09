@@ -112,12 +112,12 @@ var run = function(item) {
 
     $.each(menu_items, function(i, item) {
         $('#container-' + item).attr('hidden', 'hidden');
-        $('#menu-' + item).removeClass('nav-item-nav-active')
+        $('#menu-' + item).parent().removeClass('active')
     });
 
     $(location).attr('hash', '#' + item);
     $('#container-' + item).removeAttr('hidden');
-    $('#menu-' + item).addClass('nav-item-nav-active');
+    $('#menu-' + item).parent().addClass('active');
     $('[data-role=titulo]').html(_titles[item]);
     $('#title').html(_titles[item]);
     $(document).scrollTop(0);
