@@ -11,10 +11,10 @@ var _titles = {
     'password': 'Contraseñas',
     'otrosdc': 'Pasaporte, Código LEI y Seguridad social',
     'crono': 'Cronómetro online',
-    'europeo': 'NIFs europeo',
+    'europeo': 'NIFs europeos',
     'vehicle': 'Vehículos',
-    'allin1': 'Todo en 1! (para los más rápidos)',
-    'masivo': 'Generador en masa',
+    'allin1': 'Todo en 1! (para los que buscan velocidad)',
+    'masivo': 'Generador de datos en masa',
     'count': 'Contar caracteres'
 };
 

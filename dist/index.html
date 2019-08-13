@@ -129,10 +129,9 @@
     </div>
     <!-- END TOAST -->
 
-
     <!-- Sidebar  -->
     <nav id="sidebar">
-        <div class="sidebar-header text-center">
+        <div class="sidebar-header">
             <h3 class="m-0">Generador DNI</h3>
             <a class="navbar-brand hand" id="menu-home" data-role="menu" data-menu-id="home" data-toggle="tooltip" title="Inicio">
                 <img src="favicon/favicon-32x32.png" class="mr-3 rounded-circle img-thumbnail shadow-sm">
@@ -142,7 +141,7 @@
         <ul class="list-unstyled components">
             <li><a class="nav-link hand" id="menu-dni" data-role="menu" data-menu-id="dni" data-toggle="tooltip" title="Generador de DNI (NIF, NIE, CIF) y Calculador de la cifra de control"><i class="fas fa-id-card"></i> <span>NIF, NIE, CIF</span></a></li></li>
             <li><a class="nav-link hand" id="menu-iban" data-role="menu" data-menu-id="iban" data-toggle="tooltip" title="Generador de IBAN, Cuenta corriente y Tarjeta de crédito"><i class="fas fa-wallet"></i> <span>IBAN, CCC, Tarjetas</span></a></li>
-            <li><a class="nav-link hand" id="menu-qr" data-role="menu" data-menu-id="qr" data-toggle="tooltip" title="Generador de códigos QR y descárgalos como imagen"><i class="fas fa-qrcode"></i> <span>QR y barras</span></a></li>
+            <li><a class="nav-link hand" id="menu-qr" data-role="menu" data-menu-id="qr" data-toggle="tooltip" title="Generador de códigos QR y códigos de barras y descárgalos como imagen"><i class="fas fa-qrcode"></i> <span>QR y barras</span></a></li>
             <li><a class="nav-link hand" id="menu-lorem" data-role="menu" data-menu-id="lorem" data-toggle="tooltip" title="Generador de textos aleatorios. Control por caracteres, palabras o frases"><i class="fas fa-quote-right"></i> <span>Lorem Ipsum</span></a></li>
             <li><a class="nav-link hand" id="menu-profiles" data-role="menu" data-menu-id="profiles" data-toggle="tooltip" title="Generador de perfiles para formularios. Personas y empresas"><i class="fas fa-user-circle"></i> <span>Perfiles</span></a></li>
             <li><a class="nav-link hand" id="menu-password" data-role="menu" data-menu-id="password" data-toggle="tooltip" title="Generador de contraseñas. Validador de seguridad de contraseña"><i class="fas fa-key"></i> <span>Contraseñas</span></a></li>
@@ -164,12 +163,17 @@
 
 <!-- Page Content  -->
     <div id="content">
-        <button type="button" id="sidebarCollapse" class="btn btn-info">
-            <i class="fas fa-bars"></i>
-            <span>Menú</span>
-        </button>
-        <br>
-        <br>
+        <div class="row">
+            <div class="col-2">
+                <button type="button" id="sidebarCollapse" class="btn btn-info">
+                    <i class="fas fa-bars text-white"></i>
+                    <!--<span>Menú</span>-->
+                </button>
+            </div>
+            <div class="col-10">
+                <h1 id="title" class="float-right text-info"></h1>
+            </div>
+        </div>
         <div class="row advertisement">
             <div class='col text-center'>
                 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -201,10 +205,6 @@
 
         <br>
 
-        <!--<button id="sidebarCollapse" type="button" class="btn btn-light bg-white rounded-pill shadow-sm px-4 mb-4"><i class="fa fa-bars mr-2"></i></button>-->
-
-        <br>
-
         <div id="container-alert"></div>
 
         <div class="snackbar text-center">
@@ -214,27 +214,13 @@
         <div class="row">
             <div class="col-md-12">
                 <div id="spinner" class="text-center">
-                    <span style="color:#17a2b8">
-                        <i class="fa fa-spinner fa-spin fa-10x"></i>
+                    <span class="text-info">
+                        <i class="fas fa-spinner fa-10x"></i>
                     </span>
                 </div>
 
-                <!-- TODO: Do it dinamically -->
-                <div id="container-home" hidden></div>
-                <div id="container-dni" hidden></div>
-                <div id="container-iban" hidden></div>
-                <div id="container-qr" hidden></div>
-                <div id="container-lorem" hidden></div>
-                <div id="container-profiles" hidden></div>
-                <div id="container-password" hidden></div>
-                <div id="container-otrosdc" hidden></div>
-                <div id="container-crono" hidden></div>
-                <div id="container-europeo" hidden></div>
-                <div id="container-vehicle" hidden></div>
-                <div id="container-allin1" hidden></div>
-                <div id="container-masivo" hidden></div>
-                <div id="container-count" hidden></div>
-                <div id="container-stats" hidden></div>
+                <div id="containers"></div>
+
             </div>
         </div>
 
@@ -322,7 +308,7 @@
         <div class="collapse show" id="rating">
             <div class="row secondary">
                 <div class="col-md-6 col-sm-12">
-                    <legend class="text-white bg-dark">Valoraciones y comentarios</legend>
+                    <h3 class="text-theme">Valoraciones y comentarios</h3>
                     <br>
                     <div class="yotpo yotpo-main-widget"
                          data-product-id="10"
@@ -333,8 +319,8 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <legend class="text-white bg-dark">Encuesta</legend>
-                    <script>(function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src=["https:"===location.protocol?"https://":"http://","widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgd5BDNAfWALgC0SImMh1TKNTDzxR0NlOUcQ9bM3fiKJhE.js"].join(""),a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");</script>
+                    <h3 class="text-theme">Encuesta</h3>
+                    <script>(function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src=["https:"===location.protocol?"https://":"http://","widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgd5A6lqMGTTGvz1r5Uxxx05V0rzVGOlcHLSODvZ1bR6Fe.js"].join(""),a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");</script>
                 </div>
             </div>
         </div>

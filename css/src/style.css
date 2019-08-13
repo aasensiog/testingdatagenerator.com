@@ -65,6 +65,14 @@ section {
     -webkit-transition:  box-shadow .1s ease-in;
 }
 
+.bg-theme {
+    background-color: #74b9ff;
+}
+
+.text-theme {
+    color: #74b9ff;
+}
+
 * {
   border-radius: 0 !important;
 }

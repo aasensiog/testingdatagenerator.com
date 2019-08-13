@@ -85,6 +85,11 @@ var run = function(item) {
     });
     
     if (!loaded[item]) {
+        
+        if ($("#container-" + item).length === 0 ) {
+            var id = 'container-'+item;
+            $('<div id="'+id+'" hidden></div>').appendTo("#containers");
+        }
 
         $("#container-" + item).load("templates/" + item + ".html", function () {
 
