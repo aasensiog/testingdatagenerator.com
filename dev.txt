@@ -11,9 +11,8 @@ npm install -g grunt-cli
 npm install
 
 // DEPLOY ON GITHUB
-grunt pre
-cd /Users/aasensio/Desktop/github/aasensiog.github.io; cp -rf ../generadordni.es/dist/* .; git add .; git ci -am 'upload boxing'; git push
 
+cd /Users/aasensio/Desktop/github/generadordni.es; grunt pre; cd /Users/aasensio/Desktop/github/aasensiog.github.io; cp -rf ../generadordni.es/dist/* .; git add .; git ci -am 'ads again'; git push; cd /Users/aasensio/Desktop/github/generadordni.es;
 // UGLIFY
 grunt uglify
 
