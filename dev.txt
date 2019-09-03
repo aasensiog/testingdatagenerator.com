@@ -10,7 +10,8 @@ https://es.surveymonkey.com
 npm install -g grunt-cli
 npm install
 
-// UPLOAD
+// DEPLOY ON GITHUB
+grunt pre
 cd /Users/aasensio/Desktop/github/aasensiog.github.io; cp -rf ../generadordni.es/dist/* .; git add .; git ci -am 'upload boxing'; git push
 
 // UGLIFY
