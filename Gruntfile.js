@@ -28,7 +28,7 @@ module.exports = function (grunt) {
                 files: {
                     'dist/js/build/lib.min.js': [
                         'js/lib/clipboard.min.js',
-                        'js/lib/cookieconsent.min.js',
+                        // 'js/lib/cookieconsent.min.js',
                         'js/lib/fontawesome-all.min.js',
                         'js/lib/jquery-3.3.1.min.js',
                         'js/lib/jquery.formatter.min.js',
