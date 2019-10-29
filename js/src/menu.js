@@ -60,6 +60,59 @@ $(document).ready(function() {
     //     }
     // })
 
+    var bat = function () {
+        var img = new Image();
+        img.src = 'https://i.imgur.com/1REy1pJ.gif';
+        img.style.width = '400px';
+        img.style.height = '350px';
+        img.style.transition = '8s all linear';
+        img.style.position = 'fixed';
+        img.style.left = '-400px';
+        // img.style.bottom = 'calc(-50% + 300px)'
+        img.style.bottom = '200px';
+        img.style.zIndex = 999999;
+        document.body.appendChild(img);
+        window.setTimeout(function () {
+            img.style.left = 'calc(100% + 500px)'
+        }, 50);
+        window.setTimeout(function () {
+            img.parentNode.removeChild(img)
+        }, 8000);
+    };
+
+
+    var ghost = function() {
+        var img = new Image();
+        img.src = 'https://i.imgur.com/PTcNLrx.gif';
+        img.style.width = '374px';
+        img.style.height = '375px';
+        img.style.transition = '6s all';
+        img.style.position = 'fixed';
+        img.style.right = '-374px';
+        img.style.bottom = 'calc(-50% + 450px)';
+        img.style.zIndex = 999999;
+        document.body.appendChild(img);
+        window.setTimeout(function () {
+            img.style.right = 'calc(50% - 187px)';
+        }, 50);
+        window.setTimeout(function () {
+            img.style.right = 'calc(100% + 375px)';
+        }, 4300);
+        window.setTimeout(function () {
+            img.parentNode.removeChild(img);
+        }, 7300);
+    };
+
+    setTimeout(function() {
+        bat();
+    }, 10000);
+
+    setTimeout(function() {
+        ghost();
+    }, 60000);
+
+
+
 });
 
 function getScripts(scripts, callback) {
