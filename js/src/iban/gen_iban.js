@@ -32,11 +32,17 @@ function calcula_dc(numeroCuenta) {
 }
 
 function genera_ccc() {
-
-    var entidad = random_value_from_array(bancos),
+	var entidad = random_value_from_array(bancos),
 	//var entidad = pad((Math.floor((Math.random() * 10000))).toString(), 4),
-		oficina = pad((Math.floor((Math.random() * 10000))).toString(), 4),
-		cuenta = pad((Math.floor((Math.random() * 10000000000))).toString(), 10),
+	oficina = numero_aleatorio_digitos(4),
+	cuenta = numero_aleatorio_digitos(10),
+	numeroCuenta = entidad + oficina + "--" + cuenta;
+	return entidad + oficina + calcula_dc(numeroCuenta) + cuenta;
+}
+
+function genera_ccc_personalizado(entidad) {
+		var oficina = numero_aleatorio_digitos(4),
+		cuenta = numero_aleatorio_digitos(10),
 		numeroCuenta = entidad + oficina + "--" + cuenta;
 
 	return entidad + oficina + calcula_dc(numeroCuenta) + cuenta;
@@ -46,8 +52,12 @@ function genera_iban() {
 	return IBAN.convertir(genera_ccc()).split(' ').join('');
 }
 
+function genera_iban_personalizado(entidad) {
+	return IBAN.convertir(genera_ccc_personalizado(entidad)).split(' ').join('');
+}
+
 function genera_tarjeta(tipo_tarjeta) {
-	var tarjeta = pad((Math.floor((Math.random() * 100000000000000))).toString(), 14),
+	var tarjeta = numero_aleatorio_digitos(14),
         emisora = tipo_tarjeta || '4',
         numero_con_0 = emisora + tarjeta + '0';
 	return emisora + tarjeta + (calcula_dc_tarjeta(numero_con_0)).toString();
@@ -75,14 +85,6 @@ function calcula_dc_tarjeta(value) {
 		bEven = !bEven;
 	}
 	return (10 - (nCheck % 10)) % 10;
-}
-
-function genera_ccc_banco(entidad) {
-	var entidad = entidad,
-		oficina = pad((Math.floor((Math.random() * 10000))).toString(), 4),
-		cuenta = pad((Math.floor((Math.random() * 10000000000))).toString(), 10),
-		numeroCuenta = entidad + oficina + "--" + cuenta;
-	return entidad + oficina + calcula_dc(numeroCuenta) + cuenta;
 }
 
 

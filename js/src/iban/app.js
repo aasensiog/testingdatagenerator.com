@@ -2,6 +2,7 @@ $(document).ready(function () {
 
     var ccc_historic = [],
         iban_historic = [],
+        iban_personalizado_historic = [],
         tarjeta_historic = [];
 
     var draw_historic = function (list_id, array) {
@@ -78,6 +79,33 @@ $(document).ready(function () {
         });
     });
 
+    $('#iban_personalizado').click(function () {
+        $('#iban_personalizado_error').text('');
+        var escape = function () {
+            $('#iban_personalizado_error').text('* Formato inválido');
+        };
+
+        var entidad = $('#codigo_entidad').val();
+        if (!entidad || entidad.toString().length != 4) {
+            return escape();
+        }
+
+        $('#clean_historic_iban_personalizado').show();
+        var primer_iban_personalizado = genera_iban_personalizado(entidad);
+        $('#result_iban_personalizado').val(IBAN.formatear(primer_iban_personalizado));
+        $('#result_iban_personalizado_2').val(primer_iban_personalizado);
+
+        iban_personalizado_historic.push(IBAN.formatear(primer_iban_personalizado));
+        draw_historic('#historial_iban_personalizado', iban_personalizado_historic);
+        ga('send', {
+            hitType: 'event',
+            eventCategory: 'click',
+            eventAction: 'GENERATE',
+            eventLabel: 'CUSTOM IBAN',
+			eventValue: 1
+        });
+    });
+
     $('#mas_bancos').click(function() {
         var list_id = '#codigos_bancarios_espanya';
         $(list_id).html('');
@@ -86,7 +114,7 @@ $(document).ready(function () {
         );
         $.each(principales_espanya.sort(), function (i, elem) {
             var val = elem.codigo,
-                ccc = genera_ccc_banco(elem.codigo),
+                ccc = genera_ccc_personalizado(elem.codigo),
                 ccc_sep = IBAN.formatear(ccc, '-'),
                 iban = IBAN.convertir(ccc).split(' ').join(''),
                 iban_sep = IBAN.convertir(ccc),
@@ -153,6 +181,12 @@ $(document).ready(function () {
     $('#clean_historic_iban').click(function () {
         iban_historic = [];
         draw_historic('#historial_iban', iban_historic);
+        $(this).hide();
+    });
+
+    $('#clean_historic_iban_personalizado').click(function () {
+        iban_personalizado_historic = [];
+        draw_historic('#historial_iban_personalizado', iban_personalizado_historic);
         $(this).hide();
     });
 
