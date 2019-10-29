@@ -10,9 +10,9 @@ var mapa = {
 	'bastidor': genera_bastidor,
 	'ccc': genera_ccc,
 	'iban': genera_iban,
-	'tarjeta': genera_tarjeta,
-	'perfil_usuario': genera_perfil_usuario,
-	'perfil_empresa': genera_perfil_empresa
+	'tarjeta': genera_tarjeta
+	// 'perfil_usuario': genera_perfil_usuario,
+	// 'perfil_empresa': genera_perfil_empresa
 };
 
 var max_quantity = 100;
