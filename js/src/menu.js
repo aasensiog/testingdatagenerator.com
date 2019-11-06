@@ -12,6 +12,53 @@ var v = function() {
     return '?' + (Math.random() * 100000).toString();
 };
 
+// #################### COMMON ########################
+
+var pad = function(str, max) {
+	str = str.toString();
+  	return str.length < max ? pad("0" + str, max) : str;
+};
+
+var reload_tooltips = function() {
+	$('[data-toggle="tooltip"]').tooltip();
+};
+
+var alerta_copiado = function () {
+	$(".snackbar").addClass("show");
+    setTimeout(function(){
+		$(".snackbar").removeClass("show");
+	}, 1000);
+};
+
+var download = function(filename, text) {
+	var element = document.createElement('a');
+	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+	element.setAttribute('download', filename);
+	element.style.display = 'none';
+	document.body.appendChild(element);
+	element.click();
+	document.body.removeChild(element);
+    ga('send', {
+        hitType: 'event',
+        eventCategory: 'click',
+        eventAction: 'DOWNLOAD',
+        eventLabel: 'DOWNLOAD_FILE',
+		eventValue: 1
+    });
+};
+
+var numeroAleatorio = function(min, max) {
+    return Math.round(Math.random() * (max - min) + min);
+};
+
+var random_value_from_array = function(array) {
+    return array[Math.floor(Math.random() * array.length)];
+};
+
+var numero_aleatorio_digitos = function(digitos) {
+    return pad(Math.floor((Math.random() * Math.pow(10, digitos))).toString(), digitos)
+};
+
 $(document).ready(function() {
 
     var hash = ($(location).attr('hash') || default_item).substr(1);
@@ -60,58 +107,65 @@ $(document).ready(function() {
     //     }
     // })
 
-    var bat = function () {
-        var img = new Image();
-        img.src = 'https://i.imgur.com/1REy1pJ.gif';
-        img.style.width = '400px';
-        img.style.height = '350px';
-        img.style.transition = '8s all linear';
-        img.style.position = 'fixed';
-        img.style.left = '-400px';
-        // img.style.bottom = 'calc(-50% + 300px)'
-        img.style.bottom = '200px';
-        img.style.zIndex = 999999;
-        document.body.appendChild(img);
-        window.setTimeout(function () {
-            img.style.left = 'calc(100% + 500px)'
-        }, 50);
-        window.setTimeout(function () {
-            img.parentNode.removeChild(img)
-        }, 8000);
-    };
-
-
-    var ghost = function() {
-        var img = new Image();
-        img.src = 'https://i.imgur.com/PTcNLrx.gif';
-        img.style.width = '374px';
-        img.style.height = '375px';
-        img.style.transition = '6s all';
-        img.style.position = 'fixed';
-        img.style.right = '-374px';
-        img.style.bottom = 'calc(-50% + 450px)';
-        img.style.zIndex = 999999;
-        document.body.appendChild(img);
-        window.setTimeout(function () {
-            img.style.right = 'calc(50% - 187px)';
-        }, 50);
-        window.setTimeout(function () {
-            img.style.right = 'calc(100% + 375px)';
-        }, 4300);
-        window.setTimeout(function () {
-            img.parentNode.removeChild(img);
-        }, 7300);
-    };
-
-    setTimeout(function() {
-        bat();
-    }, 10000);
-
-    setTimeout(function() {
-        ghost();
-    }, 60000);
-
-
+    // Halloween
+    // var bat = function () {
+    //     var img = new Image();
+    //     img.src = 'https://i.imgur.com/1REy1pJ.gif';
+    //     img.style.width = '400px';
+    //     img.style.height = '350px';
+    //     img.style.transition = '8s all linear';
+    //     img.style.position = 'fixed';
+    //     img.style.left = '-400px';
+    //     // img.style.bottom = 'calc(-50% + 300px)'
+    //     img.style.bottom = '200px';
+    //     img.style.zIndex = 999999;
+    //     document.body.appendChild(img);
+    //     window.setTimeout(function () {
+    //         img.style.left = 'calc(100% + 500px)'
+    //     }, 50);
+    //     window.setTimeout(function () {
+    //         img.parentNode.removeChild(img)
+    //     }, 8000);
+    // };
+    //
+    //
+    // var ghost = function() {
+    //     var img = new Image();
+    //     img.src = 'https://i.imgur.com/PTcNLrx.gif';
+    //     img.style.width = '374px';
+    //     img.style.height = '375px';
+    //     img.style.transition = '6s all';
+    //     img.style.position = 'fixed';
+    //     img.style.right = '-374px';
+    //     img.style.bottom = 'calc(-50% + 450px)';
+    //     img.style.zIndex = 999999;
+    //     document.body.appendChild(img);
+    //     window.setTimeout(function () {
+    //         img.style.right = 'calc(50% - 187px)';
+    //     }, 50);
+    //     window.setTimeout(function () {
+    //         img.style.right = 'calc(100% + 375px)';
+    //     }, 4300);
+    //     window.setTimeout(function () {
+    //         img.parentNode.removeChild(img);
+    //     }, 7300);
+    // };
+    //
+    // $("[name=halloween]").click(function() {
+    //     if (numero_aleatorio_digitos(9) % 2 == 0) {
+    //         bat();
+    //     } else {
+    //         ghost();
+    //     }
+    // });
+    //
+    // setTimeout(function() {
+    //     bat();
+    // }, 10000);
+    //
+    // setTimeout(function() {
+    //     ghost();
+    // }, 60000);
 
 });
 
@@ -206,49 +260,4 @@ var run = function(item) {
 //     });
 // };
 
-// #################### COMMON ########################
 
-var pad = function(str, max) {
-	str = str.toString();
-  	return str.length < max ? pad("0" + str, max) : str;
-};
-
-var reload_tooltips = function() {
-	$('[data-toggle="tooltip"]').tooltip();
-};
-
-var alerta_copiado = function () {
-	$(".snackbar").addClass("show");
-    setTimeout(function(){
-		$(".snackbar").removeClass("show");
-	}, 1000);
-};
-
-var download = function(filename, text) {
-	var element = document.createElement('a');
-	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
-	element.setAttribute('download', filename);
-	element.style.display = 'none';
-	document.body.appendChild(element);
-	element.click();
-	document.body.removeChild(element);
-    ga('send', {
-        hitType: 'event',
-        eventCategory: 'click',
-        eventAction: 'DOWNLOAD',
-        eventLabel: 'DOWNLOAD_FILE',
-		eventValue: 1
-    });
-};
-
-var numeroAleatorio = function(min, max) {
-    return Math.round(Math.random() * (max - min) + min);
-};
-
-var random_value_from_array = function(array) {
-    return array[Math.floor(Math.random() * array.length)];
-};
-
-var numero_aleatorio_digitos = function(digitos) {
-    return pad(Math.floor((Math.random() * Math.pow(10, digitos))).toString(), digitos)
-};
