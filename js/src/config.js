@@ -9,7 +9,7 @@ var _titles = {
     'lorem': 'Textos Lorem Ipsum',
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas',
-    'otrosdc': 'Pasaporte, Código LEI y Seguridad social',
+    'otrosdc': 'Pasaporte, Código LEI, Seguridad social y CUPS',
     'crono': 'Cronómetro online',
     'europeo': 'NIFs europeos',
     'vehicle': 'Vehículos',

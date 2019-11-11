@@ -4,13 +4,29 @@ $(document).ready(function() {
     
     var ssn_historic = [],
         pasaporte_historic = [],
-		lei_historic = [];
+		lei_historic = [],
+		cups_luz_historic = [],
+		cups_gas_historic = [];
 
 	var clean_lei = function() {
 		$('#valida_lei_error').text('');
 		$('#valida_lei_res').text('');
 		$('#valida_lei_res').removeClass('text-success');
 		$('#valida_lei_res').removeClass('text-danger');
+	};
+
+	var clean_cups_luz = function() {
+		$('#valida_cups_luz_error').text('');
+		$('#valida_cups_luz_res').text('');
+		$('#valida_cups_luz_res').removeClass('text-success');
+		$('#valida_cups_luz_res').removeClass('text-danger');
+	};
+
+	var clean_cups_gas = function() {
+		$('#valida_cups_gas_error').text('');
+		$('#valida_cups_gas_res').text('');
+		$('#valida_cups_gas_res').removeClass('text-success');
+		$('#valida_cups_gas_res').removeClass('text-danger');
 	};
 
 	var draw_historic = function(list_id, array) {
@@ -184,6 +200,74 @@ $(document).ready(function() {
 		if (e.which === 13) { // 13 is enter
 		  $('#valida_lei_btn').click();
 		}
+	});
+
+
+	// CUPS LUZ
+    $('#cups_luz').click(function() {
+		$('#clean_historic_cups_luz').show();
+		$('#download_cups_luz').show();
+		var cups_luz = genera_cups_luz();
+		$('#result_cups_luz').html(cups_luz);
+		cups_luz_historic.push(cups_luz);
+		draw_historic('#historial_cups_luz', cups_luz_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'cups_luz',
+			eventValue: 1
+		});
+
+	});
+
+    $('#cups_luz').click();
+
+    $('#clean_historic_cups_luz').click(function() {
+		cups_luz_historic = [];
+		draw_historic('#historial_cups_luz', cups_luz_historic);
+		$(this).hide();
+		$('#download_cups_luz').hide();
+	});
+
+	$('#download_cups_luz').click(function() {
+		var texto = cups_luz_historic.join("\r\n");
+		download('lista_cups_luzs.txt', texto);
+	});
+	
+	
+
+
+	// CUPS LUZ
+    $('#cups_gas').click(function() {
+		$('#clean_historic_cups_gas').show();
+		$('#download_cups_gas').show();
+		var cups_gas = genera_cups_gas();
+		$('#result_cups_gas').html(cups_gas);
+		cups_gas_historic.push(cups_gas);
+		draw_historic('#historial_cups_gas', cups_gas_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'cups_gas',
+			eventValue: 1
+		});
+
+	});
+
+    $('#cups_gas').click();
+
+    $('#clean_historic_cups_gas').click(function() {
+		cups_gas_historic = [];
+		draw_historic('#historial_cups_gas', cups_gas_historic);
+		$(this).hide();
+		$('#download_cups_gas').hide();
+	});
+
+	$('#download_cups_gas').click(function() {
+		var texto = cups_gas_historic.join("\r\n");
+		download('lista_cups_gass.txt', texto);
 	});
 
     // #################### COMMON ########################
