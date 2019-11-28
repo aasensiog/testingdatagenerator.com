@@ -238,7 +238,7 @@ $(document).ready(function() {
 	
 
 
-	// CUPS LUZ
+	// CUPS GAS
     $('#cups_gas').click(function() {
 		$('#clean_historic_cups_gas').show();
 		$('#download_cups_gas').show();

@@ -57,7 +57,7 @@ var genera_numero_pasaporte = function () {
 
 var genera_cups_luz = function() {
     var cups = 'ES' + random_value_from_array(distribuidora_luz) + numero_aleatorio_digitos(12);
-    return cups + calcula_dc_cups(cups.substring(2,16)) + numero_aleatorio_digitos(1) + random_value_from_array(abc);
+    return cups + calcula_dc_cups(cups.substring(2,16))/* + numero_aleatorio_digitos(1) + random_value_from_array(abc)*/;
 };
 
 
