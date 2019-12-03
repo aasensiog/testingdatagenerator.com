@@ -56,6 +56,10 @@ function genera_iban_personalizado(entidad) {
 	return IBAN.convertir(genera_ccc_personalizado(entidad)).split(' ').join('');
 }
 
+function genera_iban_para_bic() {
+	return IBAN.convertir(genera_ccc_personalizado(random_value_from_array(Object.keys(principales_espanya_dict)))).split(' ').join('');
+}
+
 function genera_tarjeta(tipo_tarjeta) {
 	var tarjeta = numero_aleatorio_digitos(14),
         emisora = tipo_tarjeta || '4',
@@ -94,4 +98,8 @@ function genera_tarjeta_fecha() {
 
 function genera_tarjeta_cvc() {
 	return pad(Math.floor((Math.random() * 1000)).toString(), 3);
+}
+
+function calcula_bic_from_entity_code(code) {
+	return principales_espanya_dict[code].bic + 'ES' + random_value_from_array(['BB', 'MM', 'M1', '2M', '2B']) + numero_aleatorio_digitos(3);
 }

@@ -103,3 +103,94 @@ function valida_cups(CUPS){
 
 	return {success: true};
 }
+
+var calcula_dc_referencia_catastral = function(referenciaCatastral) {
+    //Valor por el que se debe multiplicar cada posición de cada subcadena
+    var pesoPosicion=[13,15,12,5,4,17,9,21,3,7,1];
+    var letraDc='MQWERTYUIOPASDFGHJKLBZX';
+
+    //Sólo se comprueban las referencias catastrales con 20 carácteres alfanuméricos,
+	//los dos últimos corresponden a los dígitos de control.
+	if(referenciaCatastral===null || referenciaCatastral.length!==18)
+    {
+        return -1;
+    }
+    referenciaCatastral=referenciaCatastral.toUpperCase();
+
+    //Para calcular cada dígito de control se utilizan siguientes subcadenas
+	var cadenaPrimerDC=(referenciaCatastral.substring(0,7) + referenciaCatastral.substring(14,18)).toUpperCase();
+    var cadenaSegundoDC=(referenciaCatastral.substring(7,14) + referenciaCatastral.substring(14,18)).toUpperCase();
+
+    var cadenasDC=[cadenaPrimerDC, cadenaSegundoDC];
+    var dcCalculado='';
+
+	cadenasDC.forEach(function(cadena)
+    {
+        var sumaDigitos=0;
+
+        /*
+            Para el cálculo de cada dígito de control, se deben de sumar cada
+            uno de los carácteres de cada cadena.
+            Si el carácter no es numérico el valor corresponde de la siguiente
+            manera: A = 1, B = 2, ..., Z = 27.
+        */
+		cadena.split('').forEach(function(caracter, posicion)
+        {
+            valorCaracter=caracter;
+
+            if(caracter>='A' && caracter<='N')
+            {
+                valorCaracter=caracter.charCodeAt()-64;
+            }
+            else if(caracter==='Ñ')
+            {
+                valorCaracter=15;
+            }
+            else if(caracter>'N')
+            {
+                valorCaracter=caracter.charCodeAt()-63;
+            }
+
+            sumaDigitos=(sumaDigitos+(valorCaracter*pesoPosicion[posicion]))%23;
+
+
+        });
+
+        //Valor del dígito de control calculado
+        dcCalculado+=letraDc.charAt(sumaDigitos);
+
+    });
+
+    return dcCalculado;
+};
+
+var genera_referencia_catastral_urbana = function() {
+    var finca = numero_aleatorio_digitos(7),
+        hoja = random_value_from_array(abc) + random_value_from_array(abc) + numero_aleatorio_digitos(4) + random_value_from_array(abc),
+        local = numero_aleatorio_digitos(4);
+    var ref_menos_dc = finca + hoja + local;
+    return ref_menos_dc + calcula_dc_referencia_catastral(ref_menos_dc);
+};
+
+var genera_referencia_catastral_rustica = function() {
+    var municipio = random_value_from_array(municipios).id,
+        sector = random_value_from_array(abc),
+        poligono = numero_aleatorio_digitos(3),
+        parcela = numero_aleatorio_digitos(5),
+        construccion = numero_aleatorio_digitos(4);
+    var ref_menos_dc = municipio + sector  + poligono + parcela + construccion;
+    return ref_menos_dc + calcula_dc_referencia_catastral(ref_menos_dc);
+};
+
+var genera_referencia_catastral = function() {
+    return genera_referencia_catastral_urbana();
+};
+
+var valida_referencia_catastral = function (referenciaCatastral) {
+    if(referenciaCatastral===null || referenciaCatastral.length!==20)
+    {
+        return false;
+    }
+
+    return (referenciaCatastral.substr(18,20) == calcula_dc_referencia_catastral(referenciaCatastral.substr(0,18)));
+};

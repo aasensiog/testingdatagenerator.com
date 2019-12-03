@@ -118,7 +118,7 @@ $(document).ready(function () {
                 ccc_sep = IBAN.formatear(ccc, '-'),
                 iban = IBAN.convertir(ccc).split(' ').join(''),
                 iban_sep = IBAN.convertir(ccc),
-                bic = principales_espanya_dict[ccc.substr(0,4)].bic + 'ES' + random_value_from_array(['BB', 'MM', 'M1', '2M', '2B']) + numero_aleatorio_digitos(3);
+                bic = calcula_bic_from_entity_code(iban.substring(4,8));
             $(list_id).append(
                 '<tr>' +
                 '<td>' + elem.nombre + '</td>' +

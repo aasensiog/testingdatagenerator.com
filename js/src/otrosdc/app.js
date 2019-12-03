@@ -5,6 +5,8 @@ $(document).ready(function() {
     var ssn_historic = [],
         pasaporte_historic = [],
 		lei_historic = [],
+		catastro_historic = [],
+		catastro_rustica_historic = [],
 		cups_luz_historic = [],
 		cups_gas_historic = [];
 
@@ -28,6 +30,21 @@ $(document).ready(function() {
 		$('#valida_cups_gas_res').removeClass('text-success');
 		$('#valida_cups_gas_res').removeClass('text-danger');
 	};
+
+	var clean_catastro = function() {
+		$('#valida_catastro_error').text('');
+		$('#valida_catastro_res').text('');
+		$('#valida_catastro_res').removeClass('text-success');
+		$('#valida_catastro_res').removeClass('text-danger');
+	};
+
+	var clean_catastro_rustica = function() {
+		$('#valida_catastro_rustica_error').text('');
+		$('#valida_catastro_rustica_res').text('');
+		$('#valida_catastro_rustica_res').removeClass('text-success');
+		$('#valida_catastro_rustica_res').removeClass('text-danger');
+	};
+
 
 	var draw_historic = function(list_id, array) {
 		$(list_id).html('');
@@ -135,6 +152,8 @@ $(document).ready(function() {
 		download('lista_pasaportes.txt', texto);
 	});
 
+
+	// LEI
     $('#lei').click(function() {
 		$('#clean_historic_lei').show();
 		$('#download_lei').show();
@@ -268,6 +287,104 @@ $(document).ready(function() {
 	$('#download_cups_gas').click(function() {
 		var texto = cups_gas_historic.join("\r\n");
 		download('lista_cups_gass.txt', texto);
+	});
+
+
+	// CATASTRO URBANA
+	$('#catastro').click(function() {
+		$('#clean_historic_catastro').show();
+		$('#download_catastro').show();
+		var catastro = genera_referencia_catastral();
+		$('#result_catastro').html(catastro);
+		catastro_historic.push(catastro);
+		draw_historic('#historial_catastro', catastro_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'catastro',
+			eventValue: 1
+		});
+
+	});
+
+    $('#catastro').click();
+
+    $('#clean_historic_catastro').click(function() {
+		catastro_historic = [];
+		draw_historic('#historial_catastro', catastro_historic);
+		$(this).hide();
+		$('#download_catastro').hide();
+	});
+
+	$('#download_catastro').click(function() {
+		var texto = catastro_historic.join("\r\n");
+		download('lista_catastros.txt', texto);
+	});
+
+
+	// CATASTRO RUSTICA
+	$('#catastro_rustica').click(function() {
+		$('#clean_historic_catastro_rustica').show();
+		$('#download_catastro_rustica').show();
+		var catastro_rustica = genera_referencia_catastral_rustica();
+		$('#result_catastro_rustica').html(catastro_rustica);
+		catastro_rustica_historic.push(catastro_rustica);
+		draw_historic('#historial_catastro_rustica', catastro_rustica_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'catastro_rustica',
+			eventValue: 1
+		});
+
+	});
+
+    $('#catastro_rustica').click();
+
+    $('#clean_historic_catastro_rustica').click(function() {
+		catastro_rustica_historic = [];
+		draw_historic('#historial_catastro_rustica', catastro_rustica_historic);
+		$(this).hide();
+		$('#download_catastro_rustica').hide();
+	});
+
+	$('#download_catastro_rustica').click(function() {
+		var texto = catastro_rustica_historic.join("\r\n");
+		download('lista_catastro_rusticas.txt', texto);
+	});
+
+
+	$('#valida_catastro_btn').click(function() {
+		var escape = function(msg) {
+			$('#valida_catastro_error').text(msg || '* Formato inválido');
+		};
+
+		clean_catastro();
+		var string = $('#valida_catastro').val();
+		if (string.length == 20) {
+			var res = valida_referencia_catastral(string);
+			if (res) {
+					$('#valida_catastro_res').text('Válido!');
+					$('#valida_catastro_res').addClass('text-success');
+			} else {
+					$('#valida_catastro_res').text('No válido');
+					$('#valida_catastro_res').addClass('text-danger');
+			}
+		} else {
+			escape(null);
+		}
+	});
+
+	$('#valida_catastro').change(function () {
+		clean_catastro();
+	});
+
+	$('#valida_catastro').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#valida_catastro_btn').click();
+		}
 	});
 
     // #################### COMMON ########################

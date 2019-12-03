@@ -1187,9 +1187,11 @@ var nombres_chico = [
 		'1997',
 		'1998',
 		'1999',
-		'2000'
+		'2000',
+		'2001',
+		'2002'
 	],
-	anyos_tarjeta = ['18','19','20','21','22','23'],
+	anyos_tarjeta = ['19','20','21','22','23','24'],
 	dias = [
 		'1',
 		'2',
@@ -1303,7 +1305,8 @@ var nuevo_perfil = function () {
 		direccion = genera_direccion(),
 		numero_via = genera_numero_via(),
 		codigo_postal = genera_codigo_postal(municipio[0]),
-		iban = genera_iban(),
+		iban = genera_iban_para_bic(),
+		bic = calcula_bic_from_entity_code(iban.substring(4,8)),
 		tarjeta = genera_tarjeta(),
 		tarjeta_fecha = genera_tarjeta_fecha(),
 		tarjeta_cvc = genera_tarjeta_cvc(),
@@ -1330,6 +1333,7 @@ var nuevo_perfil = function () {
 	$('#result_profile_apellido1').html(apellido1);
 	$('#result_profile_apellido2').html(apellido2);
 	$('#result_profile_iban').html(iban);
+	$('#result_profile_bic').html(bic);
 	$('#result_profile_avatar').attr('src', avatar_url);
 	$('#result_profile_avatar').attr('data-toggle', 'tooltip');
 	$('#result_profile_avatar').attr('title', nombre + ' ' + apellido1 + ' ' + apellido2);
@@ -1574,7 +1578,8 @@ var genera_perfil_usuario = function() {
 	perfil['direccion'] = genera_direccion();
 	perfil['numero_via'] = genera_numero_via();
 	perfil['codigo_postal'] = genera_codigo_postal(municipio[0]);
-	perfil['iban'] = genera_iban();
+	perfil['iban'] = genera_iban_para_bic();
+	perfil['bic'] = calcula_bic_from_entity_code(perfil['iban'].substring(4,8));
 	perfil['tarjeta'] = genera_tarjeta();
 	perfil['tarjeta_fecha'] = genera_tarjeta_fecha();
 	perfil['tarjeta_cvc'] = genera_tarjeta_cvc();

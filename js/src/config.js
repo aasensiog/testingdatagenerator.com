@@ -9,7 +9,7 @@ var _titles = {
     'lorem': 'Textos Lorem Ipsum',
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas',
-    'otrosdc': 'Pasaporte, Código LEI, Seguridad social y CUPS',
+    'otrosdc': 'Pasaporte, Código LEI, Seguridad social, CUPS, Catastro',
     'crono': 'Cronómetro online',
     'europeo': 'NIFs europeos',
     'vehicle': 'Vehículos',
@@ -63,6 +63,7 @@ var dependencies = {
     otrosdc: {
         deps: [
             'js/build/profiles/provincias.min.js',
+            'js/build/profiles/municipios.min.js',
             // 'js/build/lib/iso-7064.js',
             'js/build/otrosdc/lei.min.js',
             'js/build/otrosdc/otrosdc.min.js'
