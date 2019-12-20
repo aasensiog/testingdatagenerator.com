@@ -8,7 +8,8 @@ $(document).ready(function() {
 		catastro_historic = [],
 		catastro_rustica_historic = [],
 		cups_luz_historic = [],
-		cups_gas_historic = [];
+		cups_gas_historic = [],
+		imei_historic = [];
 
 	var clean_lei = function() {
 		$('#valida_lei_error').text('');
@@ -219,6 +220,39 @@ $(document).ready(function() {
 		if (e.which === 13) { // 13 is enter
 		  $('#valida_lei_btn').click();
 		}
+	});
+
+
+	// IMEI
+    $('#imei').click(function() {
+		$('#clean_historic_imei').show();
+		$('#download_imei').show();
+		var imei = genera_imei();
+		$('#result_imei').html(imei);
+		imei_historic.push(imei);
+		draw_historic('#historial_imei', imei_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'IMEI',
+			eventValue: 1
+		});
+
+	});
+
+    $('#imei').click();
+
+    $('#clean_historic_imei').click(function() {
+		imei_historic = [];
+		draw_historic('#historial_imei', imei_historic);
+		$(this).hide();
+		$('#download_imei').hide();
+	});
+
+	$('#download_imei').click(function() {
+		var texto = imei_historic.join("\r\n");
+		download('lista_imeis.txt', texto);
 	});
 
 
