@@ -27,36 +27,35 @@ $(document).ready(function() {
 	// #################### GENERADOR DNI ########################
 	var nif_historic = {};
 	var list_countries = {
-		be: 'Bélgica',
-		at: 'Austria',
 		de: 'Alemania',
-		se: 'Suecia',
-		dk: 'Dinamarca',
+		at: 'Austria',
+		be: 'Bélgica',
 		bg: 'Bulgaria',
+		cy: 'Chipre',
+		dk: 'Dinamarca',
+		sk: 'Eslovaquia',
+		si: 'Eslovenia',
+		ee: 'Estonia',
 		fi: 'Finlandia',
 		gr: 'Grecia',
+		nl: 'Holanda',
+		hu: 'Hungría',
 		ie: 'Irlanda',
 		it: 'Italia',
+		lt: 'Lituania',
 		lu: 'Luxemburgo',
 		mt: 'Malta',
-		nl: 'Holanda',
 		pl: 'Polonia',
 		pt: 'Portugal',
-		si: 'Eslovenia'
-		//sk: 'Eslovaquia'
+		gb: 'Reino Unido',
+		se: 'Suecia'
 	};
 	$.get('templates/europeo_country.mst', function(template) {
 		var node = null;
 		var i = 0;
 		$.each(list_countries, function (key, item) {
-			// if (i % 5 == 0) {
-			// 	node = $('<div class="card-deck">');
-			// 	$('#res').append(node);
-			// 	$('#res').append($('<br>'));
-			// }
 			var node = $('#res');
 			var id = key;
-			console.info(id);
 			if (!nif_historic[id]) {
 				nif_historic[id] = [];
 			}
@@ -68,8 +67,6 @@ $(document).ready(function() {
 				$('#clean_historic_nif_' + id).show();
 				$('#download_nif_' + id).show();
 				var nif_id = eval('genera_nif_' + id + '()');
-				console.info(nif_id);
-				console.info('#result_nif_' + id);
 				$('#result_nif_' + id).html(nif_id);
 				nif_historic[id].push(nif_id);
 				draw_historic('#historial_nif_' + id, nif_historic[id]);
