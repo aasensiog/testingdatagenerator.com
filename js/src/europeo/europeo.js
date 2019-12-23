@@ -909,8 +909,8 @@ function genera_nif_hu() {
 
 function calcula_cifra_control_lt(nif) {
 /*
-S=1*N(1)+2*N(2)+3*N(3)+4*N(4)+5*N(5)+6*N(6)+7*N(7)+8*N(8)
-si S%11=10, S=3*N(1)+4*N(2)+5*N(3)+6*N(4)+7*N(5)+8*N(6)+9*N(7)+1*N(8)
+S=1*N(1)+2*N(2)+3*N(3)+4*N(4)+5*N(5)+6*N(6)+7*N(7)+8*N(8)+9*N(9)+1*N(10)+2*N(11)
+si S%11=10, S=3*N(1)+4*N(2)+5*N(3)+6*N(4)+7*N(5)+8*N(6)+9*N(7)+1*N(8)+2*N(9)+3*N(10)+4*N(11)
 C(1)=S%11; si C(1)=10, C(1)=0
 */
 
@@ -922,7 +922,10 @@ C(1)=S%11; si C(1)=10, C(1)=0
 		5 * parseInt(nif.charAt(4)) +
 		6 * parseInt(nif.charAt(5)) +
 		7 * parseInt(nif.charAt(6)) +
-		8 * parseInt(nif.charAt(7));
+		8 * parseInt(nif.charAt(7)) +
+		9 * parseInt(nif.charAt(8)) +
+		1 * parseInt(nif.charAt(9)) +
+		2 * parseInt(nif.charAt(10));
 
 	if (s % 11 == 10) {
 		s =
@@ -933,7 +936,10 @@ C(1)=S%11; si C(1)=10, C(1)=0
 		7 * parseInt(nif.charAt(4)) +
 		8 * parseInt(nif.charAt(5)) +
 		9 * parseInt(nif.charAt(6)) +
-		parseInt(nif.charAt(7));
+		1 * parseInt(nif.charAt(7)) +
+		2 * parseInt(nif.charAt(8)) +
+		3 * parseInt(nif.charAt(9)) +
+		4 * parseInt(nif.charAt(10));
 	}
 
 	var c = s % 11;
@@ -945,11 +951,92 @@ C(1)=S%11; si C(1)=10, C(1)=0
 
 function genera_nif_lt() {
 	/*
-	N(1-8)+C(1)
-	N(8)={1}
+	N(1-11)+C(1)
+	N(11)={1}
 	 */
-	var numero = numero_aleatorio_digitos(7) + '1';
+	var numero = numero_aleatorio_digitos(10) + '1';
 
 	var c = calcula_cifra_control_lt(numero);
+	return numero + c;
+}
+
+
+function calcula_cifra_control_lv(nif) {
+/*
+S=9*N(1)+1*N(2)+4*N(3)+8*N(4)+3*N(5)+10*N(6)+2*N(7)+5*N(8)+7*N(9)+6*N(10)
+si S%11=4 y N(1)=9, S=S-45
+si S%11=4, C(1)=4-S%11
+si S%11>4, C(1)=14-S%11
+si S%11<4, C(1)=3-S%11
+*/
+
+	var s =
+		9 * parseInt(nif.charAt(0)) +
+		1 * parseInt(nif.charAt(1)) +
+		4 * parseInt(nif.charAt(2)) +
+		8 * parseInt(nif.charAt(3)) +
+		3 * parseInt(nif.charAt(4)) +
+		10 * parseInt(nif.charAt(5)) +
+		2 * parseInt(nif.charAt(6)) +
+		5 * parseInt(nif.charAt(7)) +
+		7 * parseInt(nif.charAt(8)) +
+		6 * parseInt(nif.charAt(9));
+
+	if (s % 11 == 4 && parseInt(nif.charAt(0)) == 9) {
+		s = s - 45;
+	}
+	var smod11 = s % 11,
+		c;
+	if (smod11 == 4) {
+		c = 4 - s % 11;
+	} else if (smod11 > 4) {
+		c = 14 - s % 11;
+	} else {
+		c = 3 - s % 11;
+	}
+	return c.toString();
+}
+
+function genera_nif_lv() {
+	/*
+	N(1-10)+C(1)
+	N(1)={4,5,6,7,8,9}
+	*/
+	var numero = random_value_from_array([4,5,6,7,8,9]) + numero_aleatorio_digitos(9);
+	var c = calcula_cifra_control_lv(numero);
+	return numero + c;
+}
+
+
+function calcula_cifra_control_ro(nif) {
+/*
+S=7*N(1)+5*N(2)+3*N(3)+2*N(4)+1*N(5)+7*N(6)+5*N(7)+3*N(8)+2*N(9)
+C(1)=S*10%11; si C(1)=10, C(1)=0
+*/
+
+	var s =
+		7 * parseInt(nif.charAt(0)) +
+		5 * parseInt(nif.charAt(1)) +
+		3 * parseInt(nif.charAt(2)) +
+		2 * parseInt(nif.charAt(3)) +
+		1 * parseInt(nif.charAt(4)) +
+		7 * parseInt(nif.charAt(5)) +
+		5 * parseInt(nif.charAt(6)) +
+		3 * parseInt(nif.charAt(7)) +
+		2 * parseInt(nif.charAt(8));
+
+	var c = (s * 10) % 11;
+	if (c == 10) {
+		c = 0;
+	}
+	return c.toString();
+}
+
+function genera_nif_ro() {
+	/*
+	N(1-9)+C(1)
+	*/
+	var numero = numero_aleatorio_digitos(9);
+	var c = calcula_cifra_control_ro(numero);
 	return numero + c;
 }

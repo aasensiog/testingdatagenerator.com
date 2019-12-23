@@ -42,12 +42,14 @@ $(document).ready(function() {
 		hu: 'Hungría',
 		ie: 'Irlanda',
 		it: 'Italia',
+		lv: 'Letonia',
 		lt: 'Lituania',
 		lu: 'Luxemburgo',
 		mt: 'Malta',
 		pl: 'Polonia',
 		pt: 'Portugal',
 		gb: 'Reino Unido',
+		ro: 'Rumanía',
 		se: 'Suecia'
 	};
 	$.get('templates/europeo_country.mst', function(template) {
