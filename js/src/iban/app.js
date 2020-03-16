@@ -67,7 +67,7 @@ $(document).ready(function () {
         var tipo_tarjeta = $('#tipo_tarjeta').val();
         var tarjeta = genera_tarjeta(tipo_tarjeta);
         $('#result_tarjeta').val(IBAN.formatear(tarjeta));
-
+        $('#result_tarjeta_2').val(tarjeta);
         tarjeta_historic.push(IBAN.formatear(tarjeta));
         draw_historic('#historial_tarjeta', tarjeta_historic);
         ga('send', {
