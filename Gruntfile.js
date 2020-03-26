@@ -27,6 +27,7 @@ module.exports = function (grunt) {
             commonlib: {
                 files: {
                     'dist/js/build/lib.min.js': [
+                        //'js/lib/adsense,js',
                         'js/lib/clipboard.min.js',
                         // 'js/lib/cookieconsent.min.js',
                         'js/lib/fontawesome-all.min.js',
