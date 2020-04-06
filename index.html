@@ -37,10 +37,10 @@
 
     <!--<link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">-->
 
-    <link rel="stylesheet" href="css/fonts/Quicksand-Bold.ttf">
-    <link rel="stylesheet" href="css/fonts/Quicksand-Light.ttf">
-    <link rel="stylesheet" href="css/fonts/Quicksand-Medium.ttf">
-    <link rel="stylesheet" href="css/fonts/Quicksand-Regular.ttf">
+    <link rel="stylesheet" type="text/css" href="css/fonts/Quicksand-Bold.ttf">
+    <link rel="stylesheet" type="text/css" href="css/fonts/Quicksand-Light.ttf">
+    <link rel="stylesheet" type="text/css" href="css/fonts/Quicksand-Medium.ttf">
+    <link rel="stylesheet" type="text/css" href="css/fonts/Quicksand-Regular.ttf">
 
     <link rel="stylesheet" href="css/bootstrap/4/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap/4/bootstrap.customtheme.min.css">
@@ -57,14 +57,6 @@
             <!--"theme": "light-bottom"-->
         <!--};-->
     <!--</script>-->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({
-              google_ad_client: "ca-pub-7556109134559449",
-              enable_page_level_ads: true
-         });
-    </script>
-
     <script>
         (function (i, s, o, g, r, a, m) {
             i['GoogleAnalyticsObject'] = r;
@@ -82,13 +74,12 @@
         ga('send', 'pageview');
     </script>
 
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "url": "https://generadordni.es",
-          "logo": "https://generadordni.es/favicon/favicon-96x96.png"
-        }
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({
+              google_ad_client: "ca-pub-7556109134559449",
+              enable_page_level_ads: true
+         });
     </script>
 </head>
 <body>
@@ -97,31 +88,31 @@
     <div class="d-none d-md-block">
         <!-- Position it -->
         <div style="position: fixed; top: 90px; right: 30px; z-index: 3000;">
-            <div role="alert" aria-live="assertive" aria-atomic="true" class="toast">
-                <div class="toast-header bg-warning">
-                    <strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Descarga JSON, XML, CSV</strong>
-                    <small class="text-muted">Recordatorio</small>
-                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="toast-body">
-                    Apartado <a href="#masivo" data-role="menu" data-menu-id="masivo"><b>Generador masivo</b></a> o en <a href="#profiles" data-role="menu" data-menu-id="profiles"><b>Generador de perfiles</b></a> perfiles en la pestaña 'Exportar'
-                </div>
-            </div>
-            <div role="alert" aria-live="assertive" aria-atomic="true" class="toast">
-                <div class="toast-header bg-warning">
-                    <strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Referencia de CATASTRO</strong>
-                    <small class="text-muted">Recordatorio</small>
-                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="toast-body">
-                    Generación de Pasaporte, Seguridad social, Código LEI, Número CUPS, Referencias catastrales
-                    <a href="#otrosdc" data-role="menu" data-menu-id="otrosdc"><b>Ir a la generación</b></a>
-                </div>
-            </div>
+            <!--<div role="alert" aria-live="assertive" aria-atomic="true" class="toast">-->
+                <!--<div class="toast-header bg-warning">-->
+                    <!--<strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Descarga JSON, XML, CSV</strong>-->
+                    <!--<small class="text-muted">Recordatorio</small>-->
+                    <!--<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">-->
+                        <!--<span aria-hidden="true">&times;</span>-->
+                    <!--</button>-->
+                <!--</div>-->
+                <!--<div class="toast-body">-->
+                    <!--Apartado <a href="#masivo" data-role="menu" data-menu-id="masivo"><b>Generador masivo</b></a> o en <a href="#profiles" data-role="menu" data-menu-id="profiles"><b>Generador de perfiles</b></a> perfiles en la pestaña 'Exportar'-->
+                <!--</div>-->
+            <!--</div>-->
+            <!--<div role="alert" aria-live="assertive" aria-atomic="true" class="toast">-->
+                <!--<div class="toast-header bg-warning">-->
+                    <!--<strong class="mr-auto"><i class="fas fa-certificate text-black"></i> Referencia de CATASTRO</strong>-->
+                    <!--<small class="text-muted">Recordatorio</small>-->
+                    <!--<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">-->
+                        <!--<span aria-hidden="true">&times;</span>-->
+                    <!--</button>-->
+                <!--</div>-->
+                <!--<div class="toast-body">-->
+                    <!--Generación de Pasaporte, Seguridad social, Código LEI, Número CUPS, Referencias catastrales-->
+                    <!--<a href="#otrosdc" data-role="menu" data-menu-id="otrosdc"><b>Ir a la generación</b></a>-->
+                <!--</div>-->
+            <!--</div>-->
         </div>
     </div>
     <!-- END TOAST -->
@@ -134,7 +125,9 @@
                 <img src="favicon/favicon-32x32.png" class="mr-3 rounded-circle img-thumbnail shadow-sm">
             </a>
         </div>
-
+        <div class="text-center">
+            <style>.bmc-button img{height: 34px !important;width: 35px !important;margin-bottom: 1px !important;box-shadow: none !important;border: none !important;vertical-align: middle !important;}.bmc-button{padding: 7px 10px 7px 10px !important;line-height: 35px !important;height:51px !important;min-width:217px !important;text-decoration: none !important;display:inline-flex !important;color:#ffffff !important;background-color:#5F7FFF !important;border-radius: 5px !important;border: 1px solid transparent !important;padding: 7px 10px 7px 10px !important;font-size: 28px !important;letter-spacing:0.6px !important;box-shadow: 0px 1px 2px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 1px 2px 2px rgba(190, 190, 190, 0.5) !important;margin: 0 auto !important;font-family:'Cookie', cursive !important;-webkit-box-sizing: border-box !important;box-sizing: border-box !important;-o-transition: 0.3s all linear !important;-webkit-transition: 0.3s all linear !important;-moz-transition: 0.3s all linear !important;-ms-transition: 0.3s all linear !important;transition: 0.3s all linear !important;}.bmc-button:hover, .bmc-button:active, .bmc-button:focus {-webkit-box-shadow: 0px 1px 2px 2px rgba(190, 190, 190, 0.5) !important;text-decoration: none !important;box-shadow: 0px 1px 2px 2px rgba(190, 190, 190, 0.5) !important;opacity: 0.85 !important;color:#ffffff !important;}</style><link href="https://fonts.googleapis.com/css?family=Cookie" rel="stylesheet"><a class="bmc-button" target="_blank" href="https://www.buymeacoffee.com/aasensiog"><img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee"><span style="margin-left:15px;font-size:28px !important;">Buy me a coffee</span></a>
+        </div>
         <ul class="list-unstyled components">
             <li><a class="nav-link hand" id="menu-dni" data-role="menu" data-menu-id="dni" data-toggle="tooltip" title="Generador de DNI (NIF, NIE, CIF) y Calculador de la cifra de control"><i class="fas fa-id-card"></i> <span>NIF, NIE, CIF</span></a></li></li>
             <li><a class="nav-link hand" id="menu-iban" data-role="menu" data-menu-id="iban" data-toggle="tooltip" title="Generador de IBAN, Cuenta corriente y Tarjeta de crédito"><i class="fas fa-wallet"></i> <span>IBAN, CCC, Tarjetas</span></a></li>
@@ -149,7 +142,6 @@
             <li><a class="nav-link hand" id="menu-allin1" data-role="menu" data-menu-id="allin1" data-toggle="tooltip" title="Generador Todo en 1"><i class="fas fa-blender"></i> <span>Todo en 1</span></a></li>
             <li><a class="nav-link hand" id="menu-masivo" data-role="menu" data-menu-id="masivo" data-toggle="tooltip" title="Generador masivo"><i class="fas fa-file-csv"></i> <span>Masivo <i class="fas fa-certificate text-warning"></i></span></a></li>
             <li><a class="nav-link hand" id="menu-count" data-role="menu" data-menu-id="count" data-toggle="tooltip" title="Contar caracteres"><i class="fas fa-calculator"></i> <span>Contador caracteres</span></a></li>
-            <li><a class="nav-link hand" id="menu-coronavirus" data-role="menu" data-menu-id="coronavirus" data-toggle="tooltip" title="Coronavirus"><i class="fas fa-skull-crossbones"></i> <span>Coronavirus</span></a></li>
         </ul>
         <hr>
         <ul class="list-unstyled CTAs">
@@ -190,25 +182,12 @@
                 </script>
             </div>
             <div class="col text-center">
-                <!--&lt;!&ndash; TAMANYO ADAPTABLE &ndash;&gt;-->
-                <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
-                <!--&lt;!&ndash; generador dni index2 footer &ndash;&gt;-->
-                <!--<ins class="adsbygoogle"-->
-                     <!--style="display:block"-->
-                     <!--data-ad-client="ca-pub-7556109134559449"-->
-                     <!--data-ad-slot="6876374788"-->
-                     <!--data-ad-format="auto"-->
-                     <!--data-full-width-responsive="true"></ins>-->
-                <!--<script>-->
-                     <!--(adsbygoogle = window.adsbygoogle || []).push({});-->
-                <!--</script>-->
-                <!-- TAMANYO FIJO -->
                 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                 <!-- generador dni index2 bis -->
                 <ins class="adsbygoogle"
-                 style="display:inline-block;width:728px;height:90px"
-                 data-ad-client="ca-pub-7556109134559449"
-                 data-ad-slot="2468850168"></ins>
+                     style="display:inline-block;width:728px;height:90px"
+                     data-ad-client="ca-pub-7556109134559449"
+                     data-ad-slot="2468850168"></ins>
                 <script>
                      (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
@@ -332,7 +311,6 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <h3 class="text-theme">Encuesta</h3>
-                    <!-- 2020 <script>(function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src=["https:"===location.protocol?"https://":"http://","widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgd_2FXE_2B0mUQNOlQOYF9f82Z0MUHqGEOHZHUkwlErOtuX_2BP.js"].join(""),a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");</script>-->
                     <script>(function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src=["https:"===location.protocol?"https://":"http://","widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgdwJrdrZF9SHUt11KjI_2BnU1wn2C_2FwduROQWHUg2o0Uc6d.js"].join(""),a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");</script>
                 </div>
             </div>
@@ -349,7 +327,6 @@
             <div class="col">
                 <legend>
                     <div class="display-4">Albert Asensio</div>
-                    <!--<comment><a href="http://albertasensio.es" target="_blank">albertasensio.es</a></comment>-->
                 </legend>
                 <p>
                     <a href="https://twitter.com/aasensiog" target="_blank"><i class="fab fa-twitter fa-2x" alt="Twitter" title="Twitter" data-toggle="tooltip"></i></a>
@@ -357,7 +334,7 @@
                     <a dir="rtl" href="mailto:aasensiog @ ymail . com"><i class="fas fa-envelope fa-2x" alt="Email" title="Email" data-toggle="tooltip"></i></a>
                 </p>
                 <a href="cookies.html">Política de cookies</a>
-                <p class="text-muted">Copyright © 2019 www.generadordni.es. All rights reserved.</p>
+                <p class="text-muted">Copyright © 2020-2025 www.generadordni.es. All rights reserved.</p>
             </div>
             <div class="col">
                 <div class="sharethis-inline-reaction-buttons"></div><br>
@@ -399,8 +376,6 @@ eval(function(p,a,c,k,e,d){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a
 </script>
 <script type='text/javascript' src='//platform-api.sharethis.com/js/sharethis.js#property=5ba3b37c1d2bed0011e3d149&product=social-ab' async='async'></script>
 <script src="//platform-api.sharethis.com/js/sharethis.js#property=5ba3b37c1d2bed0011e3d149&product=gdpr-compliance-tool" async='async'></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/data.js"></script>
 
 <script type="text/javascript">
     $(document).ready(function () {

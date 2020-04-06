@@ -85,9 +85,9 @@ function calcula_control_cif(cif) {
 	var unidad = 10 - (suma % 10);
 
 	var primerCaracter = cif.substr(0, 1).toUpperCase();
-	if (primerCaracter.match(/^[FJKNPQRSUVW]$/)) {
+	if (primerCaracter.match(/^[PQRSNW]$/)) {
 		return String.fromCharCode(64 + unidad).toUpperCase();
-	} else if (primerCaracter.match(/^[ABCDEFGHLM]$/)) {
+	} else if (primerCaracter.match(/^[ABCDEFGHJUV]$/)) {
 		if (unidad == 10) {
 			unidad=0;
 		}

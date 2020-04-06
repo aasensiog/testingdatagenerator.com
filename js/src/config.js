@@ -15,8 +15,7 @@ var _titles = {
     'vehicle': 'Vehículos',
     'allin1': 'Todo en 1! (para los que buscan velocidad)',
     'masivo': 'Generador de datos en masa',
-    'count': 'Contar caracteres',
-    'coronavirus': 'Coronavirus'
+    'count': 'Contar caracteres'
 };
 
 var dependencies = {
@@ -116,8 +115,5 @@ var dependencies = {
     },
     count: {
         run: ['js/build/count/app.min.js']
-    },
-    coronavirus: {
-        run: ['js/build/coronavirus/app.min.js']
     }
 };
