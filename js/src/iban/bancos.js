@@ -388,7 +388,6 @@ var bancos = [
 '8835',
 '9000'
 ];
-
 var principales_espanya = [
     {
         codigo: '2100',

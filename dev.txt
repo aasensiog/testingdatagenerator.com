@@ -3,7 +3,7 @@ http://cssobfuscator.com/
 
 http://sima.cat/nif.php?lang=spa
 
-python -m SimpleHTTPServer 8000
+from dist: cd ../; grunt pre; cd dist/; python2 -m SimpleHTTPServer 8000
 
 https://es.surveymonkey.com
 
