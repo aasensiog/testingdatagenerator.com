@@ -57,15 +57,13 @@ var genera_numero_pasaporte = function () {
 
 var genera_cups_luz = function() {
     var cups = 'ES' + random_value_from_array(distribuidora_luz) + numero_aleatorio_digitos(12);
-    return cups + calcula_dc_cups(cups.substring(2,16))/* + numero_aleatorio_digitos(1) + random_value_from_array(abc)*/;
+    return cups + calcula_dc_cups(cups.substr(2,16))/* + numero_aleatorio_digitos(1) + random_value_from_array(abc)*/;
 };
-
 
 var genera_cups_gas = function() {
     var cups = 'ES' + random_value_from_array(distribuidora_gas) + numero_aleatorio_digitos(12);
-    return cups + calcula_dc_cups(cups.substring(2,16));
+    return cups + calcula_dc_cups(cups.substr(2,16));
 };
-
 
 var calcula_dc_cups = function(cups_2_16) {
 	var R0 = cups_2_16 % 529;
@@ -77,7 +75,6 @@ var calcula_dc_cups = function(cups_2_16) {
 };
 
 function valida_cups(CUPS){
-
 	var RegExPattern =/^ES[0-9]{16}[a-zA-Z]{2}[0-9]{0,1}[a-zA-Z]{0,1}$/;
 
 	if (CUPS.length>22) {
@@ -98,7 +95,7 @@ function valida_cups(CUPS){
 	var status = (control === calcula_dc_cups(CUPS_16));
 
 	if (!status){
-		return {success: false, code: 4, msg:'Dígitos de control no válidos, se esperaba '+dc1+dc2 }; //Los dígitos de control no son válidos
+		return {success: false, code: 4, msg:'Dígitos de control no válidos, se esperaba '+ calcula_dc_cups(CUPS_16) }; //Los dígitos de control no son válidos
 	}
 
 	return {success: true};
