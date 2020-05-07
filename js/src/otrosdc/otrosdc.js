@@ -78,15 +78,15 @@ function valida_cups(CUPS){
 	var RegExPattern =/^ES[0-9]{16}[a-zA-Z]{2}[0-9]{0,1}[a-zA-Z]{0,1}$/;
 
 	if (CUPS.length>22) {
-		return {success: false, code: 1, msg:'Demasiado largo' }; //Demasiado largo
+		return {success: false, code: 1, msg:'No válido: Demasiado largo' }; //Demasiado largo
 	}
 
 	if (CUPS.length<20) {
-		return {success: false, code: 2, msg:'Demasiado corto' }; //Demasiado corto
+		return {success: false, code: 2, msg:'No válido: Demasiado corto' }; //Demasiado corto
 	}
 
 	if (!CUPS.match(RegExPattern)) {
-		return {success: false, code: 3, msg:'Estructura no válida' }; //Estructura no válida
+		return {success: false, code: 3, msg:'No válido: Estructura no válida' }; //Estructura no válida
 	}
 
 	var CUPS_16 = parseInt(CUPS.substr(2,16));
@@ -95,7 +95,7 @@ function valida_cups(CUPS){
 	var status = (control === calcula_dc_cups(CUPS_16));
 
 	if (!status){
-		return {success: false, code: 4, msg:'Dígitos de control no válidos, se esperaba '+ calcula_dc_cups(CUPS_16) }; //Los dígitos de control no son válidos
+		return {success: false, code: 4, msg:'No válido: Dígitos de control no válidos, se esperaba "'+ calcula_dc_cups(CUPS_16) +'"' }; //Los dígitos de control no son válidos
 	}
 
 	return {success: true};

@@ -17,6 +17,13 @@ $(document).ready(function() {
 		$('#valida_lei_res').removeClass('text-success');
 		$('#valida_lei_res').removeClass('text-danger');
 	};
+	
+	var clean_cups = function() {
+		$('#valida_cups_error').text('');
+		$('#valida_cups_res').text('');
+		$('#valida_cups_res').removeClass('text-success');
+		$('#valida_cups_res').removeClass('text-danger');
+	};
 
 	var clean_cups_luz = function() {
 		$('#valida_cups_luz_error').text('');
@@ -288,8 +295,6 @@ $(document).ready(function() {
 		download('lista_cups_luzs.txt', texto);
 	});
 	
-	
-
 
 	// CUPS GAS
     $('#cups_gas').click(function() {
@@ -320,9 +325,35 @@ $(document).ready(function() {
 
 	$('#download_cups_gas').click(function() {
 		var texto = cups_gas_historic.join("\r\n");
-		download('lista_cups_gass.txt', texto);
+		download('lista_cups_gas.txt', texto);
+	});
+	
+	
+	$('#valida_cups_btn').click(function() {
+		var escape = function(msg) {
+			$('#valida_cups_error').text(msg || '* Formato inválido');
+		};
+
+		clean_cups();
+		var res = valida_cups($('#valida_cups').val());
+		if (res.success) {
+				$('#valida_cups_res').text('Válido!');
+				$('#valida_cups_res').addClass('text-success');
+		} else {
+				$('#valida_cups_res').text(res.msg);
+				$('#valida_cups_res').addClass('text-danger');
+		}
 	});
 
+	$('#valida_cups').change(function () {
+		clean_cups();
+	});
+
+	$('#valida_cups').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#valida_cups_btn').click();
+		}
+	});
 
 	// CATASTRO URBANA
 	$('#catastro').click(function() {
