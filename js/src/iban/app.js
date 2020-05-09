@@ -31,8 +31,8 @@ $(document).ready(function () {
     $('#ccc').click(function () {
         $('#clean_historic_ccc').show();
         var primer_ccc = genera_ccc();
-        $('#result_ccc').val(IBAN.formatear(primer_ccc));
-        $('#result_ccc_2').val(primer_ccc.split('-').join(''));
+        $('#result_ccc').html(IBAN.formatear(primer_ccc));
+        $('#result_ccc_2').html(primer_ccc.split('-').join(''));
 
         ccc_historic.push(IBAN.formatear(primer_ccc));
         draw_historic('#historial_ccc', ccc_historic);
@@ -48,8 +48,8 @@ $(document).ready(function () {
     $('#iban').click(function () {
         $('#clean_historic_iban').show();
         var primer_iban = genera_iban();
-        $('#result_iban').val(IBAN.formatear(primer_iban));
-        $('#result_iban_2').val(primer_iban);
+        $('#result_iban').html(IBAN.formatear(primer_iban));
+        $('#result_iban_2').html(primer_iban);
 
         iban_historic.push(IBAN.formatear(primer_iban));
         draw_historic('#historial_iban', iban_historic);
@@ -66,8 +66,10 @@ $(document).ready(function () {
         $('#clean_historic_tarjeta').show();
         var tipo_tarjeta = $('#tipo_tarjeta').val();
         var tarjeta = genera_tarjeta(tipo_tarjeta);
-        $('#result_tarjeta').val(IBAN.formatear(tarjeta));
-        $('#result_tarjeta_2').val(tarjeta);
+        $('#result_tarjeta').html(IBAN.formatear(tarjeta));
+        $('#result_tarjeta_2').html(tarjeta);
+        $('#result_tarjeta_fecha').html(genera_tarjeta_fecha());
+        $('#result_tarjeta_cvc').html(genera_tarjeta_cvc());
         tarjeta_historic.push(IBAN.formatear(tarjeta));
         draw_historic('#historial_tarjeta', tarjeta_historic);
         ga('send', {
@@ -83,6 +85,7 @@ $(document).ready(function () {
         $('#iban_personalizado_error').text('');
         var escape = function () {
             $('#iban_personalizado_error').text('* Formato inválido');
+            $('#result_iban_personalizado_container').hide();
         };
 
         var entidad = $('#codigo_entidad').val();
@@ -92,11 +95,12 @@ $(document).ready(function () {
 
         $('#clean_historic_iban_personalizado').show();
         var primer_iban_personalizado = genera_iban_personalizado(entidad);
-        $('#result_iban_personalizado').val(IBAN.formatear(primer_iban_personalizado));
-        $('#result_iban_personalizado_2').val(primer_iban_personalizado);
-
+        $('#result_iban_personalizado').html(IBAN.formatear(primer_iban_personalizado));
+        $('#result_iban_personalizado_2').html(primer_iban_personalizado);
+        
         iban_personalizado_historic.push(IBAN.formatear(primer_iban_personalizado));
         draw_historic('#historial_iban_personalizado', iban_personalizado_historic);
+        $('#result_iban_personalizado_container').show();
         ga('send', {
             hitType: 'event',
             eventCategory: 'click',
@@ -166,7 +170,7 @@ $(document).ready(function () {
     $('#tarjeta').click();
     $('#mix_ccc').click();
     $('#mas_bancos').click();
-
+    $('#result_iban_personalizado_container').hide();
 
     $('#tipo_tarjeta').change(function () {
         $('#tarjeta').click();

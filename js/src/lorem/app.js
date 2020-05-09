@@ -3,6 +3,15 @@
  */
 
 $(document).ready(function() {
+    // set default language
+    Lorem.settings.set_language(Lorem.settings.languages.LATIN);
+
+    $(".text-style").click(function(){
+        $(".text-style").removeClass("btn-info");
+        $(this).addClass("btn-info");
+
+        redraw_texts($(".text-style.btn-info").val());
+    });
 
     $('#lorem_char_btn').click(function() {
         var char_input = parseInt($('#lorem_char').val()),
@@ -72,4 +81,11 @@ var generate_sentences = function(sentences) {
     Lorem.settings.paragraph.min = sentences;
     Lorem.settings.paragraph.max = sentences;
     return Lorem.getParagraph(false);
+};
+
+var redraw_texts = function(language) {
+    Lorem.settings.set_language(language);
+    $('#lorem_char_btn').click();
+    $('#lorem_word_btn').click();
+    $('#lorem_sentence_btn').click();
 };

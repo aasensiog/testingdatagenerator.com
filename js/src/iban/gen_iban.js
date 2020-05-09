@@ -1,4 +1,11 @@
 // #################### GENERADOR IBAN ########################
+var anyos_tarjeta = [],
+    meses = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+    year = new Date().getFullYear();
+
+for (var i=0; i<5; i++) {
+    anyos_tarjeta.push((year + i).toString().substr(2,4));
+}
 
 function calcula_dc(numeroCuenta) {
 	var valores = new Array(1, 2, 4, 8, 5, 10, 9, 7, 3, 6),
@@ -91,6 +98,9 @@ function calcula_dc_tarjeta(value) {
 	return (10 - (nCheck % 10)) % 10;
 }
 
+function calcula_bic_from_entity_code(code) {
+	return principales_espanya_dict[code].bic + 'ES' + random_value_from_array(['BB', 'MM', 'M1', '2M', '2B']) + numero_aleatorio_digitos(3);
+}
 
 function genera_tarjeta_fecha() {
 	return '' + random_value_from_array(meses) + '/' + random_value_from_array(anyos_tarjeta)
@@ -98,8 +108,4 @@ function genera_tarjeta_fecha() {
 
 function genera_tarjeta_cvc() {
 	return pad(Math.floor((Math.random() * 1000)).toString(), 3);
-}
-
-function calcula_bic_from_entity_code(code) {
-	return principales_espanya_dict[code].bic + 'ES' + random_value_from_array(['BB', 'MM', 'M1', '2M', '2B']) + numero_aleatorio_digitos(3);
 }
