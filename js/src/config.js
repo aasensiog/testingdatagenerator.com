@@ -6,7 +6,7 @@ var _titles = {
     'dni': 'NIF, NIE, CIF',
     'iban': 'IBAN, CCC, Tarjetas de crédito',
     'qr': 'Códigos de barras y QR',
-    'lorem': 'Textos Lorem Ipsum',
+    'lorem': 'Textos',
     'profiles': 'Perfiles de usuario y empresas',
     'password': 'Contraseñas',
     'otrosdc': 'Pasaporte, Código LEI, IMEI, Seguridad social, CUPS, Catastro',

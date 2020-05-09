@@ -1304,6 +1304,7 @@ var nuevo_perfil = function () {
 		direccion = genera_direccion(),
 		numero_via = genera_numero_via(),
 		codigo_postal = genera_codigo_postal(municipio[0]),
+		direccion_completa = direccion + ', ' + numero_via + ', ' + codigo_postal + ', ' + municipio[1] + '(' + provincia + ')',
 		iban = genera_iban_para_bic(),
 		bic = calcula_bic_from_entity_code(iban.substring(4,8)),
 		tarjeta = genera_tarjeta(),
@@ -1324,6 +1325,7 @@ var nuevo_perfil = function () {
 		direccion_empresa = genera_direccion(),
 		numero_via_empresa = genera_numero_via(),
 		codigo_postal_empresa = genera_codigo_postal(municipio_empresa[0]),
+        direccion_completa_empresa = direccion_empresa + ', ' + numero_via_empresa + ', ' + codigo_postal_empresa + ', ' + municipio_empresa[1] + '(' + provincia_empresa + ')',
 		cnae = genera_cnae(),
 		actividad = genera_actividad(cnae);
 
@@ -1347,6 +1349,7 @@ var nuevo_perfil = function () {
 	$('#result_profile_provincia').html(provincia);
 	$('#result_profile_direccion').html(direccion + ', ' + numero_via);
 	$('#result_profile_codigo_postal').html(codigo_postal);
+	$('#result_profile_direccion_completa').html(direccion_completa);
 	$('#result_profile_tarjeta').html(tarjeta);
 	$('#result_profile_tarjeta_fecha').html(tarjeta_fecha);
 	$('#result_profile_tarjeta_cvc').html(tarjeta_cvc);
@@ -1366,6 +1369,7 @@ var nuevo_perfil = function () {
 	$('#result_profile_provincia_empresa').html(provincia_empresa);
 	$('#result_profile_direccion_empresa').html(direccion_empresa + ', ' + numero_via_empresa);
 	$('#result_profile_codigo_postal_empresa').html(codigo_postal_empresa);
+    $('#result_profile_direccion_completa_empresa').html(direccion_completa_empresa);
 	$('#result_profile_cnae').html(cnae);
 	$('#result_profile_actividad').html(actividad);
 

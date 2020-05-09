@@ -111,7 +111,7 @@ $(document).ready(function() {
 	$('#custom_cif').click(function() {
 		var organismo = $('#cif_organismo').val();
 		var custom_cif = genera_custom_cif(organismo);
-		$('#result_custom_cif').val(custom_cif);
+		$('#result_custom_cif').html(custom_cif);
 		ga('send', {
 			hitType: 'event',
 			eventCategory: 'click',
@@ -125,6 +125,10 @@ $(document).ready(function() {
 	$('#nie').click();
 	$('#cif').click();
 	$('#custom_cif').click();
+	
+	$('#cif_organismo').change(function(){
+		$('#custom_cif').click();
+	});
 
 
 	$('#clean_historic_nif').click(function() {
