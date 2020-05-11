@@ -1581,6 +1581,7 @@ var genera_perfil_usuario = function() {
 	perfil['direccion'] = genera_direccion();
 	perfil['numero_via'] = genera_numero_via();
 	perfil['codigo_postal'] = genera_codigo_postal(municipio[0]);
+    perfil['direccion_completa'] = perfil['direccion'] + ', ' + perfil['numero_via'] + ', ' + perfil['codigo_postal'] + ', ' + perfil['municipio'] + '(' + perfil['provincia'] + ')',
 	perfil['iban'] = genera_iban_para_bic();
 	perfil['bic'] = calcula_bic_from_entity_code(perfil['iban'].substring(4,8));
 	perfil['tarjeta'] = genera_tarjeta();
@@ -1608,6 +1609,7 @@ var genera_perfil_empresa = function() {
 	perfil['direccion'] = genera_direccion();
 	perfil['numero_via'] = genera_numero_via();
 	perfil['codigo_postal'] = genera_codigo_postal(municipio[0]);
+    perfil['direccion_completa'] = perfil['direccion'] + ', ' + perfil['numero_via'] + ', ' + perfil['codigo_postal'] + ', ' + perfil['municipio'] + '(' + perfil['provincia'] + ')',
 	perfil['cnae'] = genera_cnae();
 	perfil['actividad'] = genera_actividad(perfil['cnae']);
 

@@ -27,9 +27,7 @@ module.exports = function (grunt) {
             commonlib: {
                 files: {
                     'dist/js/build/lib.min.js': [
-                        //'js/lib/adsense,js',
                         'js/lib/clipboard.min.js',
-                        // 'js/lib/cookieconsent.min.js',
                         'js/lib/fontawesome-all.min.js',
                         'js/lib/jquery-3.3.1.min.js',
                         'js/lib/jquery.formatter.min.js',
@@ -42,7 +40,7 @@ module.exports = function (grunt) {
                         'js/lib/JsBarcode.all.min.js',
                         'js/lib/qrcode.min.js',
                         'js/lib/mustache.min.js',
-                        'js/lib/jxon.min.js'
+                        //'js/lib/jxon.min.js'
                     ]
                 }
             }
