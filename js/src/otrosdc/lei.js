@@ -57,5 +57,3 @@ function stringifyInput(rawValue) {
 
     throw new Error('Expecting value of type \'string\', found: \'' + rawValue + '\'');
 }
-
-module.exports = lei;

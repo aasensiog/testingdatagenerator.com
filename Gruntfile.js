@@ -40,7 +40,7 @@ module.exports = function (grunt) {
                         'js/lib/JsBarcode.all.min.js',
                         'js/lib/qrcode.min.js',
                         'js/lib/mustache.min.js',
-                        //'js/lib/jxon.min.js'
+                        'js/lib/jxon.min.js'
                     ]
                 }
             }
