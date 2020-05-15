@@ -40,7 +40,7 @@ module.exports = function (grunt) {
                         'js/lib/JsBarcode.all.min.js',
                         'js/lib/qrcode.min.js',
                         'js/lib/mustache.min.js',
-                        'js/lib/jxon.min.js'
+                        'js/lib/jxon.min.js',
                     ]
                 }
             }
@@ -63,7 +63,6 @@ module.exports = function (grunt) {
                     assets: [
                         'dist/css/build/css.min.css',
                         'dist/js/build/lib.min.js',
-                        'dist/js/build/config.min.js',
                         'dist/js/build/menu.min.js'
                     ]
                 },

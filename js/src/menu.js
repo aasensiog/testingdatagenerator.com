@@ -1,12 +1,126 @@
 /**
  * Created by aasensio on 19/4/18.
  */
+var _titles = {
+    'home': 'Generador de DNI',
+    'dni': 'NIF, NIE, CIF',
+    'iban': 'IBAN, CCC, Tarjetas de crédito',
+    'qr': 'Códigos de barras y QR',
+    'lorem': 'Textos',
+    'profiles': 'Perfiles de usuario y empresas',
+    'password': 'Contraseñas',
+    'otrosdc': 'Pasaporte, Código LEI, IMEI, Seguridad social, CUPS, Catastro',
+    'crono': 'Cronómetro online',
+    'europeo': 'NIFs europeos',
+    'vehicle': 'Vehículos',
+    'allin1': 'Todo en 1! (para los que buscan velocidad)',
+    'masivo': 'Generador de datos en masa',
+    'count': 'Contar caracteres'
+};
+
+var dependencies = {
+    home: {
+        run: ['js/build/home/app.min.js']
+    },
+    dni: {
+        deps: ['js/build/dni/dni.min.js'],
+        run: ['js/build/dni/app.min.js']
+    },
+    iban: {
+        deps: [
+            'js/build/iban/iban.min.js',
+            'js/build/iban/gen_iban.min.js',
+            'js/build/iban/bancos.min.js'
+        ],
+        run: ['js/build/iban/app.min.js']
+    },
+    qr: {
+        run: ['js/build/qr/app.min.js']
+    },
+    lorem: {
+        deps: ['js/build/lorem/lorem.min.js'],
+        run: ['js/build/lorem/app.min.js']
+    },
+    profiles: {
+        deps: [
+            'js/build/dni/dni.min.js',
+            'js/build/iban/iban.min.js',
+            'js/build/iban/gen_iban.min.js',
+            'js/build/iban/bancos.min.js',
+            'js/build/profiles/municipios.min.js',
+            'js/build/profiles/provincias.min.js',
+            'js/build/email/app.min.js',
+            'js/build/password/app.min.js',
+            'js/build/profiles/cnae.min.js',
+            'js/build/profiles/nombres_empresa.min.js',
+            'js/build/otrosdc/otrosdc.min.js'
+        ],
+        run: ['js/build/profiles/app.min.js']
+    },
+    password: {
+        run: ['js/build/password/app.min.js']
+    },
+    otrosdc: {
+        deps: [
+            'js/build/profiles/provincias.min.js',
+            'js/build/profiles/municipios.min.js',
+            // 'js/build/lib/iso-7064.js',
+            'js/build/otrosdc/lei.min.js',
+            'js/build/otrosdc/otrosdc.min.js'
+        ],
+        run: ['js/build/otrosdc/app.min.js']
+    },
+    crono: {
+        deps: [
+            'js/build/crono/webfont.min.js',
+            'js/build/crono/load_font.min.js'
+        ],
+        run: ['js/build/crono/app.min.js']
+    },
+    europeo: {
+        deps: ['js/build/europeo/europeo.min.js'],
+        styles: ['https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.3.0/css/flag-icon.css'],
+        run: ['js/build/europeo/app.min.js']
+    },
+    vehicle: {
+        deps: [
+            'js/build/vehicle/prefixes.min.js',
+            'js/build/vehicle/vin-generator.min.js',
+            'js/build/vehicle/vehicle.min.js'
+        ],
+        run: ['js/build/vehicle/app.min.js']
+    },
+    allin1: {
+        deps: [
+            'js/build/dni/dni.min.js',
+            'js/build/iban/iban.min.js',
+            'js/build/iban/gen_iban.min.js',
+            'js/build/iban/bancos.min.js'
+        ],
+        run: ['js/build/allin1/app.min.js']
+    },
+    masivo: {
+        deps: [
+            'js/build/dni/dni.min.js',
+
+            'js/build/vehicle/prefixes.min.js',
+            'js/build/vehicle/vin-generator.min.js',
+            'js/build/vehicle/vehicle.min.js',
+
+            'js/build/iban/iban.min.js',
+            'js/build/iban/gen_iban.min.js',
+            'js/build/iban/bancos.min.js'
+        ],
+        run: ['js/build/masivo/app.min.js']
+    },
+    count: {
+        run: ['js/build/count/app.min.js']
+    }
+};
 
 var default_item = '#dni';
 
 var loaded = {};
-
-// var storage_available = (typeof(Storage) !== "undefined");
 
 var v = function() {
     return '?' + (Math.random() * 100000).toString();
@@ -59,115 +173,6 @@ var numero_aleatorio_digitos = function(digitos) {
     return pad(Math.floor((Math.random() * Math.pow(10, digitos))).toString(), digitos)
 };
 
-$(document).ready(function() {
-
-    var hash = ($(location).attr('hash') || default_item).substr(1);
-    run(hash);
-
-    $('[data-role=menu]').click(function() {
-        run($(this).data('menu-id'));
-    });
-
-    // $('#theme_btn').click(function() {
-    //     change_theme();
-    // });
-
-    // if (storage_available) {
-    //     var theme = sessionStorage.getItem("THEME");
-    //     if (theme) {
-    //         if (theme == 'ON') { //colors activated
-    //             //pass
-    //         } else { //colors desactivated
-    //             change_theme();
-    //         }
-    //     }
-    //
-    //     // var alert_dismissed = sessionStorage.getItem("ALERT");
-    //     // if (alert_dismissed != 'DISMISSED') {
-    //     //     $("#container-alert").load("templates/alert.html", function () {
-    //     //         $('#alert-text').html(
-    //     //             'Hemos detectado un problema con la carga dinámica en Chrome que obligaba a refrescar la página. ' +
-    //     //             'Creemos que el problema está resuelto. Perdonad las molestias y muchas gracias a los que nos habéis avisado');
-    //     //         $('#alert').alert();
-    //     //     });
-    //     // }
-    // }
-
-    setTimeout(function() {
-        if (!loaded[hash]) {
-            run(hash);
-        }
-    }, 500);
-
-    reload_tooltips();
-
-    // $('#alert').on('closed.bs.alert', function () {
-    //     if (storage_available) {
-    //         sessionStorage.setItem("ALERT", 'DISMISSED');
-    //     }
-    // })
-
-    // Halloween
-    // var bat = function () {
-    //     var img = new Image();
-    //     img.src = 'https://i.imgur.com/1REy1pJ.gif';
-    //     img.style.width = '400px';
-    //     img.style.height = '350px';
-    //     img.style.transition = '8s all linear';
-    //     img.style.position = 'fixed';
-    //     img.style.left = '-400px';
-    //     // img.style.bottom = 'calc(-50% + 300px)'
-    //     img.style.bottom = '200px';
-    //     img.style.zIndex = 999999;
-    //     document.body.appendChild(img);
-    //     window.setTimeout(function () {
-    //         img.style.left = 'calc(100% + 500px)'
-    //     }, 50);
-    //     window.setTimeout(function () {
-    //         img.parentNode.removeChild(img)
-    //     }, 8000);
-    // };
-    //
-    //
-    // var ghost = function() {
-    //     var img = new Image();
-    //     img.src = 'https://i.imgur.com/PTcNLrx.gif';
-    //     img.style.width = '374px';
-    //     img.style.height = '375px';
-    //     img.style.transition = '6s all';
-    //     img.style.position = 'fixed';
-    //     img.style.right = '-374px';
-    //     img.style.bottom = 'calc(-50% + 450px)';
-    //     img.style.zIndex = 999999;
-    //     document.body.appendChild(img);
-    //     window.setTimeout(function () {
-    //         img.style.right = 'calc(50% - 187px)';
-    //     }, 50);
-    //     window.setTimeout(function () {
-    //         img.style.right = 'calc(100% + 375px)';
-    //     }, 4300);
-    //     window.setTimeout(function () {
-    //         img.parentNode.removeChild(img);
-    //     }, 7300);
-    // };
-    //
-    // $("[name=halloween]").click(function() {
-    //     if (numero_aleatorio_digitos(9) % 2 == 0) {
-    //         bat();
-    //     } else {
-    //         ghost();
-    //     }
-    // });
-    //
-    // setTimeout(function() {
-    //     bat();
-    // }, 10000);
-    //
-    // setTimeout(function() {
-    //     ghost();
-    // }, 60000);
-
-});
 
 function getScripts(scripts, callback) {
     var progress = 0;
@@ -182,8 +187,7 @@ var run = function(item) {
 
     //Reset keydown listener
     $(document).off("keydown");
-
-    $("#container").hide();
+    
     $('#spinner').show();
 
     var menu_items = [];
@@ -235,30 +239,28 @@ var run = function(item) {
     $(document).scrollTop(0);
     //TODO: Hacer que se vuwelva a plegar el menu al pinchar en un menu. Vista mobil $('.navbar-toggler').click();
     ga('send', 'pageview', item);
-
+    
     $('#spinner').hide();
 };
 
-// var change_theme = function() {
-//     var classname = 'coloranimation',
-//         $theme_btn = $('#theme_btn');
-//
-//     $("[data-role=theme]").each(function() {
-//         if ($(this).hasClass(classname)) {
-//             $(this).removeClass(classname);
-//             $theme_btn.html('Colores desactivados');
-//             if (storage_available) {
-//                 sessionStorage.setItem("THEME", 'OFF')
-//             }
-//         } else {
-//             $(this).addClass(classname);
-//             $theme_btn.html('Colores activados');
-//             if (storage_available) {
-//                 sessionStorage.setItem("THEME", 'ON')
-//             }
-//         }
-//     });
-// };
+$(document).ready(function() {
+    var hash = ($(location).attr('hash') || default_item).substr(1);
+    run(hash);
 
+    $('[data-role=menu]').click(function() {
+        run($(this).data('menu-id'));
+    });
 
+    setTimeout(function() {
+        if (!loaded[hash]) {
+            run(hash);
+        }
+    }, 500);
 
+    reload_tooltips();
+
+    // $('.toast').toast({
+    //     delay: 10000
+    // });
+    // $('.toast').toast('show');
+});

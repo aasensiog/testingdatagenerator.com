@@ -14,7 +14,7 @@ $(document).ready(function () {
                 number = ("0" + (array_reversed.length - i)).slice(-2),
                 val_id = val.replace(/\s+/g, '-').toLowerCase();
             $(list_id).append(
-                '<li class="albert_mini copy_html hand" title="Copiar" data-clipboard-target="#li_' + val_id + '" data-toggle="tooltip">' + number + ': <span id="li_' + val_id + '">' + val + '</span></li>'
+                '<li class="albert_mini copy_html hand col-md-10" title="Copiar" data-clipboard-target="#li_' + val_id + '" data-toggle="tooltip">' + number + ': <span id="li_' + val_id + '">' + val + '</span></li>'
             );
             reload_tooltips();
 

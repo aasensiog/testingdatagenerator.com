@@ -3,7 +3,7 @@
  */
 
 var letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-var letras = 'BCDFGHJK';
+var letras = 'BCDFGHJKLMN';
 
 function genera_matricula() {
 
@@ -17,6 +17,22 @@ function genera_matricula() {
 
 function genera_matricula_ciclo() {
 	return 'C' + genera_matricula();
+}
+
+function genera_matricula_remo() {
+	return 'R' + genera_matricula();
+}
+
+function genera_matricula_espe() {
+	return 'E' + genera_matricula();
+}
+
+function genera_matricula_turi() {
+	return 'T' + genera_matricula();
+}
+
+function genera_matricula_hist() {
+	return 'H' + genera_matricula();
 }
 
 function genera_bastidor() {
