@@ -2,28 +2,7 @@
  * Created by aasensio on 17/8/18.
  */
 $(document).ready(function() {
-
-	var draw_historic = function (list_id, array) {
-		$(list_id).html('');
-		var copy_array = array.slice();
-		var array_reversed = copy_array.reverse();
-		$.each(array_reversed, function (i, elem) {
-			var val = elem,
-				number = ("0" + (array_reversed.length - i)).slice(-2);
-			$(list_id).append(
-				'<li class="albert_mini copy_html hand col-md-10" title="Copiar" data-clipboard-target="#li_' + val + '" data-toggle="tooltip">' + number + ': <span id="li_' + val + '">' + val + '</span></li>'
-			);
-			reload_tooltips();
-
-			$('.copy_html').click(function () {
-				alerta_copiado();
-			});
-
-			$('.copy').click(function () {
-				alerta_copiado();
-			});
-		});
-	};
+	
 	// #################### GENERADOR DNI ########################
 	var nif_historic = {};
 	var list_countries = {

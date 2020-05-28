@@ -15,29 +15,6 @@ $(document).ready(function() {
 
 	var email_historic = [];
 
-	var draw_historic = function(list_id, array) {
-		$(list_id).html('');
-		var copy_array = array.slice();
-		var array_reversed = copy_array.reverse();
-		$.each(array_reversed, function(i, elem) {
-			var val = elem,
-				number = ("0" + (array_reversed.length - i)).slice(-2),
-				val_id = val.replace(/\s+/g, '-').toLowerCase();
-			$(list_id).append(
-				'<li class="albert copy_html hand" title="Copiar" data-clipboard-target="#li_'+number+'" data-toggle="tooltip">'+number+': <span id="li_'+number+'">'+val+'</span></li>'
-			);
-			reload_tooltips();
-
-            $('.copy_html').click(function() {
-                alerta_copiado();
-            });
-
-            $('.copy').click(function() {
-                alerta_copiado();
-            });
-		});
-	};
-
 	$('#email_btn').click(function() {
 		$('#clean_historic_email').show();
 		var email = genera_email(1, 10, false);
