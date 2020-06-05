@@ -46,6 +46,7 @@ $(document).ready(function() {
 		$('#download_nif').show();
 		var nif = genera_nif();
 		$('#result_nif').html(nif);
+		$('#result_nif_no_letter').html(nif.substring(0,8));
 		nif_historic.push(nif);
 		draw_historic('#historial_nif', nif_historic);
 		ga('send', {
@@ -62,6 +63,7 @@ $(document).ready(function() {
 		$('#download_nie').show();
 		var nie = genera_nie();
 		$('#result_nie').html(nie);
+		$('#result_nie_no_letter').html(nie.substring(0,8));
 		nie_historic.push(nie);
 		draw_historic('#historial_nie', nie_historic);
 		ga('send', {
@@ -77,6 +79,7 @@ $(document).ready(function() {
 		$('#download_cif').show();
 		var cif = genera_cif();
 		$('#result_cif').html(cif);
+		$('#result_cif_no_letter').html(cif.substring(0,8));
 		cif_historic.push(cif);
 		draw_historic('#historial_cif', cif_historic);
 		ga('send', {
