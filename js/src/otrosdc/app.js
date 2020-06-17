@@ -4,6 +4,7 @@ $(document).ready(function() {
     
     var ssn_historic = [],
         pasaporte_historic = [],
+		isin_historic = [],
 		lei_historic = [],
 		catastro_historic = [],
 		catastro_rustica_historic = [],
@@ -16,6 +17,13 @@ $(document).ready(function() {
 		$('#valida_lei_res').text('');
 		$('#valida_lei_res').removeClass('text-success');
 		$('#valida_lei_res').removeClass('text-danger');
+	};
+
+	var clean_isin = function() {
+		$('#valida_isin_error').text('');
+		$('#valida_isin_res').text('');
+		$('#valida_isin_res').removeClass('text-success');
+		$('#valida_isin_res').removeClass('text-danger');
 	};
 	
 	var clean_cups = function() {
@@ -104,6 +112,69 @@ $(document).ready(function() {
 			}
 		}
 	});
+
+	$('#isin').click(function() {
+		$('#clean_historic_isin').show();
+		$('#download_isin').show();
+		var isin = genera_ISIN();
+		$('#result_isin').html(isin);
+		isin_historic.push(isin);
+		draw_historic('#historial_isin', isin_historic);
+		ga('send', {
+			hitType: 'event',
+			eventCategory: 'click',
+			eventAction: 'GENERATE',
+			eventLabel: 'ISIN',
+			eventValue: 1
+		});
+
+	});
+
+    $('#isin').click();
+
+    $('#clean_historic_isin').click(function() {
+		isin_historic = [];
+		draw_historic('#historial_isin', isin_historic);
+		$(this).hide();
+		$('#download_isin').hide();
+	});
+
+	$('#download_isin').click(function() {
+		var texto = isin_historic.join("\r\n");
+		download('lista_isins.txt', texto);
+	});
+
+	$('#valida_isin_btn').click(function() {
+		var escape = function(msg) {
+			$('#valida_isin_error').text(msg || '* Formato inválido');
+		};
+
+		clean_isin();
+		var string = $('#valida_isin').val();
+		if (string.length == 12) {
+			var res = isValidISIN(string);
+			if (res) {
+					$('#valida_isin_res').text('Válido!');
+					$('#valida_isin_res').addClass('text-success');
+			} else {
+					$('#valida_isin_res').text('No válido');
+					$('#valida_isin_res').addClass('text-danger');
+			}
+		} else {
+			escape('Longitud incorrecta');
+		}
+	});
+
+	$('#valida_isin').change(function () {
+		clean_isin();
+	});
+
+	$('#valida_isin').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#valida_isin_btn').click();
+		}
+	});
+
 
     // PASAPORTE
     $('#pasaporte').click(function() {

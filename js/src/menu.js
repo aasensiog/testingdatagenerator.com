@@ -2,7 +2,7 @@
  * Created by aasensio on 19/4/18.
  */
 var _titles = {
-    'home': 'Generador de DNI',
+    'home': 'Bienvenido a Generador de DNI ... y todo lo demás!',
     'dni': 'NIF, NIE, CIF',
     'iban': 'IBAN, CCC, Tarjetas de crédito',
     'qr': 'Códigos de barras y QR',
@@ -118,7 +118,7 @@ var dependencies = {
     }
 };
 
-var default_item = '#dni';
+var default_item = '#home';
 
 var loaded = {};
 
@@ -171,6 +171,11 @@ var random_value_from_array = function(array) {
 
 var numero_aleatorio_digitos = function(digitos) {
     return pad(Math.floor((Math.random() * Math.pow(10, digitos))).toString(), digitos)
+};
+
+var letra_aleatoria = function() {
+    var letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    return random_value_from_array(letras.split(''));
 };
 
 
@@ -282,8 +287,8 @@ $(document).ready(function() {
 
     reload_tooltips();
 
-    // $('.toast').toast({
-    //     delay: 10000
-    // });
-    // $('.toast').toast('show');
+    $('.toast').toast({
+        delay: 10000
+    });
+    $('.toast').toast('show');
 });

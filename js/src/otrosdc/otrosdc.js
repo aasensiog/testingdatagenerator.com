@@ -252,3 +252,42 @@ var genera_imei = function() {
 
     return t;
 };
+
+function calcISINCheck(code) {
+    var conv = '';
+    var digits = '';
+    var sd = 0;
+    // convert letters
+    for(var i =0; i < code.length; i++) {
+        var c = code.charCodeAt(i);
+        conv += (c > 57) ? (c - 55).toString() : code[i]
+    }
+    // group by odd and even, multiply digits from group containing rightmost character by 2
+    for (var i = 0 ; i < conv.length; i++) {
+        digits += (parseInt(conv[i])*((i % 2)==(conv.length % 2 != 0 ? 0 : 1) ? 2 : 1)).toString();
+    }
+    // sum all digits
+    for (var i = 0; i < digits.length; i++) {
+        sd += parseInt(digits[i]);
+    }
+    // subtract mod 10 of the sum from 10, return mod 10 of result
+    return (10 - (sd % 10)) % 10;
+}
+function isValidISIN(isin){
+    // basic pattern
+    var regex = /^(BE|BM|FR|BG|VE|DK|HR|DE|JP|HU|HK|JO|BR|XS|FI|GR|IS|RU|LB|PT|NO|TW|UA|TR|LK|LV|LU|TH|NL|PK|PH|RO|EG|PL|AA|CH|CN|CL|EE|CA|IR|IT|ZA|CZ|CY|AR|AU|AT|IN|CS|CR|IE|ID|ES|PE|TN|PA|SG|IL|US|MX|SK|KR|SI|KW|MY|MO|SE|GB|GG|KY|JE|VG|NG|SA|MU)([0-9A-Z]{9})([0-9])$/;
+    var match = regex.exec(isin);
+    if (match.length != 4) return false;
+    // validate the check digit
+    return (match[3] == calcISINCheck(match[1] + match[2]));
+}
+
+function genera_ISIN() {
+    var countries = ['BE','BM','FR','BG','VE','DK','HR','DE','JP','HU','HK','JO','BR','XS','FI','GR','IS','RU','LB','PT','NO','TW','UA','TR','LK','LV','LU','TH','NL','PK','PH','RO','EG','PL','AA','CH','CN','CL','EE','CA','IR','IT','ZA','CZ','CY','AR','AU','AT','IN','CS','CR','IE','ID','ES','PE','TN','PA','SG','IL','US','MX','SK','KR','SI','KW','MY','MO','SE','GB','GG','KY','JE','VG','NG','SA','MU'];
+    var code = random_value_from_array(countries);
+    for (var i=0; i<9;i++) {
+        var digito = Math.floor((Math.random() * 100)) % 2 == 0 ? letra_aleatoria() : numeroAleatorio(0,9);
+        code += digito.toString();
+    }
+    return code + calcISINCheck(code);
+}
