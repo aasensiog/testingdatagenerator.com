@@ -1,5 +1,12 @@
 $(document).ready(function () {
 
+    var clean_iban = function() {
+		$('#valida_iban_error').text('');
+		$('#valida_iban_res').text('');
+		$('#valida_iban_res').removeClass('text-success');
+		$('#valida_iban_res').removeClass('text-danger');
+	};
+
     var ccc_historic = [],
         iban_historic = [],
         iban_personalizado_historic = [],
@@ -86,6 +93,32 @@ $(document).ready(function () {
 			eventValue: 1
         });
     });
+
+    $('#valida_iban_btn').click(function() {
+		var escape = function(msg) {
+			$('#valida_iban_error').text(msg || '* Formato inválido');
+		};
+
+		clean_iban();
+		var string = $('#valida_iban').val();
+        if (IBAN.validar(string)) {
+            $('#valida_iban_res').text('Válido!');
+            $('#valida_iban_res').addClass('text-success');
+        } else {
+            $('#valida_iban_res').text('No válido');
+            $('#valida_iban_res').addClass('text-danger');
+        }
+	});
+
+	$('#valida_iban').change(function () {
+		clean();
+	});
+
+	$('#valida_iban').keypress(function(e) {
+		if (e.which === 13) { // 13 is enter
+		  $('#valida_iban_btn').click();
+		}
+	});
 
     $('#mas_bancos').click(function() {
         var list_id = '#codigos_bancarios_espanya';
