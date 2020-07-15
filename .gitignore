@@ -6,3 +6,4 @@ js/build/*
 css/build/*
 .min.*.*
 dist
+.ftppass
