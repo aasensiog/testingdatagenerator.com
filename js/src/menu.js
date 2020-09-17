@@ -2,7 +2,7 @@
  * Created by aasensio on 19/4/18.
  */
 var _titles = {
-    'home': 'Bienvenido a Generador de DNI ... y todo lo demás!',
+    'home': 'Bienvenido a Generador de DNI!',
     'dni': 'NIF, NIE, CIF',
     'iban': 'IBAN, CCC, Tarjetas de crédito',
     'qr': 'Códigos de barras y QR',
