@@ -98,7 +98,6 @@ $(document).ready(function() {
 	});
 
 	$('#modal_masivo').on('shown.bs.modal', function (e) {
-	  	(adsbygoogle = window.adsbygoogle || []).push({});
 	});
 
 
