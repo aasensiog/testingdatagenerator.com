@@ -126,6 +126,8 @@ var v = function() {
     return '?' + (Math.random() * 100000).toString();
 };
 
+var menu_items = [];
+
 // #################### COMMON ########################
 
 var pad = function(str, max) {
@@ -194,11 +196,6 @@ var run = function(item) {
     $(document).off("keydown");
     
     $('#spinner').show();
-
-    var menu_items = [];
-    $('[data-role=menu]').each(function() {
-        menu_items.push($(this).data('menu-id'));
-    });
     
     if (!loaded[item]) {
         
@@ -242,7 +239,6 @@ var run = function(item) {
     $('[data-role=titulo]').html(_titles[item]);
     $('#title').html(_titles[item]);
     $(document).scrollTop(0);
-    //TODO: Hacer que se vuelva a plegar el menu al pinchar en un menu. Vista mobil $('.navbar-toggler').click();
     ga('send', 'pageview', item);
     
     $('#spinner').hide();
@@ -273,6 +269,12 @@ var draw_historic = function (list_id, array) {
 
 $(document).ready(function() {
     var hash = ($(location).attr('hash') || default_item).substr(1);
+
+    menu_items = [];
+    $('[data-role=menu]').each(function() {
+        menu_items.push($(this).data('menu-id'));
+    });
+
     run(hash);
 
     $('[data-role=menu]').click(function() {
