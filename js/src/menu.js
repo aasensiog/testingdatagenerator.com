@@ -242,7 +242,7 @@ var run = function(item) {
     $('[data-role=titulo]').html(_titles[item]);
     $('#title').html(_titles[item]);
     $(document).scrollTop(0);
-    //TODO: Hacer que se vuwelva a plegar el menu al pinchar en un menu. Vista mobil $('.navbar-toggler').click();
+    //TODO: Hacer que se vuelva a plegar el menu al pinchar en un menu. Vista mobil $('.navbar-toggler').click();
     ga('send', 'pageview', item);
     
     $('#spinner').hide();
