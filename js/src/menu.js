@@ -180,6 +180,27 @@ var letra_aleatoria = function() {
     return random_value_from_array(letras.split(''));
 };
 
+var download_complex = function(filename, text, extension) {
+	if ((extension == 'text/csv' ) && navigator.msSaveBlob) {
+		var blob = new Blob([text], { type: extension + ";charset=utf-8;" });
+			navigator.msSaveBlob(blob, filename);
+	} else {
+		var element = document.createElement('a');
+		var universalBOM = "\uFEFF";
+		element.setAttribute('href', 'data:' + extension + ';charset=utf-8,' + encodeURIComponent(text));
+		element.setAttribute('download', filename);
+		element.style.display = 'none';
+		document.body.appendChild(element);
+		element.click();
+		document.body.removeChild(element);
+	}
+	ga('send', {
+        hitType: 'event',
+        eventCategory: 'click',
+        eventAction: 'DOWNLOAD',
+        eventLabel: 'DOWNLOAD_FILE'
+    });
+};
 
 function getScripts(scripts, callback) {
     var progress = 0;

@@ -1,3 +1,4 @@
+
 var nombres_chico = [
 	'ANTONIO',
 	'JOSE',
@@ -1410,27 +1411,48 @@ $(document).ready(function() {
 
 	$('#perfil_exportar_download').click(function() {
 		var format = $('#perfil_exportar_format').val(),
-			nombre = $('#perfil_exportar_filename').val()||$('#perfil_exportar_doc').val()||'mifichero';
-		var extension = (format == 'json' ? 'text/json' : 'text/xml');
+			nombre = $('#perfil_exportar_filename').val()||$('#perfil_exportar_doc').val()||'mifichero',
+			extension = null,
+			finalVal = '';
 
 		if (format == 'json') {
-
-			var finalVal = JSON.stringify(result);
+			extension = 'text/json';
+			finalVal = JSON.stringify(result);
+		} else if (format == 'csv') {
+			extension = 'text/csv';
+			finalVal = ConvertToCSV(JSON.stringify(result));
 		} else if (format == 'xml') {
-			var finalVal = '<?xml version="1.0" encoding="UTF-8"?><perfiles>';
-
+			extension = 'text/xml';
+			finalVal = '<?xml version="1.0" encoding="UTF-8"?><perfiles>';
 			for (var i = 0; i < result.length; i++) {
 				finalVal += '<perfil>';
 				for (var key in result[i]) {
-					finalVal+= '<' + key + '>' + result[i][key] + '</' + key + '>';
+					finalVal += '<' + key + '>' + result[i][key] + '</' + key + '>';
 				}
 				finalVal += '</perfil>';
 			}
 			finalVal += '</perfiles>';
+		} else if (format == 'xls') {
+			extension = 'text/xls';
+			finalVal = '<?xml version="1.0"?><ss:Workbook xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><ss:Worksheet ss:Name="Sheet1">';
+			finalVal += "<ss:Table>";
+			var keys = Object.keys(result[0]);
+			finalVal += "<ss:Row>";
+			keys.forEach(function (key) {
+				finalVal += '<ss:Cell><ss:Data ss:Type="String">'+key+'</ss:Data></ss:Cell>';
+			});
+			finalVal += "</ss:Row>";
+			for (var i = 0; i < result.length; i++) {
+				finalVal += "<ss:Row>";
+				for (var key in result[i]) {
+					finalVal += '<ss:Cell><ss:Data ss:Type="String">'+result[i][key]+'</ss:Data></ss:Cell>';
+				}
+				finalVal += "</ss:Row>";
+			}
+			finalVal += "</ss:Table></ss:Worksheet></ss:Workbook>";
 		} else {
 			return null;
 		}
-
 		download_complex(nombre + '.' + format, finalVal, extension);
 	});
 
@@ -1515,22 +1537,6 @@ function genera_actividad(cnae) {
     return CNAE[cnae];
 }
 
-var download_complex = function(filename, text, extension) {
-	var element = document.createElement('a');
-	element.setAttribute('href', 'data:' + extension + ';charset=utf-8,' + encodeURIComponent(text));
-	element.setAttribute('download', filename);
-	element.style.display = 'none';
-	document.body.appendChild(element);
-	element.click();
-	document.body.removeChild(element);
-    ga('send', {
-        hitType: 'event',
-        eventCategory: 'click',
-        eventAction: 'DOWNLOAD',
-        eventLabel: 'DOWNLOAD_FILE'
-    });
-};
-
 var genera_perfil_usuario = function() {
 	var perfil = {};
 	var chico = (Math.floor((Math.random() * 100)) % 2 == 0);
@@ -1590,3 +1596,19 @@ var mapa = {
 	'perfil_usuario': genera_perfil_usuario,
 	'perfil_empresa': genera_perfil_empresa
 };
+
+function ConvertToCSV(objArray) {
+	var array = typeof objArray != 'object' ? JSON.parse(objArray) : objArray;
+	var str = '';
+	for (var i = 0; i < array.length; i++) {
+		var line = '';
+		for (var index in array[i]) {
+			if (line != '') {
+				line += ',';
+			}
+			line += array[i][index];
+		}
+		str += line + '\r\n';
+	}
+	return str;
+}
