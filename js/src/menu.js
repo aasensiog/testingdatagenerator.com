@@ -3,7 +3,6 @@
  */
 var _titles = {
     'home': 'Bienvenido a Generador de DNI!',
-    'dni': 'NIF, NIE, CIF',
     'iban': 'IBAN, CCC, Tarjetas de crédito',
     'qr': 'Códigos de barras y QR',
     'lorem': 'Textos',
@@ -21,10 +20,6 @@ var _titles = {
 var dependencies = {
     home: {
         run: ['js/build/home/app.min.js']
-    },
-    dni: {
-        deps: ['js/build/dni/dni.min.js'],
-        run: ['js/build/dni/app.min.js']
     },
     iban: {
         deps: [

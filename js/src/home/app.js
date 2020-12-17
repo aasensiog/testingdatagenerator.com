@@ -3,7 +3,11 @@ var random_classes = ['border-info'/*, 'border-primary', 'border-secondary', 'bo
 $(document).ready(function() {
 
 	$("[data-role='menu_home']").click(function() {
-		run($(this).data('menu-home-id'));
+	    if ($(this).data('menu-home-url')) {
+	        location.href = $(this).data('menu-home-url');
+	    } else {
+	        run($(this).data('menu-home-id'));
+	    }
     });
 
 	$('.card_home').each(function() {
