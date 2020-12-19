@@ -8,7 +8,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, mustrevalidate">
     <meta http-equiv="Pragma" content="no-cache">
 
-    <title data-role="titulo">Generador de DNI</title>
+    <title data-role="titulo">DOI - Testing Data Generator</title>
     <meta name="description"
           content="Generador de DNI aleatorio, Calcula letra DNI, Calcula letra NIF, NIE, CIF, Validar DNI, Validar NIF, Validar CIF">
     <meta name="keywords"
@@ -102,7 +102,8 @@
             <div class="col">
                 <div class="row">
                     <div class="col">
-                        <h3 class="text-info"><b id="title">NIF, NIE, CIF</b></h3>
+                        <h3 class="text-info"><b id="title">Generador de NIF, NIE, CIF</b></h3>
+                        <h6>Genera y calcula números de NIF, NIE, CIF válidos para tus pruebas</h6>
                     </div>
                 </div>
                 <br>
@@ -377,6 +378,38 @@
                 </div>
             </div>
         </div>
+        <div class="row">
+        <div class="col">
+            <legend>Algoritmo de generación</legend>
+            <p><b>Referencia: http://www.interior.gob.es/web/servicios-al-ciudadano/dni/calculo-del-digito-de-control-del-nif-nie</b></p>
+             <p>El artículo 11 del Real Decreto 1553/2005, de 23 de  diciembre, establece que el Documento Nacional de Identidad recogerá el número personal del DNI y carácter de verificación correspondiente al número de Identificación Fiscal.
+
+    Para verificar el NIF de españoles residentes mayores de edad, el algoritmo de cálculo del dígito de control es el siguiente:
+
+Se divide el número entre 23 y el resto se sustituye por una letra que se determina por inspección mediante la siguiente tabla:
+RESTO 	0 	1 	2 	3 	4 	5 	6 	7 	8 	9 	10 	11
+LETRA 	T 	R 	W 	A 	G 	M 	Y 	F 	P 	D 	X 	B
+
+
+RESTO 	12 	13 	14 	15 	16 	17 	18 	19 	20 	21 	22
+LETRA 	N 	J 	Z 	S 	Q 	V 	H 	L 	C 	K 	E
+
+
+
+Por ejemplo, si el número del DNI es 12345678, dividido entre 23 da de resto 14, luego la letra sería la Z: 12345678Z.
+
+
+
+    Los NIE's de extranjeros residentes en España tienen una letra (X, Y, Z), 7 números y dígito de control.
+
+Para el cálculo del dígito de control se sustituye:
+
+    X → 0
+    Y → 1
+    Z → 2
+
+                 y se aplica el mismo algoritmo que para el NIF.</p>
+        </div>
     </div>
     <hr>
     <!--<button href="#faq" data-toggle="collapse" class="btn btn-light">-->
@@ -411,7 +444,8 @@
             </div>
         </div>
     </div>
-</div>
+    </div>
+
 </div>
 <footer class="footer">
     <br>
@@ -419,7 +453,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <legend>
-                    <div class="display-4">Generador DNI</div>
+                    <div class="display-4">TestingDataGenerator</div>
                 </legend>
                 <p>
                     <!--<a href="https://twitter.com/aasensiog" target="_blank"><i class="fab fa-twitter fa-2x" alt="Twitter" title="Twitter" data-toggle="tooltip"></i></a>-->
