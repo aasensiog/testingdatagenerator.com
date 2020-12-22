@@ -127,7 +127,7 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-contrib-cssmin');
     // grunt.loadNpmTasks('grunt-cache-bust');
     grunt.loadNpmTasks('grunt-contrib-copy');
-    grunt.registerTask('pre', ['clean', 'uglify', 'cssmin', 'cacheBust', 'copy']);
+    grunt.registerTask('pre', ['clean', 'uglify', 'cssmin', 'copy']);
 
     grunt.loadNpmTasks('grunt-ftp-deploy');
     grunt.registerTask('upload_light', ['ftp-deploy']);
