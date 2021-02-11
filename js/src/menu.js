@@ -292,6 +292,7 @@ var draw_historic = function (list_id, array) {
 
 $(document).ready(function() {
     var hash = ($(location).attr('hash') || default_item).substr(1);
+    /*
     var customer_id = localStorage.getItem('customer_id') || false;
     if (customer_id) {
         var apigeneradordniurl = 'https://api.generadordni.es/users/active_suscription?customer_id='+customer_id;
@@ -305,7 +306,8 @@ $(document).ready(function() {
         run(hash);
         $('#left_generations').html(unlimited_access ? 'Unlimited' : 'Restricted');
     }
-
+    */
+    run(hash);
     menu_items = [];
     $('[data-role=menu]').each(function() {
         menu_items.push($(this).data('menu-id'));
