@@ -1,6 +1,8 @@
 /**
  * Created by aasensio on 19/4/18.
  */
+var unlimited_access = false;
+
 var _titles = {
     'home': 'Bienvenido a Generador de DNI!',
     'dni': 'NIF, NIE, CIF',
@@ -290,13 +292,24 @@ var draw_historic = function (list_id, array) {
 
 $(document).ready(function() {
     var hash = ($(location).attr('hash') || default_item).substr(1);
+    var customer_id = localStorage.getItem('customer_id') || false;
+    if (customer_id) {
+        var apigeneradordniurl = 'http://localhost:3000/users/active_suscription?customer_id='+customer_id;
+        $.get(apigeneradordniurl).done(function(res) {
+            unlimited_access = res;
+            $('#left_generations').html(unlimited_access ? 'Unlimited' : 'Restricted');
+        }).always(function() {
+            run(hash);
+        });
+    } else {
+        run(hash);
+        $('#left_generations').html(unlimited_access ? 'Unlimited' : 'Restricted');
+    }
 
     menu_items = [];
     $('[data-role=menu]').each(function() {
         menu_items.push($(this).data('menu-id'));
     });
-
-    run(hash);
 
     $('[data-role=menu]').click(function() {
         run($(this).data('menu-id'));
