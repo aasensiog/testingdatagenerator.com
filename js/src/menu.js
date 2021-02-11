@@ -294,7 +294,7 @@ $(document).ready(function() {
     var hash = ($(location).attr('hash') || default_item).substr(1);
     var customer_id = localStorage.getItem('customer_id') || false;
     if (customer_id) {
-        var apigeneradordniurl = 'http://localhost:3000/users/active_suscription?customer_id='+customer_id;
+        var apigeneradordniurl = 'https://api.generadordni.es/users/active_suscription?customer_id='+customer_id;
         $.get(apigeneradordniurl).done(function(res) {
             unlimited_access = res;
             $('#left_generations').html(unlimited_access ? 'Unlimited' : 'Restricted');
