@@ -87,6 +87,7 @@ module.exports = function (grunt) {
                     // {expand: true, src: ['css/lib/*'], dest: 'dist/css/lib/'},
                     // {expand: true, src: ['css/fonts/*'], dest: 'dist/css/fonts/'},
                     {expand: true, cwd: 'landing/', src: '**', dest: 'dist/landing/'},
+                    {expand: true, cwd: 'imgs/', src: '**', dest: 'dist/imgs/'},
                     {expand: true, src: ['*.html', 'sitemap.xml', 'ads.txt', 'favicon.ico'], dest: 'dist/'}
                 ]
             }
