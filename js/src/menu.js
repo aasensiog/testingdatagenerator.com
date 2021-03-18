@@ -25,6 +25,7 @@ var dependencies = {
         run: ['js/build/home/app.min.js']
     },
     dni: {
+        link: 'https://testingdatagenerator.com/doi.html',
         deps: ['js/build/dni/dni.min.js'],
         run: ['js/build/dni/app.min.js']
     },
@@ -214,6 +215,10 @@ function getScripts(scripts, callback) {
 }
 
 var run = function(item) {
+
+    if (dependencies[item]['link']) {
+        location.href = dependencies[item]['link'];
+    }
 
     //Reset keydown listener
     $(document).off("keydown");
