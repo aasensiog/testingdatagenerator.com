@@ -111,307 +111,312 @@
                      (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
             </div>
+        </div> <!-- ADS -->
+
+        <div id="container-alert"></div>
+
+        <div class="snackbar text-center">
+            <div><i class="fa fa-clipboard-check"></i> COPIADO!</div>
         </div>
+
         <div class="row">
             <div class="col">
+                <h3 class="text-theme">Genera</h3>
+                <div class="card-deck">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class=""><b>Número NIF</b></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12">
+                            <span class="albert copy_html hand" data-clipboard-target="#result_nif"
+                                  data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_nif'></span>
+                            </span>
+                                </div>
+                                <div class="col-md-12 col-sm-12">
+                                    <!--                                                <span class="albert copy_html hand"-->
+                                    <!--                                                      data-clipboard-target="#result_nif_no_letter" data-toggle="tooltip"-->
+                                    <!--                                                      title="Click para copiar">-->
+                                    <!--                                                    <span id='result_nif_no_letter'></span>-->
+                                    <!--                                                </span>-->
+                                </div>
+                                <a href="#historial_nif_collapsible" data-toggle="collapse"
+                                   class="historial hand">
+                                    <i data-toggle="tooltip" title="Mostrar/Esconder historial"
+                                       class="fas fa-history"></i>
+                                </a>
+                            </div>
+                            <hr>
+                            <button class="btn btn-lg btn-outline-info btn-block pull-right"
+                                    id='nif'>
+                                NIF <i class="fa fa-redo"></i>
+                            </button>
+                            <div class="collapse" id="historial_nif_collapsible">
+                                <br>
+                                <p>Historial:</p>
+                                <ul id="historial_nif" class="col_historic">
+                                </ul>
+                                <div class="row justify-content-md-center">
+                                    <button id="clean_historic_nif" class="btn btn-outline-danger">
+                                        <i
+                                                class="fa fa-trash"></i> Limpiar
+                                    </button>
+                                    <button id="download_nif" class="btn btn-outline-info"><i
+                                            class="fa fa-download"></i> Descargar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
-                <div id="container-alert"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class=""><b>Número NIE</b></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12">
+                            <span class="albert copy_html hand" data-clipboard-target="#result_nie"
+                                  data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_nie'></span>
+                            </span>
+                                </div>
+                                <div class="col-md-12 col-sm-12">
+                                    <!--                                                <span class="albert copy_html hand"-->
+                                    <!--                                                      data-clipboard-target="#result_nie_no_letter" data-toggle="tooltip"-->
+                                    <!--                                                      title="Click para copiar">-->
+                                    <!--                                                    <span id='result_nie_no_letter'></span>-->
+                                    <!--                                                </span>-->
+                                </div>
+                                <a href="#historial_nie_collapsible" data-toggle="collapse"
+                                   class="historial hand">
+                                    <i class="fas fa-history" data-toggle="tooltip"
+                                       title="Mostrar/Esconder historial"></i>
+                                </a>
+                            </div>
+                            <hr>
+                            <button class="btn btn-lg btn-outline-info btn-block pull-right"
+                                    id='nie'>
+                                NIE <i class="fa fa-redo"></i>
+                            </button>
+                            <div class="collapse" id="historial_nie_collapsible">
+                                <br>
+                                <p>Historial:</p>
+                                <ul id="historial_nie" class="col_historic">
+                                </ul>
+                                <div class="row justify-content-md-center">
+                                    <button id="clean_historic_nie" class="btn btn-outline-danger">
+                                        <i
+                                                class="fa fa-trash"></i> Limpiar
+                                    </button>
+                                    <button id="download_nie" class="btn btn-outline-info"><i
+                                            class="fa fa-download"></i> Descargar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="snackbar text-center">
-                    <div><i class="fa fa-clipboard-check"></i> COPIADO!</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class=""><b>Número CIF</b></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12">
+                            <span class="albert copy_html hand" data-clipboard-target="#result_cif"
+                                  data-toggle="tooltip" title="Click para copiar">
+                                <span id='result_cif'></span>
+                            </span>
+                                </div>
+                                <div class="col-md-12 col-sm-12">
+                                    <!--                                                <span class="albert copy_html hand"-->
+                                    <!--                                                      data-clipboard-target="#result_cif_no_letter" data-toggle="tooltip"-->
+                                    <!--                                                      title="Click para copiar">-->
+                                    <!--                                                    <span id='result_cif_no_letter'></span>-->
+                                    <!--                                                </span>-->
+                                </div>
+                                <a href="#historial_cif_collapsible" data-toggle="collapse"
+                                   class="historial hand">
+                                    <i class="fas fa-history" data-toggle="tooltip"
+                                       title="Mostrar/Esconder historial"></i>
+                                </a>
+                            </div>
+                            <hr>
+                            <button class="btn btn-lg btn-outline-info btn-block pull-right"
+                                    id='cif'>
+                                CIF <i class="fa fa-redo"></i>
+                            </button>
+                            <div class="collapse" id="historial_cif_collapsible">
+                                <br>
+                                <p>Historial:</p>
+                                <ul id="historial_cif" class="col_historic">
+                                </ul>
+                                <div class="row justify-content-md-center">
+                                    <button id="clean_historic_cif" class="btn btn-outline-danger">
+                                        <i
+                                                class="fa fa-trash"></i> Limpiar
+                                    </button>
+                                    <button id="download_cif" class="btn btn-outline-info"><i
+                                            class="fa fa-download"></i> Descargar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class=""><b>Número CIF personalizado</b></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <select class="form-control" id='cif_organismo'>
+                                    <option value='A' selected>A: Sociedad Anónima</option>
+                                    <option value='B'>B: Sociedad de responsabilidad limitada
+                                    </option>
+                                    <option value='C'>C: Sociedad colectiva</option>
+                                    <option value='D'>D: Sociedad comanditaria</option>
+                                    <option value='E'>E: Comunidad de bienes y herencias yacentes
+                                    </option>
+                                    <option value='F'>F: Sociedad cooperativa</option>
+                                    <option value='G'>G: Asociaciones</option>
+                                    <option value='H'>H: Comunidad de propietarios en régimen de
+                                        propiedad
+                                        horizontal
+                                    </option>
+                                    <option value='J'>J: Sociedades Civiles, con o sin personalidad
+                                        jurídica
+                                    </option>
+                                    <option value='K'>K: Formato antiguo, en desuso</option>
+                                    <option value='L'>L: Formato antiguo, en desuso</option>
+                                    <option value='M'>M: Formato antiguo, en desuso</option>
+                                    <option value='N'>N: Entidades extranjeras</option>
+                                    <option value='P'>P: Corporación local</option>
+                                    <option value='Q'>Q: Organismo públicos</option>
+                                    <option value='R'>R: Congregaciones e Instituciones Religiosas
+                                    </option>
+                                    <option value='S'>S: Organos de la Administración del Estado y
+                                        Comunidades Autónomas
+                                    </option>
+                                    <option value='U'>U: Uniones temporales de Empresas</option>
+                                    <option value='V'>V: Otros tipos no definidos en el resto de
+                                        claves
+                                    </option>
+                                    <option value='W'>W: Establecimientos permanentes de entidades
+                                        no
+                                        residentes en España
+                                    </option>
+                                </select>
+                            </div>
+                            <br>
+                            <div class="col-md-12 col-sm-12">
+                        <span class="albert copy_html hand"
+                              data-clipboard-target="#result_custom_cif"
+                              data-toggle="tooltip" title="Click para copiar">
+                            <span id='result_custom_cif'></span>
+                        </span>
+                            </div>
+                            <hr>
+                            <div class="btn-group expand_all" role="group">
+                                <button class="btn btn-outline-info" id='custom_cif'>CIF <i
+                                        class="fa fa-redo"></i></button>
+                            </div>
+
+                            <p id="custom_cif_error" class="text-danger"></p>
+                        </div>
+                    </div>
                 </div>
-
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col">
+                <h3 class="text-theme">Valida y calcula</h3>
                 <div class="row">
                     <div class="col">
-                        <div class="row">
-                            <div class="col">
-                                <h3 class="text-theme">Genera</h3>
-                                <div class="card-deck">
-                                    <div class="card">
-                                        <div class="card-header">
-                                            <span class=""><b>Número NIF</b></span>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-md-12 col-sm-12">
-                                            <span class="albert copy_html hand" data-clipboard-target="#result_nif"
-                                                  data-toggle="tooltip" title="Click para copiar">
-                                                <span id='result_nif'></span>
-                                            </span>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12">
-                                                    <!--                                                <span class="albert copy_html hand"-->
-                                                    <!--                                                      data-clipboard-target="#result_nif_no_letter" data-toggle="tooltip"-->
-                                                    <!--                                                      title="Click para copiar">-->
-                                                    <!--                                                    <span id='result_nif_no_letter'></span>-->
-                                                    <!--                                                </span>-->
-                                                </div>
-                                                <a href="#historial_nif_collapsible" data-toggle="collapse"
-                                                   class="historial hand">
-                                                    <i data-toggle="tooltip" title="Mostrar/Esconder historial"
-                                                       class="fas fa-history"></i>
-                                                </a>
-                                            </div>
-                                            <hr>
-                                            <button class="btn btn-lg btn-outline-info btn-block pull-right"
-                                                    id='nif'>
-                                                NIF <i class="fa fa-redo"></i>
-                                            </button>
-                                            <div class="collapse" id="historial_nif_collapsible">
-                                                <br>
-                                                <p>Historial:</p>
-                                                <ul id="historial_nif" class="col_historic">
-                                                </ul>
-                                                <div class="row justify-content-md-center">
-                                                    <button id="clean_historic_nif" class="btn btn-outline-danger">
-                                                        <i
-                                                                class="fa fa-trash"></i> Limpiar
-                                                    </button>
-                                                    <button id="download_nif" class="btn btn-outline-info"><i
-                                                            class="fa fa-download"></i> Descargar
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-
+                        <div class="card-deck">
+                            <div class="card">
+                                <div class="card-header">
+                                    <span class=""><b>Valida NIF, NIE, CIF</b></span>
+                                </div>
+                                <div class="card-body">
+                                    <input type="text" class="form-control" id='valida' maxlength='9'
+                                           title="Valida NIF, NIE o CIF" placeholder="Ej. 12345678Z">
+                                    <hr>
+                                    <div class="btn-group expand_all" role="group">
+                                        <button class="btn btn-outline-info" id='valida_btn'>Valida <i
+                                                class="fa fa-check"></i></button>
+                                        <button class="btn btn-outline-info copy"
+                                                data-clipboard-target="#valida"><i
+                                                class="fa fa-copy"></i></button>
                                     </div>
-                                    <div class="card">
-                                        <div class="card-header">
-                                            <span class=""><b>Número NIE</b></span>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-md-12 col-sm-12">
-                                            <span class="albert copy_html hand" data-clipboard-target="#result_nie"
-                                                  data-toggle="tooltip" title="Click para copiar">
-                                                <span id='result_nie'></span>
-                                            </span>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12">
-                                                    <!--                                                <span class="albert copy_html hand"-->
-                                                    <!--                                                      data-clipboard-target="#result_nie_no_letter" data-toggle="tooltip"-->
-                                                    <!--                                                      title="Click para copiar">-->
-                                                    <!--                                                    <span id='result_nie_no_letter'></span>-->
-                                                    <!--                                                </span>-->
-                                                </div>
-                                                <a href="#historial_nie_collapsible" data-toggle="collapse"
-                                                   class="historial hand">
-                                                    <i class="fas fa-history" data-toggle="tooltip"
-                                                       title="Mostrar/Esconder historial"></i>
-                                                </a>
-                                            </div>
-                                            <hr>
-                                            <button class="btn btn-lg btn-outline-info btn-block pull-right"
-                                                    id='nie'>
-                                                NIE <i class="fa fa-redo"></i>
-                                            </button>
-                                            <div class="collapse" id="historial_nie_collapsible">
-                                                <br>
-                                                <p>Historial:</p>
-                                                <ul id="historial_nie" class="col_historic">
-                                                </ul>
-                                                <div class="row justify-content-md-center">
-                                                    <button id="clean_historic_nie" class="btn btn-outline-danger">
-                                                        <i
-                                                                class="fa fa-trash"></i> Limpiar
-                                                    </button>
-                                                    <button id="download_nie" class="btn btn-outline-info"><i
-                                                            class="fa fa-download"></i> Descargar
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                    </div>
-                                    <div class="card">
-                                        <div class="card-header">
-                                            <span class=""><b>Número CIF</b></span>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-md-12 col-sm-12">
-                                            <span class="albert copy_html hand" data-clipboard-target="#result_cif"
-                                                  data-toggle="tooltip" title="Click para copiar">
-                                                <span id='result_cif'></span>
-                                            </span>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12">
-                                                    <!--                                                <span class="albert copy_html hand"-->
-                                                    <!--                                                      data-clipboard-target="#result_cif_no_letter" data-toggle="tooltip"-->
-                                                    <!--                                                      title="Click para copiar">-->
-                                                    <!--                                                    <span id='result_cif_no_letter'></span>-->
-                                                    <!--                                                </span>-->
-                                                </div>
-                                                <a href="#historial_cif_collapsible" data-toggle="collapse"
-                                                   class="historial hand">
-                                                    <i class="fas fa-history" data-toggle="tooltip"
-                                                       title="Mostrar/Esconder historial"></i>
-                                                </a>
-                                            </div>
-                                            <hr>
-                                            <button class="btn btn-lg btn-outline-info btn-block pull-right"
-                                                    id='cif'>
-                                                CIF <i class="fa fa-redo"></i>
-                                            </button>
-                                            <div class="collapse" id="historial_cif_collapsible">
-                                                <br>
-                                                <p>Historial:</p>
-                                                <ul id="historial_cif" class="col_historic">
-                                                </ul>
-                                                <div class="row justify-content-md-center">
-                                                    <button id="clean_historic_cif" class="btn btn-outline-danger">
-                                                        <i
-                                                                class="fa fa-trash"></i> Limpiar
-                                                    </button>
-                                                    <button id="download_cif" class="btn btn-outline-info"><i
-                                                            class="fa fa-download"></i> Descargar
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <div class="card">
-                                        <div class="card-header">
-                                            <span class=""><b>Número CIF personalizado</b></span>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="input-group">
-                                                <select class="form-control" id='cif_organismo'>
-                                                    <option value='A' selected>A: Sociedad Anónima</option>
-                                                    <option value='B'>B: Sociedad de responsabilidad limitada
-                                                    </option>
-                                                    <option value='C'>C: Sociedad colectiva</option>
-                                                    <option value='D'>D: Sociedad comanditaria</option>
-                                                    <option value='E'>E: Comunidad de bienes y herencias yacentes
-                                                    </option>
-                                                    <option value='F'>F: Sociedad cooperativa</option>
-                                                    <option value='G'>G: Asociaciones</option>
-                                                    <option value='H'>H: Comunidad de propietarios en régimen de
-                                                        propiedad
-                                                        horizontal
-                                                    </option>
-                                                    <option value='J'>J: Sociedades Civiles, con o sin personalidad
-                                                        jurídica
-                                                    </option>
-                                                    <option value='K'>K: Formato antiguo, en desuso</option>
-                                                    <option value='L'>L: Formato antiguo, en desuso</option>
-                                                    <option value='M'>M: Formato antiguo, en desuso</option>
-                                                    <option value='N'>N: Entidades extranjeras</option>
-                                                    <option value='P'>P: Corporación local</option>
-                                                    <option value='Q'>Q: Organismo públicos</option>
-                                                    <option value='R'>R: Congregaciones e Instituciones Religiosas
-                                                    </option>
-                                                    <option value='S'>S: Organos de la Administración del Estado y
-                                                        Comunidades Autónomas
-                                                    </option>
-                                                    <option value='U'>U: Uniones temporales de Empresas</option>
-                                                    <option value='V'>V: Otros tipos no definidos en el resto de
-                                                        claves
-                                                    </option>
-                                                    <option value='W'>W: Establecimientos permanentes de entidades
-                                                        no
-                                                        residentes en España
-                                                    </option>
-                                                </select>
-                                            </div>
-                                            <br>
-                                            <div class="col-md-12 col-sm-12">
-                                        <span class="albert copy_html hand"
-                                              data-clipboard-target="#result_custom_cif"
-                                              data-toggle="tooltip" title="Click para copiar">
-                                            <span id='result_custom_cif'></span>
-                                        </span>
-                                            </div>
-                                            <hr>
-                                            <div class="btn-group expand_all" role="group">
-                                                <button class="btn btn-outline-info" id='custom_cif'>CIF <i
-                                                        class="fa fa-redo"></i></button>
-                                            </div>
-
-                                            <p id="custom_cif_error" class="text-danger"></p>
-                                        </div>
-                                    </div>
+                                    <p id="valida_error" class="text-danger"></p>
+                                    <p id="valida_res" class="text-info text-center"></p>
                                 </div>
                             </div>
-                        </div>
-                        <hr>
-                        <div class="row">
-                            <div class="col">
-                                <h3 class="text-theme">Valida y calcula</h3>
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="card-deck">
-                                            <div class="card">
-                                                <div class="card-header">
-                                                    <span class=""><b>Valida NIF, NIE, CIF</b></span>
-                                                </div>
-                                                <div class="card-body">
-                                                    <input type="text" class="form-control" id='valida' maxlength='9'
-                                                           title="Valida NIF, NIE o CIF" placeholder="Ej. 12345678Z">
-                                                    <hr>
-                                                    <div class="btn-group expand_all" role="group">
-                                                        <button class="btn btn-outline-info" id='valida_btn'>Valida <i
-                                                                class="fa fa-check"></i></button>
-                                                        <button class="btn btn-outline-info copy"
-                                                                data-clipboard-target="#valida"><i
-                                                                class="fa fa-copy"></i></button>
-                                                    </div>
-
-                                                    <p id="valida_error" class="text-danger"></p>
-                                                    <p id="valida_res" class="text-info text-center"></p>
-                                                </div>
-                                            </div>
-                                            <div class="card">
-                                                <div class="card-header">
-                                                    <span class=""><b>Calcula dígito de control NIF/NIE</b></span>
-                                                </div>
-                                                <div class="card-body">
-                                                    <input type="text" class="form-control" id='cifra_control' maxlength='8'
-                                                           title="Calcula NIF/NIE" placeholder="Ej. 12345678">
-                                                    <span class="text-muted"><i class="fa fa-question-circle"></i> <i>Los 8 primeros caracteres del NIF/NIE</i></span>
-                                                    <hr>
-                                                    <div class="btn-group expand_all" role="group">
-                                                        <button class="btn btn-outline-info" id='cifra_control_btn'>Calcula <i
-                                                                    class="fa fa-redo"></i></button>
-                                                        <button class="btn btn-outline-info copy"
-                                                                data-clipboard-target="#cifra_control"><i
-                                                                class="fa fa-redo"></i>
-                                                        </button>
-                                                    </div>
-
-                                                    <p id="cifra_control_error" class="text-danger"></p>
-                                                </div>
-                                            </div>
-                                            <div class="card">
-                                            <div class="card-header">
-                                                <span class=""><b>Calcula dígito de control CIF</b></span>
-                                            </div>
-                                            <div class="card-body">
-
-                                                <input type="text" class="form-control" id='cifra_control_cif'
-                                                       maxlength='8'
-                                                       title="Calcula CIF" placeholder="Ej. J0378695">
-                                                <span class="text-muted"><i class="fa fa-question-circle"></i> <i>Los 8 primeros caracteres del CIF</i></span>
-                                                <hr>
-                                                <div class="btn-group expand_all" role="group">
-                                                    <button class="btn btn-outline-info" id='cifra_control_cif_btn'>CIF
-                                                        <i
-                                                                class="fa fa-redo"></i></button>
-                                                    <button class="btn btn-outline-info copy"
-                                                            data-clipboard-target="#cifra_control_cif"><i
-                                                            class="fa fa-copy"></i></button>
-                                                </div>
-                                                <p id="cifra_control_cif_error" class="text-danger"></p>
-                                            </div>
-                                        </div>
-                                        </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <span class=""><b>Calcula dígito de control NIF/NIE</b></span>
+                                </div>
+                                <div class="card-body">
+                                    <input type="text" class="form-control" id='cifra_control' maxlength='8'
+                                           title="Calcula NIF/NIE" placeholder="Ej. 12345678">
+                                    <span class="text-muted"><i class="fa fa-question-circle"></i> <i>Los 8 primeros caracteres del NIF/NIE</i></span>
+                                    <hr>
+                                    <div class="btn-group expand_all" role="group">
+                                        <button class="btn btn-outline-info" id='cifra_control_btn'>Calcula <i
+                                                    class="fa fa-redo"></i></button>
+                                        <button class="btn btn-outline-info copy"
+                                                data-clipboard-target="#cifra_control"><i
+                                                class="fa fa-redo"></i>
+                                        </button>
                                     </div>
+
+                                    <p id="cifra_control_error" class="text-danger"></p>
                                 </div>
                             </div>
+                            <div class="card">
+                            <div class="card-header">
+                                <span class=""><b>Calcula dígito de control CIF</b></span>
+                            </div>
+                            <div class="card-body">
+
+                                <input type="text" class="form-control" id='cifra_control_cif'
+                                       maxlength='8'
+                                       title="Calcula CIF" placeholder="Ej. J0378695">
+                                <span class="text-muted"><i class="fa fa-question-circle"></i> <i>Los 8 primeros caracteres del CIF</i></span>
+                                <hr>
+                                <div class="btn-group expand_all" role="group">
+                                    <button class="btn btn-outline-info" id='cifra_control_cif_btn'>CIF
+                                        <i
+                                                class="fa fa-redo"></i></button>
+                                    <button class="btn btn-outline-info copy"
+                                            data-clipboard-target="#cifra_control_cif"><i
+                                            class="fa fa-copy"></i></button>
+                                </div>
+                                <p id="cifra_control_cif_error" class="text-danger"></p>
+                            </div>
                         </div>
-                        <hr>
-                        <div class="row">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col text-center">
+                <h2>Si estas herramientas te hacen el día a día un poco más fácil, colabora para mantener el proyecto vivo!</h2>
+                <p class="mt-5">
+                  <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="aasensiog" data-color="#5F7FFF" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>
+                </p>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
             <div class="col">
                 <h3 class="text-theme">Algoritmo de generación</h3>
                 <p><b>Referencia:
@@ -450,47 +455,8 @@
                     y se aplica el mismo algoritmo que para el NIF.</p>
             </div>
         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <!--<button href="#faq" data-toggle="collapse" class="btn btn-light">-->
-        <!--<span>Mostrar/Esconder FAQ y peticiones <i class="fa fa-arrows-alt-v"></i></span>-->
-        <!--</button>-->
-        <div class="row">
-            <div class="col text-center">
-                <button href="#rating" data-toggle="collapse" class="btn btn-light text-center">
-                    <span>Mostrar/Esconder Valoraciones y encuesta <i class="fa fa-arrows-alt-v"></i></span>
-                </button>
-                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                    <input type="hidden" name="cmd" value="_donations"/>
-                    <input type="hidden" name="business" value="HEK5NLG3UDNV6"/>
-                    <input type="hidden" name="currency_code" value="EUR"/>
-                    <input type="image" src="https://www.paypalobjects.com/es_ES/ES/i/btn/btn_donate_LG.gif" border="0"
-                           name="submit"
-                           title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button"/>
-                    <img alt="" border="0" src="https://www.paypal.com/es_ES/i/scr/pixel.gif" width="1" height="1"/>
-                </form>
-            </div>
-        </div>
 
-        <br>
-        <br>
-        <div class="collapse show" id="rating">
-            <div class="row secondary">
-                <div class="col-md-12">
-                    <h3 class="text-theme">Encuesta</h3>
-                    <script>
-                    (function(t,e,s,n){var o,a,c;t.SMCX=t.SMCX||[],e.getElementById(n)||(o=e.getElementsByTagName(s),a=o[o.length-1],c=e.createElement(s),c.type="text/javascript",c.async=!0,c.id=n,c.src="https://widget.surveymonkey.com/collect/website/js/tRaiETqnLgj758hTBazgd2dtOYkG5RXDUJkzaumdPPYutFaHBNjIDrO347RhPo8L.js",a.parentNode.insertBefore(c,a))})(window,document,"script","smcx-sdk");
-
-
-                    </script>
-                </div>
-            </div>
-        </div>
     </div>
-
 </div>
 <footer class="footer">
     <br>
