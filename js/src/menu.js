@@ -218,58 +218,58 @@ var run = function(item) {
 
     if (dependencies[item]['link']) {
         location.href = dependencies[item]['link'];
-    }
+        return;
+    } else {
+        //Reset keydown listener
+        $(document).off("keydown");
+        $('#spinner').show();
 
-    //Reset keydown listener
-    $(document).off("keydown");
-    
-    $('#spinner').show();
-    
-    if (!loaded[item]) {
-        
-        if ($("#container-" + item).length === 0 ) {
-            var id = 'container-'+item;
-            $('<div id="'+id+'" hidden></div>').appendTo("#containers");
+        if (!loaded[item]) {
+
+            if ($("#container-" + item).length === 0 ) {
+                var id = 'container-'+item;
+                $('<div id="'+id+'" hidden></div>').appendTo("#containers");
+            }
+
+            $("#container-" + item).load("templates/" + item + ".html", function () {
+
+                if ('styles' in  dependencies[item]) {
+                    for(var i=0;i<dependencies[item].styles.length;i++){
+                        var linkElem = document.createElement('link');
+                        document.getElementsByTagName('head')[0].appendChild(linkElem);
+                        linkElem.rel = 'stylesheet';
+                        linkElem.type = 'text/css';
+                        linkElem.href = dependencies[item].styles[i];
+                    }
+                }
+                if ('deps' in dependencies[item]) {
+                    getScripts(dependencies[item].deps, function () {
+                        getScripts(dependencies[item].run, function () {});
+                    });
+                } else {
+                    getScripts(dependencies[item].run, function () {});
+                }
+            });
+            loaded[item] = true;
+        } else {
+            getScripts(dependencies[item].run, function () {});
         }
 
-        $("#container-" + item).load("templates/" + item + ".html", function () {
-
-            if ('styles' in  dependencies[item]) {
-                for(var i=0;i<dependencies[item].styles.length;i++){
-                    var linkElem = document.createElement('link');
-                    document.getElementsByTagName('head')[0].appendChild(linkElem);
-                    linkElem.rel = 'stylesheet';
-                    linkElem.type = 'text/css';
-                    linkElem.href = dependencies[item].styles[i];
-                }
-            }
-            if ('deps' in dependencies[item]) {
-                getScripts(dependencies[item].deps, function () {
-                    getScripts(dependencies[item].run, function () {});
-                });
-            } else {
-                getScripts(dependencies[item].run, function () {});
-            }
+        $.each(menu_items, function(i, item) {
+            $('#container-' + item).attr('hidden', 'hidden');
+            $('#menu-' + item).parent().removeClass('active')
         });
-        loaded[item] = true;
-    } else {
-        getScripts(dependencies[item].run, function () {});
+
+        $(location).attr('hash', '#' + item);
+        $('#container-' + item).removeAttr('hidden');
+        $('#menu-' + item).parent().addClass('active');
+        $('[data-role=titulo]').html(_titles[item]);
+        $('#title').html(_titles[item]);
+        $(document).scrollTop(0);
+        ga('send', 'pageview', item);
+
+        $('#spinner').hide();
     }
-
-    $.each(menu_items, function(i, item) {
-        $('#container-' + item).attr('hidden', 'hidden');
-        $('#menu-' + item).parent().removeClass('active')
-    });
-
-    $(location).attr('hash', '#' + item);
-    $('#container-' + item).removeAttr('hidden');
-    $('#menu-' + item).parent().addClass('active');
-    $('[data-role=titulo]').html(_titles[item]);
-    $('#title').html(_titles[item]);
-    $(document).scrollTop(0);
-    ga('send', 'pageview', item);
-    
-    $('#spinner').hide();
 };
 
 var draw_historic = function (list_id, array) {
