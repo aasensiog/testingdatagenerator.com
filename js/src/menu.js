@@ -215,13 +215,14 @@ function getScripts(scripts, callback) {
 }
 
 var run = function(item) {
-
+    var $item = $('[data-menu-id="'+item+'"]');
     if (dependencies[item]['link']) {
         location.href = dependencies[item]['link'];
+        return;
     }
 
     //Reset keydown listener
-    $(document).off("keydown");
+    //$(document).off("keydown");
     
     $('#spinner').show();
     
@@ -256,14 +257,23 @@ var run = function(item) {
         getScripts(dependencies[item].run, function () {});
     }
 
+    // Remove active class aff all navbar items
     $.each(menu_items, function(i, item) {
         $('#container-' + item).attr('hidden', 'hidden');
-        $('#menu-' + item).parent().removeClass('active')
+        $('#menu-' + item).parent().removeClass('active');
     });
+    $('#navbarDropdown').removeClass('active');
 
     $(location).attr('hash', '#' + item);
     $('#container-' + item).removeAttr('hidden');
-    $('#menu-' + item).parent().addClass('active');
+
+    // Add active class to navbar item
+    if ($item.data('in-dropdown') != 'dropdown' ) {
+        $('#menu-' + item).parent().addClass('active');
+    } else {
+        $('#navbarDropdown').addClass('active');
+    }
+
     $('[data-role=titulo]').html(_titles[item]);
     $('#title').html(_titles[item]);
     $(document).scrollTop(0);
