@@ -5,6 +5,9 @@ var unlimited_access = false;
 
 var _titles = {
     'home': 'Bienvenido a Generador de DNI!',
+    'blog': 'Blog',
+
+
     'dni': 'NIF, NIE, CIF',
     'iban': 'IBAN, CCC, Tarjetas de crédito',
     'qr': 'Códigos de barras y QR',
@@ -23,6 +26,9 @@ var _titles = {
 var dependencies = {
     home: {
         run: ['js/build/home/app.min.js']
+    },
+    blog: {
+        run: ['js/build/blog/app.min.js']
     },
     dni: {
         link: 'https://testingdatagenerator.com/doi.html',
