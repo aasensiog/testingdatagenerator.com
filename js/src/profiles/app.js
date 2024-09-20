@@ -1250,6 +1250,14 @@ var nombres_chico = [
 		'Iglesia',
 		'Horno',
 		'de España'
+		'Federico García Lorca',
+		'Antonio Machado',
+		'Miguel Hernández',
+		'Juan Ramón Jiménez',
+		'Lope de Vega',
+		'Francisco de Goya',
+		'Diego Velázquez',
+		'Picasso'
 	],
 	logo_empresa = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
 
@@ -1564,6 +1572,10 @@ function genera_actividad(cnae) {
 }
 
 var genera_perfil_usuario = function() {
+
+	const urlParams = new URLSearchParams(window.location.search);
+	var codigo_iban_custom = urlParams.get('codigo_iban_custom') || '';
+
 	var perfil = {};
 	var chico = (Math.floor((Math.random() * 100)) % 2 == 0);
 
@@ -1584,7 +1596,7 @@ var genera_perfil_usuario = function() {
 	perfil['numero_via'] = genera_numero_via();
 	perfil['codigo_postal'] = genera_codigo_postal(municipio[0]);
     perfil['direccion_completa'] = perfil['direccion'] + ', ' + perfil['numero_via'] + ', ' + perfil['codigo_postal'] + ', ' + perfil['municipio'] + '(' + perfil['provincia'] + ')',
-	perfil['iban'] = genera_iban_para_bic();
+	perfil['iban'] = genera_iban_para_bic(codigo_iban_custom);
 	perfil['bic'] = calcula_bic_from_entity_code(perfil['iban'].substring(4,8));
 	perfil['tarjeta'] = genera_tarjeta();
 	perfil['tarjeta_fecha'] = genera_tarjeta_fecha();
@@ -1620,7 +1632,8 @@ var genera_perfil_empresa = function() {
 
 var mapa = {
 	'perfil_usuario': genera_perfil_usuario,
-	'perfil_empresa': genera_perfil_empresa
+	'perfil_empresa': genera_perfil_empresa,
+	'perfil_usuario_evo': genera_perfil_usuario_evo
 };
 
 function ConvertToCSV(objArray) {

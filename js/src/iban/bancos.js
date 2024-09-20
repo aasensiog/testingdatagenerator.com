@@ -433,7 +433,12 @@ var principales_espanya = [
         codigo: '2048',
         nombre: 'Liberbank',
         bic: 'CECA'
+    }, {
+        codigo: '0239',
+        nombre: 'EVO Banc',
+        bic: 'EVOB'
     }
+
 ];
 principales_espanya.sort(function(a, b){
     var nameA=a.nombre.toLowerCase(), nameB=b.nombre.toLowerCase();

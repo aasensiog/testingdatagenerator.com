@@ -59,8 +59,15 @@ function genera_iban() {
 	return IBAN.convertir(genera_ccc()).split(' ').join('');
 }
 
-function genera_iban_personalizado(entidad) {
-	return IBAN.convertir(genera_ccc_personalizado(entidad)).split(' ').join('');
+function genera_iban_personalizado(codigo_entidad) {
+	return IBAN.convertir(genera_ccc_personalizado(codigo_entidad)).split(' ').join('');
+}
+
+function genera_iban_para_bic(codigo_entidad) {
+	if (codigo_entidad) {
+		return IBAN.convertir(genera_ccc_personalizado(codigo_entidad).split(' ').join('');	
+	}
+	return IBAN.convertir(genera_ccc_personalizado(random_value_from_array(Object.keys(principales_espanya_dict)))).split(' ').join('');
 }
 
 function genera_iban_para_bic() {
